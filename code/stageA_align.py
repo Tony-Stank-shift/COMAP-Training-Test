@@ -372,7 +372,17 @@ def main():
             groups.setdefault(back["inhouse_label_to_codeword"][str(lab)][k], []).append(lab)
         rebuilt.append([tuple(sorted(v)) for v in groups.values() if len(v) == 2])
     assert rebuilt == [sorted(mm) for mm in Ms], "AC7 fail: matchings not reproducible"
-    print("[A1] AC7 ok: full round-trip verified (all fields)")
+    # N1：三个派生字段也必须校验，否则「全字段」是虚假声明
+    assert back["label_to_member"] == {str(lab): label_to_member[lab]
+                                       for lab in range(N_INH)}, "AC7 fail: label_to_member"
+    assert back["morning_matchings_member"] == \
+        [[[label_to_member[a], label_to_member[b]] for a, b in mm] for mm in Ms], \
+        "AC7 fail: morning_matchings_member"
+    assert [[sorted([int(x), int(y)]) for x, y in b]
+            for b in back["afternoon_blocks_member"]] == \
+        [[sorted([label_to_member[a], label_to_member[b]]) for a, b in sorted(b)]
+         for b in sol], "AC7 fail: afternoon_blocks_member"
+    print("[A1] AC7 ok: full round-trip verified (core + derived fields)")
     print(f"[A1] written to {path}")
 
     print()
