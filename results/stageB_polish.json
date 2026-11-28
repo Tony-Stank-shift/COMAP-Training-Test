@@ -1,0 +1,529 @@
+{
+  "n": 40,
+  "rows": [
+    {
+      "kind": "cancel",
+      "member": 1,
+      "greedy": {
+        "D": 2,
+        "Q": 786
+      },
+      "polish": {
+        "D": 2,
+        "Q": 786
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 2,
+      "greedy": {
+        "D": 3,
+        "Q": 782
+      },
+      "polish": {
+        "D": 3,
+        "Q": 782
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 3,
+      "greedy": {
+        "D": 3,
+        "Q": 786
+      },
+      "polish": {
+        "D": 3,
+        "Q": 786
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 4,
+      "greedy": {
+        "D": 3,
+        "Q": 778
+      },
+      "polish": {
+        "D": 3,
+        "Q": 778
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 5,
+      "greedy": {
+        "D": 3,
+        "Q": 786
+      },
+      "polish": {
+        "D": 3,
+        "Q": 786
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 6,
+      "greedy": {
+        "D": 2,
+        "Q": 784
+      },
+      "polish": {
+        "D": 2,
+        "Q": 784
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 7,
+      "greedy": {
+        "D": 4,
+        "Q": 776
+      },
+      "polish": {
+        "D": 4,
+        "Q": 776
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 8,
+      "greedy": {
+        "D": 4,
+        "Q": 796
+      },
+      "polish": {
+        "D": 4,
+        "Q": 796
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 9,
+      "greedy": {
+        "D": 3,
+        "Q": 786
+      },
+      "polish": {
+        "D": 3,
+        "Q": 786
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 10,
+      "greedy": {
+        "D": 4,
+        "Q": 788
+      },
+      "polish": {
+        "D": 4,
+        "Q": 788
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 11,
+      "greedy": {
+        "D": 2,
+        "Q": 784
+      },
+      "polish": {
+        "D": 2,
+        "Q": 784
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 12,
+      "greedy": {
+        "D": 4,
+        "Q": 790
+      },
+      "polish": {
+        "D": 4,
+        "Q": 790
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 13,
+      "greedy": {
+        "D": 4,
+        "Q": 788
+      },
+      "polish": {
+        "D": 4,
+        "Q": 788
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 14,
+      "greedy": {
+        "D": 2,
+        "Q": 786
+      },
+      "polish": {
+        "D": 2,
+        "Q": 784
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 15,
+      "greedy": {
+        "D": 5,
+        "Q": 790
+      },
+      "polish": {
+        "D": 5,
+        "Q": 790
+      },
+      "min_D": 5
+    },
+    {
+      "kind": "cancel",
+      "member": 16,
+      "greedy": {
+        "D": 3,
+        "Q": 778
+      },
+      "polish": {
+        "D": 3,
+        "Q": 778
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 17,
+      "greedy": {
+        "D": 4,
+        "Q": 786
+      },
+      "polish": {
+        "D": 4,
+        "Q": 786
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 18,
+      "greedy": {
+        "D": 2,
+        "Q": 782
+      },
+      "polish": {
+        "D": 2,
+        "Q": 782
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 19,
+      "greedy": {
+        "D": 3,
+        "Q": 780
+      },
+      "polish": {
+        "D": 3,
+        "Q": 780
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 20,
+      "greedy": {
+        "D": 3,
+        "Q": 788
+      },
+      "polish": {
+        "D": 3,
+        "Q": 786
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 21,
+      "greedy": {
+        "D": 3,
+        "Q": 786
+      },
+      "polish": {
+        "D": 3,
+        "Q": 786
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 22,
+      "greedy": {
+        "D": 5,
+        "Q": 788
+      },
+      "polish": {
+        "D": 5,
+        "Q": 788
+      },
+      "min_D": 5
+    },
+    {
+      "kind": "cancel",
+      "member": 23,
+      "greedy": {
+        "D": 4,
+        "Q": 782
+      },
+      "polish": {
+        "D": 4,
+        "Q": 782
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 24,
+      "greedy": {
+        "D": 2,
+        "Q": 780
+      },
+      "polish": {
+        "D": 2,
+        "Q": 780
+      },
+      "min_D": 2
+    },
+    {
+      "kind": "cancel",
+      "member": 25,
+      "greedy": {
+        "D": 4,
+        "Q": 788
+      },
+      "polish": {
+        "D": 4,
+        "Q": 786
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "cancel",
+      "member": 26,
+      "greedy": {
+        "D": 3,
+        "Q": 780
+      },
+      "polish": {
+        "D": 3,
+        "Q": 780
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 27,
+      "greedy": {
+        "D": 5,
+        "Q": 792
+      },
+      "polish": {
+        "D": 5,
+        "Q": 792
+      },
+      "min_D": 5
+    },
+    {
+      "kind": "cancel",
+      "member": 28,
+      "greedy": {
+        "D": 3,
+        "Q": 784
+      },
+      "polish": {
+        "D": 3,
+        "Q": 784
+      },
+      "min_D": 3
+    },
+    {
+      "kind": "cancel",
+      "member": 29,
+      "greedy": {
+        "D": 4,
+        "Q": 788
+      },
+      "polish": {
+        "D": 4,
+        "Q": 784
+      },
+      "min_D": 4
+    },
+    {
+      "kind": "walkin",
+      "member": 1,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 2,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 3,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 4,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 5,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 6,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 7,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 8,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 9,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 10,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    },
+    {
+      "kind": "walkin",
+      "member": 11,
+      "greedy": {
+        "D": 0,
+        "Q": 846
+      },
+      "polish": {
+        "D": 0,
+        "Q": 846
+      },
+      "min_D": null
+    }
+  ],
+  "summary": {
+    "d_gain_total": 0,
+    "q_gain_total": 10
+  }
+}
