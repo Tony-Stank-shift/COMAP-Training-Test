@@ -31,7 +31,7 @@ $(S_{\IH},S_{\EE},S_{\CR})$. Then
 +\operatorname{minsq}\!\Bigl(h(n-h),S_{\CR}\Bigr),
 \label{eq:gen-bound}
 \end{equation}
-minimised over the in-house distributions satisfying the type-2-A tolerance.
+minimised over the in-house distributions satisfying the per-group tolerance.
 Substituting $(29,9,6,3,4,4)$ returns $790$ with pool totals $(33,232,267)$ --- exactly
 Lemma~\ref{lem:pools} --- which is the sharpest available check on the general
 formula.
@@ -41,7 +41,7 @@ formula.
 For arbitrary $\mathcal{P}$ we replace the three-layer pipeline by one constraint
 program: an integer variable per (member, session) giving the group index, capacity
 constraints, an \texttt{AllDifferent} across the morning sessions for each member, and
-the type-2-A tolerance on in-house counts, with $\SSM$ linearised as in
+the per-group tolerance on in-house counts, with $\SSM$ linearised as in
 Section~\ref{sec:assembly}. A simulated-annealing pass then polishes the solution with
 moves validated against Criteria~1--2 directly.
 
@@ -69,11 +69,10 @@ original instance. The construction generalises \emph{with} loss: $866$ against 
 specialised pipeline's $846$, the $20$-unit difference being the price of not
 exploiting the code and decomposition structure. We regard this as the correct trade,
 since the problem asks for portability rather than a second optimum, but we state the
-loss rather than hide it. The repair generalises essentially unchanged, because the
+loss explicitly. The repair generalises essentially unchanged, because the
 content of Theorem~\ref{thm:moves} --- one event perturbs one block per session --- is
 independent of $n$, $S_m$ and $S_a$.
 
-Two regimes fall outside the construction: if the type-2-A system is empty (possible
-when $h$ is very close to $0$ or to $n$) the tolerance must be relaxed and the pool
-totals change; and if $S_m>o$, Criterion~1 is unsatisfiable since a member cannot find
-enough distinct officers. Both are checked in advance.
+Two regimes fall outside the construction: if no in-house distribution satisfies the
+tolerance (possible when $h$ is near $0$ or $n$) it must be relaxed and the pool totals
+change; and if $S_m>o$, Criterion~1 is unsatisfiable. Both are checked in advance.

@@ -26,15 +26,17 @@ The bound is attained structurally --- $16$ codewords is the size of a $[4,2,3]_
 MDS code --- so the obstruction is sharp rather than an artefact of a weak estimate.
 A counting reading: the afternoon has $364$ slots and there are $406$ pairs, so an
 assignment with no repeat could serve at most $364$ pairs and would leave at least
-$42$ unmet. Those $42$ would have to be pairs that already met in the morning, and
-the morning supplies $168$ of them, so the count alone yields no contradiction; what
+$42$ unmet. Those $42$ would each have to be covered by the morning at most once, which the
+morning can always arrange, so the count alone yields no contradiction; what
 it does show is that the afternoon cannot spread itself thin, and
 Proposition~\ref{prop:singleton} is the sharp statement of that.
 
 \subsection{A structural constraint on the external pool}
 
-In every afternoon session the twenty externals are split into four groups of exactly
-five. Let $a_p\ge0$ be the number of afternoon sessions in which the external pair
+Under the full Assumption~\ref{as:inh} the afternoon takes case~P of
+Table~\ref{tab:session-pools}, so in every afternoon session the twenty externals split
+into four groups of exactly five (the per-group tolerance alone would also allow
+$6,4,5,5$). Let $a_p\ge0$ be the number of afternoon sessions in which the external pair
 $p$ is co-grouped, so
 \begin{equation}
 \sum_{p\in\EE}a_p=4\cdot4\cdot\binom{5}{2}=160 .

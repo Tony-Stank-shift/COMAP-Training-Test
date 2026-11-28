@@ -29,20 +29,20 @@ In each morning session the nine in-house directors occupy three groups of two a
 three of one; in each afternoon session they occupy one group of three and three of
 two. This is the pattern that comes closest to strict proportionality, and we
 recommend carrying it into future meetings. For a board of thirty, the same rule
-gives five in-house directors per morning group and two or three per afternoon
-group, and the seating plan must be rebuilt rather than patched.
+gives one or two in-house directors per morning group and two or three per
+afternoon group, and the seating plan must be rebuilt rather than patched.
 
 \paragraph{3. Use Algorithm~\ref{alg:repair} when someone cancels or arrives.}
 A single cancellation changes the size of exactly one group in each session, so
 restoring the group sizes costs exactly one reassignment per affected session ---
 between two and five in our tests, never more than seven. The same routine also
 restores the proportional balance, which the raw cancellation disturbs in about one
-case in five. It runs in half a millisecond, so the binding constraint is the time
+case in five. It runs in under a millisecond, so the binding constraint is the time
 it takes to reach the secretary, not the computation.
 
 \paragraph{What we cannot promise.}
 We can prove that no seating plan does better than a certain score, and we can
-exhibit a plan that comes within $7\%$ of it. We have not proved that our plan is
+exhibit a plan that comes within $7.1\%$ of it. We have not proved that our plan is
 the best possible, and we say so plainly: the gap between $790$ and $846$ is open.
 If the board wants the strongest available guarantee, the number to quote is
 $790$ --- that is a theorem. The $846$ is our best construction.

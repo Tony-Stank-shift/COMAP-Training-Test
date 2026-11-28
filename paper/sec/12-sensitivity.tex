@@ -26,6 +26,7 @@ $848$ & $5$  & $852$ & $3$  & $858$ & $2$ \\
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:sweep} plots the same data.
 The spread is only $14$ units over $29$ skeletons, so the skeleton choice is a
 second-order effect: the first-order cost is the afternoon coupling, not the code.
 Every skeleton lies in $[846,860]$ and none approaches $790$. That does not prove the
@@ -35,7 +36,7 @@ slack'' far more plausible than ``we have not searched hard enough''.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figs/fig2_sweep.pdf}
+\includegraphics[width=0.66\textwidth]{figs/fig2_sweep.pdf}
 \caption{The $29$ skeletons, sorted by the best $\SSM$ each attains. Every point lies
 at or above $846$ and none approaches the proved bound $790$; the band is only $14$
 units wide.}
@@ -96,7 +97,7 @@ wasteful'' fails because one triple ($+6$) can buy the removal of several double
 ($-2$ each). This is the most consequential modelling decision in the paper.
 
 \paragraph{Following the ideal's logic costs.} Corollary~\ref{cor:shape} implies that
-in an optimum every cross pair not meeting in the morning meets in the afternoon; there
+at the bound every cross pair not meeting in the morning would meet in the afternoon; there
 are $93$ such pairs. Imposing this and optimising underneath yields $\SSM=886$, worse
 than $846$.
 
@@ -107,7 +108,7 @@ or the officer count. Equation~\eqref{eq:gen-bound} makes all three easy to
 \emph{evaluate}, and Table~\ref{tab:general} gives four profiles end-to-end, but a
 systematic sweep is the next experiment rather than a claim.
 
-It is also worth recording why Equation~\eqref{eq:latin} is the square we use. The
-cyclic square $L(x,y)=x+y\bmod6$ is not idempotent, and the simplest affine variant
-that restores row and column permutations yields only $20$ off-diagonal cells whose
-three entries are distinct --- fewer than the $29$ members.
+Why Equation~\eqref{eq:latin}? The cyclic square $L(x,y)=x+y\bmod6$ is not
+idempotent, and the simplest affine variant restoring row and column permutations
+yields only $20$ off-diagonal cells with three distinct entries --- fewer than the $29$
+members.

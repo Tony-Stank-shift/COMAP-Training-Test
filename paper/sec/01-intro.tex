@@ -60,7 +60,7 @@ than free, and repetition is permitted but priced.
 \item \textbf{A sharpened, unconditional lower bound.} The naive relaxation gives
 $\SSM\ge784$ and is unattainable. The three-pool split produces a two-parameter family
 of pool totals whose parameters cancel, giving $\SSM\ge790$ for every admissible
-in-house arrangement (Theorem~\ref{thm:790}), together with the shape an optimum must
+in-house arrangement (Theorem~\ref{thm:790}), together with the shape a schedule attaining $790$ must
 have: $129$ pairs at $2$, $274$ at $1$, $3$ at $0$.
 \item \textbf{An explicit three-layer construction.} The morning layer is $29$ of the
 $30$ off-diagonal codewords of an idempotent order-$6$ Latin square; the in-house layer
@@ -74,6 +74,7 @@ $[846,860]$, and three natural refinements of the bound improve it by exactly ze
 instance.
 \end{enumerate}
 
+Figure~\ref{fig:pipeline} summarises this plan.
 Section~\ref{sec:restate} fixes notation and assumptions; Sections~\ref{sec:graph} and
 \ref{sec:bound} build the graph view and the bound; Sections~\ref{sec:morning}--%
 \ref{sec:afternoon} treat the three layers; Sections~\ref{sec:assembly}--%
@@ -83,7 +84,7 @@ Section~\ref{sec:restate} fixes notation and assumptions; Sections~\ref{sec:grap
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.84\textwidth]{figs/fig1_pipeline.pdf}
+\includegraphics[width=0.70\textwidth]{figs/fig1_pipeline.pdf}
 \caption{Our approach. The instance splits into three layers, each with its own
 language, and each layer answers one criterion. Below the boxes are the pool totals
 of Lemma~\ref{lem:pools}: the nuisance parameter $t$ cancels, which is what makes the

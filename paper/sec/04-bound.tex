@@ -80,6 +80,11 @@ S_{\CR}&=(3-\alpha)29+\alpha\,28+(4-\beta)45+\beta\,44=267-(\alpha+\beta).
 Set $t=\alpha+\beta$. Note $S_{\IH}$ does not depend on $t$: every admissible
 configuration contributes $3$ per morning session and $6$ per afternoon session,
 which is why the invariant is useful.
+
+Under the \emph{full} Assumption~\ref{as:inh}, which also minimises the day total
+$D$, only cases~A and~P survive, so $t=0$ and the pool totals are $(33,232,267)$.
+Lemma~\ref{lem:pools} deliberately drops that half of the assumption: it holds under
+the per-group tolerance alone, which is what makes Theorem~\ref{thm:790} robust.
 \end{proof}
 
 \subsection{The bound}
@@ -115,7 +120,7 @@ as $t$ was the only quantity left free by Lemma~\ref{lem:pools}, the bound is
 independent of the in-house arrangement.
 \end{proof}
 
-\begin{corollary}[The shape of an optimal schedule]
+\begin{corollary}[The shape of a schedule attaining the bound]
 \label{cor:shape}
 If $\SSM=790$ is attained, then $3$ in-house pairs meet $0$ times, $274$ pairs meet
 once, and $129$ pairs meet twice. In particular no pair meets $3$ or more times.

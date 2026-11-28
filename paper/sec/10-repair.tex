@@ -2,8 +2,8 @@
 \label{sec:repair}
 
 Two things happen at short notice: a listed member cancels, or an unlisted one
-appears. We treat both and prove that the number of reassignments needed to restore
-the group sizes is the minimum possible.
+appears. We treat both; for cancellations we prove that the number of reassignments needed
+to restore the group sizes is the minimum possible.
 
 \subsection{The key observation}
 
@@ -100,20 +100,23 @@ new member arrives ($29\to30$) & $1$ & $0$ & $0$ & $0$ \\
 \end{tabular}
 \end{table}
 
-All $59$ scenarios end with canonical capacities, Criterion~1 satisfied and
-Criterion~2 satisfied. The raw post-cancellation state violates Criterion~2 in $6$ of
-the $29$ cancellation scenarios; the repair removes every one. Capacity moves equal
+All $59$ scenarios end with canonical capacities and Criterion~1 satisfied, and
+with the per-group tolerance of Criterion~2 satisfied: the raw post-cancellation state
+breaks the tolerance in $6$ groups across $5$ of the $29$ cancellation scenarios, and
+the repair removes every one. We do \emph{not} claim that the day total $D$ is minimal
+after repair --- the routine optimises the tolerance, not $D$ --- and in $27$ of the
+$29$ cancellation scenarios the final $D$ exceeds the minimum achievable for that
+member count. Capacity moves equal
 the bound of Theorem~\ref{thm:moves} in all $29$ cancellations (median $3$, range
 $2$--$5$). Restoring Criterion~2 costs extra moves --- $0$ in most scenarios, up to
 $2$ --- so the total is median $4$ rather than $3$; we report both rather than
 conflate them, and we do \emph{not} claim minimality for the total. Median runtime is
-$0.5$~ms and the maximum $2.3$~ms, so an hour accommodates more than $1.5$ million
+$0.68$~ms and the maximum $3.60$~ms, so an hour accommodates about one million
 repairs even at the slowest observed time. An optional exchange-based polish improves
 $\SSM$ in a minority of scenarios without increasing the move count; we regard it as
 optional rather than part of the guaranteed procedure.
 
-The repair is greedy per session and does not consider joint moves across sessions.
-For cancellations Theorem~\ref{thm:moves} shows this cannot help the capacity count,
-but it does not rule out savings on the Criterion-2 moves, and for arrivals we have no
-optimality proof at all. Three or more simultaneous events are handled by iteration
-but were not tested systematically.
+The repair is greedy per session. For cancellations Theorem~\ref{thm:moves} shows
+that joint moves across sessions cannot help the capacity count, but they might save
+Criterion-2 moves, and for arrivals we have no optimality proof. Three or more
+simultaneous events were not tested systematically.

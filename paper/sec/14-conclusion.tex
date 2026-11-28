@@ -18,7 +18,7 @@ Theorem~\ref{thm:790} tight enough to be informative.
 Use Algorithm~\ref{alg:repair} when plans change. A cancellation perturbs one group
 per session, so restoring the group sizes costs one reassignment per affected session;
 the same routine restores the in-house balance, which a raw cancellation disturbs in
-about one case in five. It runs in half a millisecond.
+about one case in five. It runs in under a millisecond.
 
 \subsection{What we proved}
 
@@ -36,7 +36,7 @@ we do not close it.
 \item \textbf{Evidence that the bound is stable.} Three natural refinements of the
 proof --- per-vertex degree bounds, the common-refinement constraint, and the triangle
 constraint --- each improve the bound by exactly zero. A sweep over $29$ structurally
-distinct skeletons puts every schedule in $[846,860]$.
+distinct skeletons puts the best schedule of every one of them in $[846,860]$.
 \item \textbf{A repair whose capacity move count is optimal.} The number of moves
 needed to restore the group sizes equals the number of imbalanced sessions, and the
 algorithm attains it in all $29$ cancellation scenarios.

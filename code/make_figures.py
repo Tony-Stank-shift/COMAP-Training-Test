@@ -135,7 +135,7 @@ def fig_gap():
     vals = [excess[k] for k in keys]
 
     # 理想份额：按 790 的形态分配到各池
-    ideal = {"in-house": 0, "cross": 84, "external": 174}
+    ideal = {"in-house": 0, "cross": 174, "external": 84}
     ideals = [ideal[k] for k in keys]
 
     fig, ax = plt.subplots(figsize=(6.2, 2.5))
