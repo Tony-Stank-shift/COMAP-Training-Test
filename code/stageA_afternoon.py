@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-stageA_afternoon.py — 阶段 A2：下午层耦合 + 完整排程拼装
+stageA_afternoon.py — 阶段 A2（v2）：下午层耦合 + 完整排程
 
-输入：results/stageA_align.json（A1 的上午层 + 内部董事骨架）
-任务：把 20 名外部董事分配到 4 个下午场，每场 4 组、每组恰好 5 名外部董事，
-      其中「三角形组」再加 3 名内部董事凑成 8 人组，其余三组各加 2 名凑成 7 人组。
+v1 的错误（第三方检测 blocker）：
+  v1 把 "max M <= 2" 当成 WLOG 的额外约束，最小化 N2 = #{M=2}。
+  但该约束不是题面约束，且会让解变差：去掉后一次交换 866 -> 864，SA 到 852。
+  根因是 01-题意还原.md §4.3 的论证：用 "碰 3 次则 ΣM² >= 786 > 784" 说明 max<=2 不失一般性，
+  但 2-A 条件下的真下界是 790，786 根本不在可行域内，比较无效。
+  "min max M 与 min ΣM² 同解" 是错的。
 
-目标：minimize N2 = #{(i,j) : M_ij = 2}，约束 M_ij <= 2。
-      因为 ΣM_ij ≡ 532 是常数，min ΣM² ⟺ min N2（在 M<=2 下）。
-
-理论目标：N2 = 129，N1 = 274，N0 = 3（三对内部董事永不同组），ΣM² = 790。
+v2 的正确目标：
+  ΣM_ij ≡ 532 是常数，故
+      ΣM² = ΣM + Σ_{k>=2} (k²-k)·N_k
+  最小化 ΣM²  <=>  最小化  2·N2 + 6·N3 + 12·N4 + 20·N5
+  这是一个线性目标（N_k 为配对指示变量），不需要"max <= 2"这种人为约束。
 
 运行： python code/stageA_afternoon.py
 输出： results/stageA_schedule.json
@@ -32,14 +36,14 @@ N_INHOUSE = 9
 EXTERNALS = list(range(10, 30))
 SESSIONS_PM = 4
 GROUPS_PM = 4
+MAX_CO = 5               # wA <= 4, wM <= 1  => m <= 5
 
 
 def load():
     with open(IN_PATH, encoding="utf-8") as fh:
         J = json.load(fh)
-    m2c = {int(k): v for k, v in J["member_to_codeword"].items()}   # officer 1..6
-    label_to_member = {int(k): v for k, v in J["label_to_member"].items()}
-    blocks = []   # per afternoon session: [triangle(list of 3 members)] + 3 pairs
+    m2c = {int(k): v for k, v in J["member_to_codeword"].items()}
+    blocks = []
     for b in J["afternoon_blocks_member"]:
         edges = [tuple(sorted(int(x) for x in e)) for e in b]
         deg = {}
@@ -51,11 +55,10 @@ def load():
         pairs = [e for e in edges if not (e[0] in tri and e[1] in tri)]
         assert len(pairs) == 3
         blocks.append([tri] + [list(e) for e in sorted(pairs)])
-    return m2c, label_to_member, blocks, J
+    return m2c, blocks, J
 
 
 def morning_matrix(m2c):
-    """wM(i,j) = 上午 3 场同组次数。"""
     wM = {}
     for i, j in itertools.combinations(range(1, N_MEMBERS + 1), 2):
         wM[(i, j)] = sum(1 for s in range(3) if m2c[i][s] == m2c[j][s])
@@ -63,7 +66,6 @@ def morning_matrix(m2c):
 
 
 def afternoon_inhouse_groups(blocks):
-    """session -> {in-house member: group index 0..3}；group 0 = 三角形组（8 人）。"""
     out = []
     for blk in blocks:
         g = {}
@@ -72,18 +74,25 @@ def afternoon_inhouse_groups(blocks):
         for gi in range(1, 4):
             for m in blk[gi]:
                 g[m] = gi
-        assert sorted(g) == list(range(1, N_INHOUSE + 1)), "in-house split invalid"
+        assert sorted(g) == list(range(1, N_INHOUSE + 1))
         out.append(g)
     return out
 
 
-def solve(wM, ihg, blocks, bound=2, time_limit=240.0):
+def add_excess(model, mvar, tag, weights):
+    """把 (m² - m) 的线性化项加入 weights 列表。"""
+    for k in range(2, MAX_CO + 1):
+        nk = model.NewBoolVar(f"n{k}_{tag}")
+        model.Add(mvar == k).OnlyEnforceIf(nk)
+        model.Add(mvar != k).OnlyEnforceIf(nk.Not())
+        weights.append((k * k - k) * nk)
+
+
+def solve(wM, ihg, blocks, time_limit=600.0, workers=8, seed=20261128):
     model = cp_model.CpModel()
 
-    # 外部董事在每场所在组
     gv = {(s, e): model.NewIntVar(0, GROUPS_PM - 1, f"g{s}_{e}")
           for s in range(SESSIONS_PM) for e in EXTERNALS}
-    # 组指示
     cv = {}
     for s in range(SESSIONS_PM):
         for e in EXTERNALS:
@@ -93,9 +102,8 @@ def solve(wM, ihg, blocks, bound=2, time_limit=240.0):
                 model.Add(gv[s, e] != k).OnlyEnforceIf(b.Not())
                 cv[s, e, k] = b
         for k in range(GROUPS_PM):
-            model.Add(sum(cv[s, e, k] for e in EXTERNALS) == 5)   # 每组 5 名外部
+            model.Add(sum(cv[s, e, k] for e in EXTERNALS) == 5)
 
-    # 外部-外部：同组指示
     same = {}
     for s in range(SESSIONS_PM):
         for a, b in itertools.combinations(EXTERNALS, 2):
@@ -104,60 +112,44 @@ def solve(wM, ihg, blocks, bound=2, time_limit=240.0):
             model.Add(gv[s, a] != gv[s, b]).OnlyEnforceIf(sv.Not())
             same[s, a, b] = sv
 
-    # 非内部董事配对：m = wM + Σ_s same
+    weights = []
+
     m_ee = {}
     for a, b in itertools.combinations(EXTERNALS, 2):
-        mv = model.NewIntVar(0, 7, f"mee_{a}_{b}")
+        mv = model.NewIntVar(0, MAX_CO, f"mee_{a}_{b}")
         model.Add(mv == wM[(a, b)] + sum(same[s, a, b] for s in range(SESSIONS_PM)))
-        model.Add(mv <= bound)
         m_ee[(a, b)] = mv
+        add_excess(model, mv, f"ee_{a}_{b}", weights)
 
-    m_cross_expr = {}
+    m_cross = {}
     for i in range(1, N_INHOUSE + 1):
         for e in EXTERNALS:
-            expr = wM[(i, e)] + sum(cv[s, e, ihg[s][i]] for s in range(SESSIONS_PM))
-            mv = model.NewIntVar(0, 7, f"mcr_{i}_{e}")
-            model.Add(mv == expr)
-            model.Add(mv <= bound)
-            m_cross_expr[(i, e)] = mv
+            mv = model.NewIntVar(0, MAX_CO, f"mcr_{i}_{e}")
+            model.Add(mv == wM[(i, e)] + sum(cv[s, e, ihg[s][i]] for s in range(SESSIONS_PM)))
+            m_cross[(i, e)] = mv
+            add_excess(model, mv, f"cr_{i}_{e}", weights)
 
-    # 内部-内部：完全由 A1 构造决定，无自由度
     m_ii = {}
     in_block = set()
     for blk in blocks:
-        tri = blk[0]                       # 三角形：3 名内部董事同组
-        for a, b in itertools.combinations(tri, 2):   # 三角形的 3 条边（v1 漏掉的就是这 3×4=12 条）
+        for a, b in itertools.combinations(blk[0], 2):
             in_block.add(tuple(sorted((a, b))))
-        for e in blk[1:]:                  # 另外 3 组各 2 名
+        for e in blk[1:]:
             in_block.add(tuple(sorted(e)))
     assert len(in_block) == 4 * 6, f"in-house afternoon edges = {len(in_block)}, expect 24"
     for i, j in itertools.combinations(range(1, N_INHOUSE + 1), 2):
-        m_ii[(i, j)] = wM[(i, j)] + (1 if (i, j) in in_block else 0)
-        assert m_ii[(i, j)] <= bound, f"in-house pair {(i,j)} exceeds bound: {m_ii[(i,j)]}"
+        v = wM[(i, j)] + (1 if (i, j) in in_block else 0)
+        assert v <= 1, f"in-house pair {(i, j)} has M = {v} (must be <= 1)"
+        m_ii[(i, j)] = v
 
-    # N2 计数
-    n2_vars = []
-    for key, mv in list(m_ee.items()):
-        nv = model.NewBoolVar(f"n2_{key[0]}_{key[1]}")
-        model.Add(mv == 2).OnlyEnforceIf(nv)
-        model.Add(mv != 2).OnlyEnforceIf(nv.Not())
-        n2_vars.append(nv)
-    for key, expr in m_cross_expr.items():
-        nv = model.NewBoolVar(f"n2x_{key[0]}_{key[1]}")
-        model.Add(expr == 2).OnlyEnforceIf(nv)
-        model.Add(expr != 2).OnlyEnforceIf(nv.Not())
-        n2_vars.append(nv)
-    for key, val in m_ii.items():
-        if val == 2:
-            n2_vars.append(model.NewConstant(1))
-    model.Minimize(sum(n2_vars))
+    model.Minimize(sum(weights))
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
-    solver.parameters.num_search_workers = 8
-    solver.parameters.random_seed = 20261128
+    solver.parameters.num_search_workers = workers
+    solver.parameters.random_seed = seed
     st = solver.Solve(model)
-    return st, solver, gv, cv, m_ee, m_cross_expr, m_ii, solver.StatusName(st)
+    return st, solver, cv, m_ee, m_cross, m_ii, solver.StatusName(st)
 
 
 def build_schedule(solver, cv, ihg):
@@ -179,23 +171,20 @@ def main():
     if not os.path.exists(IN_PATH):
         print(f"[A2] FAIL: {IN_PATH} missing (run stageA_align.py first)")
         return 1
-    m2c, label_to_member, blocks, J = load()
+    m2c, blocks, J = load()
     wM = morning_matrix(m2c)
     ihg = afternoon_inhouse_groups(blocks)
-
     print(f"[A2] loaded A1: {N_MEMBERS} members, {len(blocks)} afternoon blocks")
     print(f"[A2] morning co-memberships = {sum(wM.values())} (expect 168)")
     assert sum(wM.values()) == 168
 
-    st, solver, gv, cv, m_ee, m_cross, m_ii, status = solve(wM, ihg, blocks, bound=2)
-    print(f"[A2] stage 1 (M<=2, min N2): status = {status}")
+    st, solver, cv, m_ee, m_cross, m_ii, status = solve(wM, ihg, blocks)
+    print(f"[A2] objective = min Sum(M^2) (no artificial max<=2). status = {status}")
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        print("[A2] INFEASIBLE with M<=2 -> bound is NOT attainable; need relaxed run")
+        print("[A2] FAIL: no solution")
         return 2
 
     sched = build_schedule(solver, cv, ihg)
-
-    # 完整核验
     full = []
     for s, day in enumerate(sched):
         sizes = sorted((len(v) for v in day.values()), reverse=True)
@@ -205,7 +194,6 @@ def main():
         full.append(day)
     print("[A2] afternoon capacity OK: 4 sessions x (8,7,7,7), in-house (3,2,2,2)")
 
-    # 汇总 M
     M = {}
     for i, j in itertools.combinations(range(1, N_MEMBERS + 1), 2):
         if j <= N_INHOUSE:
@@ -216,7 +204,6 @@ def main():
             val = solver.Value(m_cross[(i, j)])
         M[(i, j)] = val
 
-    # 独立重算：不经过模型变量，直接从两张排组表数
     M_check = {}
     for i, j in itertools.combinations(range(1, N_MEMBERS + 1), 2):
         v = sum(1 for s in range(3) if m2c[i][s] == m2c[j][s])
@@ -227,37 +214,45 @@ def main():
     assert not mism, f"model vs recount mismatch (first 5): {mism[:5]}"
     print(f"[A2] independent recount matches model on all {len(M)} pairs")
 
-    dist = {k: sum(1 for v in M.values() if v == k) for k in range(0, 8)}
     total = sum(M.values())
     sumsq = sum(v * v for v in M.values())
+    excess = sumsq - total
+    dist = {k: sum(1 for v in M.values() if v == k) for k in range(0, MAX_CO + 1)}
     print()
-    print(f"[A2] ΣM   = {total}   (expect 532)")
-    print(f"[A2] maxM = {max(M.values())}   (bound 2)")
-    print(f"[A2] ΣM²  = {sumsq}   (theoretical lower bound 790)")
-    print(f"[A2] distribution: " + ", ".join(f"{k}次:{dist[k]}" for k in range(8) if dist[k]))
+    print(f"[A2] SumM   = {total}   (expect 532)")
+    print(f"[A2] maxM   = {max(M.values())}")
+    print(f"[A2] SumM^2 = {sumsq}   (2-A lower bound 790)")
+    print(f"[A2] excess = SumM^2 - SumM = {excess}  (objective value)")
+    print(f"[A2] distribution: " + ", ".join(f"{k}:{dist[k]}" for k in range(MAX_CO + 1) if dist[k]))
     assert total == 532
 
-    ih_pairs = [v for (i, j), v in M.items() if j <= N_INHOUSE]
-    cross = [v for (i, j), v in M.items() if i <= N_INHOUSE < j]
-    ee = [v for (i, j), v in M.items() if i > N_INHOUSE]
-    print(f"[A2] pool totals: IH={sum(ih_pairs)} (expect 33), "
-          f"cross={sum(cross)}, EE={sum(ee)}")
-    print(f"[A2] IH 分布: " + ", ".join(f"{k}次:{ih_pairs.count(k)}" for k in sorted(set(ih_pairs))))
+    pools = {"IH": [], "cross": [], "EE": []}
+    for (i, j), v in M.items():
+        if j <= N_INHOUSE:
+            pools["IH"].append(v)
+        elif i > N_INHOUSE:
+            pools["EE"].append(v)
+        else:
+            pools["cross"].append(v)
+    for name, vals in pools.items():
+        d = {k: vals.count(k) for k in range(MAX_CO + 1) if vals.count(k)}
+        print(f"[A2] {name:<5} pairs={len(vals):>3} sum={sum(vals):>4} dist={d}")
 
     gap = sumsq - 790
     print()
-    if gap == 0 and dist[2] == 129 and dist[0] == 3:
-        print("[A2] *** OPTIMAL: 790 ATTAINED ***  -> paper can claim 'we attain the bound'")
-    else:
-        print(f"[A2] bound NOT attained: ΣM² = {sumsq}, gap = +{gap} over 790")
+    print(f"[A2] gap over bound 790: +{gap}")
+    if gap == 0:
+        print("[A2] *** 790 ATTAINED ***")
 
     payload = dict(
+        objective="min Sum(M^2)  <=>  min 2*N2+6*N3+12*N4+20*N5",
+        solver_status=status,
         afternoon_schedule=[{str(k): v for k, v in day.items()} for day in sched],
         morning_schedule=J["morning_schedule"],
         member_to_codeword=J["member_to_codeword"],
         M={f"{i},{j}": v for (i, j), v in M.items()},
         metrics=dict(sum_M=total, max_M=max(M.values()), sum_sq=sumsq,
-                     distribution={str(k): dist[k] for k in range(8)},
+                     distribution={str(k): dist[k] for k in range(MAX_CO + 1)},
                      lower_bound=790, gap=gap),
     )
     with open(OUT_PATH, "w", encoding="utf-8") as fh:
