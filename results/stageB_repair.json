@@ -1,0 +1,1657 @@
+{
+  "base_sum_sq": 846,
+  "scenarios": [
+    {
+      "kind": "cancel",
+      "member": 1,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 786,
+        "sum_sq_after": 786,
+        "delta": 0,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.0
+      },
+      "moves": [
+        {
+          "session": 5,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.002872700002626516
+    },
+    {
+      "kind": "cancel",
+      "member": 2,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 785,
+        "sum_sq_after": 782,
+        "delta": -3,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.0
+      },
+      "moves": [
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.0003580000047804788
+    },
+    {
+      "kind": "cancel",
+      "member": 3,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 785,
+        "sum_sq_after": 786,
+        "delta": 1,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.0
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 6,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0003465999907348305
+    },
+    {
+      "kind": "cancel",
+      "member": 4,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 783,
+        "sum_sq_after": 778,
+        "delta": -5,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 10.857
+      },
+      "moves": [
+        {
+          "session": 2,
+          "member": 3,
+          "from_group": 6,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.00033059999987017363
+    },
+    {
+      "kind": "cancel",
+      "member": 5,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 791,
+        "sum_sq_after": 786,
+        "delta": -5,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.857
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 29,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -5
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.0003332999913254753
+    },
+    {
+      "kind": "cancel",
+      "member": 6,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 784,
+        "sum_sq_after": 784,
+        "delta": 0,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.143
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0002925000007962808
+    },
+    {
+      "kind": "cancel",
+      "member": 7,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 776,
+        "delta": -14,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.857
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -5
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -5
+        }
+      ],
+      "seconds": 0.00037369999336078763
+    },
+    {
+      "kind": "cancel",
+      "member": 8,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 796,
+        "delta": 6,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 8.857
+      },
+      "moves": [
+        {
+          "session": 3,
+          "member": 1,
+          "from_group": 6,
+          "to_group": 3,
+          "delta_sum_sq": 5
+        },
+        {
+          "session": 4,
+          "member": 1,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 6,
+          "member": 1,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.0003643000090960413
+    },
+    {
+      "kind": "cancel",
+      "member": 9,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 789,
+        "sum_sq_after": 786,
+        "delta": -3,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.714
+      },
+      "moves": [
+        {
+          "session": 1,
+          "member": 24,
+          "from_group": 5,
+          "to_group": 6,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 4,
+          "member": 26,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -5
+        }
+      ],
+      "seconds": 0.0003198000049451366
+    },
+    {
+      "kind": "cancel",
+      "member": 10,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 788,
+        "delta": -2,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.714
+      },
+      "moves": [
+        {
+          "session": 3,
+          "member": 1,
+          "from_group": 6,
+          "to_group": 3,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 4,
+          "member": 1,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 6,
+          "member": 1,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -7
+        }
+      ],
+      "seconds": 0.0003495999990263954
+    },
+    {
+      "kind": "cancel",
+      "member": 11,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 786,
+        "sum_sq_after": 784,
+        "delta": -2,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.071
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.00027889999910257757
+    },
+    {
+      "kind": "cancel",
+      "member": 12,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 794,
+        "sum_sq_after": 790,
+        "delta": -4,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.714
+      },
+      "moves": [
+        {
+          "session": 2,
+          "member": 3,
+          "from_group": 6,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 4,
+          "member": 1,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 3,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.00034670000604819506
+    },
+    {
+      "kind": "cancel",
+      "member": 13,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 788,
+        "delta": -2,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 29,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0003652000013971701
+    },
+    {
+      "kind": "cancel",
+      "member": 14,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 784,
+        "sum_sq_after": 786,
+        "delta": 2,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 15.0
+      },
+      "moves": [
+        {
+          "session": 3,
+          "member": 1,
+          "from_group": 6,
+          "to_group": 3,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.00026470000739209354
+    },
+    {
+      "kind": "cancel",
+      "member": 15,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 795,
+        "sum_sq_after": 790,
+        "delta": -5,
+        "n_moves": 5,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 15.0
+      },
+      "moves": [
+        {
+          "session": 2,
+          "member": 3,
+          "from_group": 6,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -5
+        },
+        {
+          "session": 6,
+          "member": 12,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 7,
+          "member": 3,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0008750999986659735
+    },
+    {
+      "kind": "cancel",
+      "member": 16,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 789,
+        "sum_sq_after": 778,
+        "delta": -11,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 15.0
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 4,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -5
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -5
+        }
+      ],
+      "seconds": 0.00047920001088641584
+    },
+    {
+      "kind": "cancel",
+      "member": 17,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 786,
+        "delta": -4,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 26,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0005108000041218475
+    },
+    {
+      "kind": "cancel",
+      "member": 18,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 778,
+        "sum_sq_after": 782,
+        "delta": 4,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 6,
+          "member": 6,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.00039850000757724047
+    },
+    {
+      "kind": "cancel",
+      "member": 19,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 783,
+        "sum_sq_after": 780,
+        "delta": -3,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 5,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.00044439999328460544
+    },
+    {
+      "kind": "cancel",
+      "member": 20,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 789,
+        "sum_sq_after": 788,
+        "delta": -1,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.071
+      },
+      "moves": [
+        {
+          "session": 5,
+          "member": 4,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        }
+      ],
+      "seconds": 0.0004361000028438866
+    },
+    {
+      "kind": "cancel",
+      "member": 21,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 787,
+        "sum_sq_after": 786,
+        "delta": -1,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.714
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 29,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 6,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.00043539999751374125
+    },
+    {
+      "kind": "cancel",
+      "member": 22,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 795,
+        "sum_sq_after": 788,
+        "delta": -7,
+        "n_moves": 5,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 3,
+          "member": 15,
+          "from_group": 6,
+          "to_group": 3,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -7
+        },
+        {
+          "session": 6,
+          "member": 6,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.000538699998287484
+    },
+    {
+      "kind": "cancel",
+      "member": 23,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 786,
+        "sum_sq_after": 782,
+        "delta": -4,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 6,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0004978000069968402
+    },
+    {
+      "kind": "cancel",
+      "member": 24,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 784,
+        "sum_sq_after": 780,
+        "delta": -4,
+        "n_moves": 2,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0003797999961534515
+    },
+    {
+      "kind": "cancel",
+      "member": 25,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 788,
+        "delta": -2,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 29,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 4,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 6,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 7,
+          "member": 10,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0004952000017510727
+    },
+    {
+      "kind": "cancel",
+      "member": 26,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 785,
+        "sum_sq_after": 780,
+        "delta": -5,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 2,
+          "member": 3,
+          "from_group": 6,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 5,
+          "member": 11,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 6,
+          "member": 6,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0004197999951429665
+    },
+    {
+      "kind": "cancel",
+      "member": 27,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 791,
+        "sum_sq_after": 792,
+        "delta": 1,
+        "n_moves": 5,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 15.0
+      },
+      "moves": [
+        {
+          "session": 1,
+          "member": 24,
+          "from_group": 5,
+          "to_group": 6,
+          "delta_sum_sq": 3
+        },
+        {
+          "session": 4,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -3
+        },
+        {
+          "session": 6,
+          "member": 28,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": 1
+        }
+      ],
+      "seconds": 0.0005196999991312623
+    },
+    {
+      "kind": "cancel",
+      "member": 28,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 783,
+        "sum_sq_after": 784,
+        "delta": 1,
+        "n_moves": 3,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.714
+      },
+      "moves": [
+        {
+          "session": 1,
+          "member": 24,
+          "from_group": 5,
+          "to_group": 6,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 4,
+          "member": 29,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0004144000122323632
+    },
+    {
+      "kind": "cancel",
+      "member": 29,
+      "metrics": {
+        "n_members": 28,
+        "sum_sq_before": 790,
+        "sum_sq_after": 788,
+        "delta": -2,
+        "n_moves": 4,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 14.357
+      },
+      "moves": [
+        {
+          "session": 1,
+          "member": 26,
+          "from_group": 5,
+          "to_group": 6,
+          "delta_sum_sq": 1
+        },
+        {
+          "session": 5,
+          "member": 18,
+          "from_group": 1,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 6,
+          "member": 24,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        },
+        {
+          "session": 7,
+          "member": 14,
+          "from_group": 1,
+          "to_group": 2,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0004639000107999891
+    },
+    {
+      "kind": "walkin",
+      "member": 1,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.000730699990526773
+    },
+    {
+      "kind": "walkin",
+      "member": 2,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00030929999775253236
+    },
+    {
+      "kind": "walkin",
+      "member": 3,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00028389999351929873
+    },
+    {
+      "kind": "walkin",
+      "member": 4,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.000275699989288114
+    },
+    {
+      "kind": "walkin",
+      "member": 5,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002646999928401783
+    },
+    {
+      "kind": "walkin",
+      "member": 6,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002612999960547313
+    },
+    {
+      "kind": "walkin",
+      "member": 7,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00025800000003073364
+    },
+    {
+      "kind": "walkin",
+      "member": 8,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002564000023994595
+    },
+    {
+      "kind": "walkin",
+      "member": 9,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.000255900013144128
+    },
+    {
+      "kind": "walkin",
+      "member": 10,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002572000084910542
+    },
+    {
+      "kind": "walkin",
+      "member": 11,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002820999943651259
+    },
+    {
+      "kind": "walkin",
+      "member": 12,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00034139999479521066
+    },
+    {
+      "kind": "walkin",
+      "member": 13,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00026369999977760017
+    },
+    {
+      "kind": "walkin",
+      "member": 14,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00025829998776316643
+    },
+    {
+      "kind": "walkin",
+      "member": 15,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002575999969849363
+    },
+    {
+      "kind": "walkin",
+      "member": 16,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00025499999173916876
+    },
+    {
+      "kind": "walkin",
+      "member": 17,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00026440000510774553
+    },
+    {
+      "kind": "walkin",
+      "member": 18,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 847,
+        "sum_sq_after": 846,
+        "delta": -1,
+        "n_moves": 1,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [
+        {
+          "session": 6,
+          "member": 18,
+          "from_group": 2,
+          "to_group": 4,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0003053999971598387
+    },
+    {
+      "kind": "walkin",
+      "member": 19,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 847,
+        "sum_sq_after": 846,
+        "delta": -1,
+        "n_moves": 1,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [
+        {
+          "session": 4,
+          "member": 19,
+          "from_group": 4,
+          "to_group": 3,
+          "delta_sum_sq": -1
+        }
+      ],
+      "seconds": 0.0003645999968284741
+    },
+    {
+      "kind": "walkin",
+      "member": 20,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0006460000004153699
+    },
+    {
+      "kind": "walkin",
+      "member": 21,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0006861000001663342
+    },
+    {
+      "kind": "walkin",
+      "member": 22,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002936999953817576
+    },
+    {
+      "kind": "walkin",
+      "member": 23,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00025349999486934394
+    },
+    {
+      "kind": "walkin",
+      "member": 24,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.00025290000485256314
+    },
+    {
+      "kind": "walkin",
+      "member": 25,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002505000011296943
+    },
+    {
+      "kind": "walkin",
+      "member": 26,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002565000031609088
+    },
+    {
+      "kind": "walkin",
+      "member": 27,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.207
+      },
+      "moves": [],
+      "seconds": 0.0002514999941922724
+    },
+    {
+      "kind": "walkin",
+      "member": 28,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 846,
+        "sum_sq_after": 846,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 12.828
+      },
+      "moves": [],
+      "seconds": 0.00025440000172238797
+    },
+    {
+      "kind": "walkin",
+      "member": 29,
+      "metrics": {
+        "n_members": 29,
+        "sum_sq_before": 856,
+        "sum_sq_after": 856,
+        "delta": 0,
+        "n_moves": 0,
+        "officer_c1_ok": true,
+        "officer_violator": null,
+        "inhouse_deviation": 13.448
+      },
+      "moves": [],
+      "seconds": 0.000251600009505637
+    }
+  ],
+  "summary": {
+    "n": 58,
+    "moves_mean": 1.6896551724137931,
+    "moves_max": 5,
+    "runtime_max_s": 0.002872700002626516,
+    "c1_all_ok": true
+  }
+}
