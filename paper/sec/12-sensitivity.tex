@@ -2,19 +2,18 @@
 \label{sec:sensitivity}
 
 Two questions matter: how much does the answer depend on choices we made
-arbitrarily, and how much room is there between bound and construction? The second
-has a clean negative answer, which we regard as a result in its own right.
+arbitrarily, and how much room is there between bound and construction?
 
 \subsection{The skeleton sweep}
 
-Which $29$ of the $30$ codewords are used, and which nine go to in-house members,
-is a genuine choice. We enumerated $30$ candidate skeletons; $29$ admit the
-required decomposition.
+Which $29$ of the $30$ codewords are used, and which nine go to in-house members, is a
+genuine choice. We enumerated $30$ candidate skeletons; $29$ admit the required
+decomposition.
 
 \begin{table}[htbp]
 \centering
-\caption{Best $\SSM$ attained by each of the $29$ structurally distinct
-skeletons. min $846$, median $854$, mean $852.8$, max $860$.}
+\caption{Best $\SSM$ attained by each of the $29$ structurally distinct skeletons.
+min $846$, median $854$, mean $852.8$, max $860$.}
 \label{tab:sweep}
 \begin{tabular}{lrlrlr}
 \toprule
@@ -29,92 +28,76 @@ $848$ & $5$  & $852$ & $3$  & $858$ & $2$ \\
 
 The spread is only $14$ units over $29$ skeletons, so the skeleton choice is a
 second-order effect: the first-order cost is the afternoon coupling, not the code.
-And \emph{all} $29$ lie in $[846,860]$, none approaching $790$. That does not prove
-the bound unreachable --- annealing is not exhaustive --- but it makes ``the bound
-is slack'' far more plausible than ``we have not searched hard enough''. We report
-it as evidence, not proof.
+Every skeleton lies in $[846,860]$ and none approaches $790$. That does not prove the
+bound unreachable --- annealing is not exhaustive --- but it makes ``the bound is
+slack'' far more plausible than ``we have not searched hard enough''.
 
 \subsection{Three refinements of the bound, all absorbed}
 
-We identified three natural strengthenings of Theorem~\ref{thm:790} and quantified
-each before investing in it.
-
-\paragraph{Per-vertex degree bounds.} Bounding each member's degree and summing
-gives, for the cross pool, an excess of $2r_i$ per member with
-$r_i\in[9,12]$, hence $2\sum_i r_i = 2\cdot 87 = 174$ --- \emph{identical} to the
-pool-level value of Equation~\eqref{eq:crossval}. The reason is structural: a
-pool's vertex degrees sum to twice its total, so vertex-level and pool-level
-spreading are the same computation. Yield: $0$.
+\paragraph{Per-vertex degree bounds.} Bounding each member's degree and summing gives,
+for the cross pool, an excess of $2r_i$ per member with $r_i\in[9,12]$, hence
+$2\sum_i r_i=174$ --- \emph{identical} to the pool-level value of
+Equation~\eqref{eq:crossval}. The reason is structural: a pool's vertex degrees sum to
+twice its total.
 
 \paragraph{The common-refinement constraint.} Lemma~\ref{lem:refinement} gives
-$\sum_p\binom{a_p}{2}\ge 24$, which the pool argument does not use. Writing the
-external excess as
-$E_{\EE} = 2\sum_p\binom{a_p}{2} + 2\sum_{m_p=1,\,a_p\ge1} a_p$, the first term is
-at least $48$ but the pool bound already requires $84$. Minimising $E_{\EE}$
-exactly over all $(N_0,\dots,N_4)$ with $\sum a_p = 160$, $\sum m_p = 72$ and
-$\sum\binom{a_p}{2}\ge 24$ returns $84$, attained at
-$(54,112,24,0,0)$ where the constraint holds with equality. The absorbing identity
-is $N_0 \le 30 + \sum\binom{a_p}{2}$. Yield: $0$.
+$\sum_p\binom{a_p}{2}\ge24$, which the pool argument does not use. Writing the external
+excess as $E_{\EE}=2\sum_p\binom{a_p}{2}+2\sum_{m_p=1,a_p\ge1}a_p$, the first term is at
+least $48$ but the pool bound already requires $84$. Minimising $E_{\EE}$ exactly over
+all $(N_0,\dots,N_4)$ with $\sum a_p=160$, $\sum m_p=72$ and $\sum\binom{a_p}{2}\ge24$
+returns $84$, attained at $(54,112,24,0,0)$ where the constraint holds with equality.
 
 \paragraph{The triangle constraint.} Suppose an afternoon session has a triangle of
-three in-house members sharing an external block $B$, and suppose each of the three
-partitions the $20$ externals into four disjoint blocks of five --- this is what
-``meeting every external exactly once in the afternoon'' means. In any other session
-the three sit in \emph{different} in-house blocks, because an in-house pair meets at
-most once in the ideal shape; hence they occupy three distinct external blocks, and
-by the partition property each is disjoint from $B$. Three disjoint $5$-blocks
-avoiding $B$ exhaust the $15$ elements outside $B$, so the fourth block of that
-session is $B$ itself, and $B$ recurs in all four sessions. That gives ten external
-pairs with $a_p = 4$ and therefore $\Mij \ge 4$ --- incompatible with the ideal
-shape. So at least one triangle member fails to partition, i.e.\ with
-$O_i = \sum_e\binom{a_{ie}}{2}$ we get $\sum_i O_i \ge 1$. But the ideal permits
-$\sum_i O_i$ up to $87$, so a contradiction needs $\sum_i O_i \ge 88$. Yield: $0$;
-the shortfall is additive ($1$ against $88$), not a matter of a constant factor.
+three in-house members sharing an external block $B$, and each of the three partitions
+the $20$ externals into four disjoint blocks of five. In any other session the three
+sit in different in-house blocks, since an in-house pair meets at most once in the ideal
+shape; so they occupy three distinct external blocks, each disjoint from $B$. Three
+disjoint $5$-blocks avoiding $B$ exhaust the $15$ elements outside $B$, so the fourth
+block is $B$ itself and $B$ recurs in all four sessions. That gives ten external pairs
+with $a_p=4$ and hence $\Mij\ge4$ --- incompatible with the ideal. So at least one
+triangle member fails to partition: with $O_i=\sum_e\binom{a_{ie}}{2}$ we get
+$\sum_i O_i\ge1$. But the ideal permits $\sum_i O_i$ up to $87$, so a contradiction
+needs $\sum_i O_i\ge88$. Yield: $0$.
 
 \begin{table}[htbp]
 \centering
-\caption{Attempts to strengthen $\SSM\ge 790$.}
+\caption{Attempts to strengthen $\SSM\ge790$.}
 \label{tab:yield}
 \begin{tabular}{llr}
 \toprule
 route & what it gives & yield \\
 \midrule
 per-vertex degree bounds & identical to the pool-level value & $0$ \\
-external common-refinement & constrained minimum excess $=84$ & $0$ \\
-triangle constraint & $\sum_i O_i \ge 1$, need $\ge 88$ & $0$ \\
-LP / CP-SAT dual bound & $\SSM \ge 706$ & negative \\
+common-refinement (external) & constrained minimum excess $=84$ & $0$ \\
+triangle constraint & $\sum_i O_i\ge1$, need $\ge88$ & $0$ \\
+LP / CP-SAT dual bound & $\SSM\ge706$ & negative \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-So $\SSM\ge 790$ is \emph{locally stable}: the natural structural refinements are
+So $\SSM\ge790$ is \emph{locally stable}: the natural structural refinements are
 absorbed exactly by the pool-level argument.
 
 \subsection{Two modelling temptations, both measured}
 
-\paragraph{The constraint $\Mij\le 2$ is not free.} Imposing it and minimising
-double meetings gives $\SSM = 866$; without it we reach $846$ with $130$ pairs at
-$2$ and $9$ at $3$. The intuition ``a triple meeting must be wasteful'' fails
-because one triple ($+6$) can buy the removal of several doubles ($-2$ each). This
-is the single most consequential modelling decision in the paper.
+\paragraph{$\Mij\le2$ is not free.} Imposing it gives $\SSM=866$; without it we reach
+$846$ with $130$ pairs at $2$ and $9$ at $3$. The intuition ``a triple meeting must be
+wasteful'' fails because one triple ($+6$) can buy the removal of several doubles
+($-2$ each). This is the most consequential modelling decision in the paper.
 
-\paragraph{Following the ideal's logic costs.} Corollary~\ref{cor:shape} implies
-that in an optimum every cross pair not meeting in the morning meets in the
-afternoon; there are $93$ such pairs. Imposing this and optimising underneath
-yields $\SSM = 886$, worse than $846$. The best schedule deliberately violates the
-ideal's prerequisite.
+\paragraph{Following the ideal's logic costs.} Corollary~\ref{cor:shape} implies that
+in an optimum every cross pair not meeting in the morning meets in the afternoon; there
+are $93$ such pairs. Imposing this and optimising underneath yields $\SSM=886$, worse
+than $846$.
 
-\subsection{What we did not test}
+\subsection{Scope and one discarded construction}
 
-We did not map the bound as a function of the capacity profile, the in-house
-fraction, or the officer count. Equation~\eqref{eq:gen-bound} makes all three easy
-to \emph{evaluate}, and Table~\ref{tab:general} gives four profiles end-to-end, but
-a systematic sweep is the natural next experiment rather than a claim.
+We did not map the bound as a function of the capacity profile, the in-house fraction,
+or the officer count. Equation~\eqref{eq:gen-bound} makes all three easy to
+\emph{evaluate}, and Table~\ref{tab:general} gives four profiles end-to-end, but a
+systematic sweep is the next experiment rather than a claim.
 
-\paragraph{A construction we discarded.} It is worth recording why
-Equation~\eqref{eq:latin} is the square we use. The cyclic square
-$L(x,y) = x+y \bmod 6$ is not idempotent, and the simplest affine variant that
-restores row and column permutations yields only $20$ off-diagonal cells whose three
-entries are distinct --- fewer than the $29$ members. The idempotent, off-diagonally
-deranged square of Equation~\eqref{eq:latin} is what makes Lemma~\ref{lem:30}
-available at all.
+It is also worth recording why Equation~\eqref{eq:latin} is the square we use. The
+cyclic square $L(x,y)=x+y\bmod6$ is not idempotent, and the simplest affine variant
+that restores row and column permutations yields only $20$ off-diagonal cells whose
+three entries are distinct --- fewer than the $29$ members.

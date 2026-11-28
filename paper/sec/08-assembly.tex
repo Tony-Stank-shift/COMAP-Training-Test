@@ -1,82 +1,46 @@
 \section{Assembly and Search}
 \label{sec:assembly}
 
-The three layers are not independent: the morning code determines which pairs
-meet in the morning, which in turn determines what the afternoon must compensate
-for. This section describes how we stitch them together and how we search the
-remaining freedom.
-
 \subsection{The pipeline}
 
-\begin{enumerate}[leftmargin=1.6em]
-\item \textbf{Skeleton selection (A1).} Choose which $29$ of the $30$ codewords of
-Lemma~\ref{lem:30} are used, and which $9$ of those are assigned to the in-house
-members, subject to:
-\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
-\item in each coordinate the in-house multiplicity profile is $(2,2,2,1,1,1)$;
-\item in each session the group of size $4$ contains exactly one in-house member
-(this is the deviation-minimising choice of Assumption~\ref{as:inh}; relaxing it
-costs $+0.6207$ per session, see Equation~\eqref{eq:dev});
-\item the internal pairs induced by coordinates $1,2,3$ form three
-edge-disjoint $3$-matchings on the nine in-house vertices;
-\item the remaining $27$ in-house edges decompose into four copies of
-$K_3\cup 3K_2$.
-\end{enumerate}
-Conditions (a)--(b) make the morning layer valid; (c)--(d) realise
-Theorem~\ref{thm:ih}. The output is a complete \emph{skeleton}: a
-member-to-codeword map fixing all three morning sessions, plus the in-house block
-structure of all four afternoon sessions.
-\item \textbf{Afternoon assignment (A2).} With the skeleton fixed, assign the $20$
-external members to the four groups of each afternoon session. The
-in-house content of every afternoon group is already determined by the skeleton,
-so each external's choice of group determines exactly which in-house members they
-meet.
-\item \textbf{Local improvement.} Run simulated annealing on the afternoon
-assignment, using the incremental $\Delta\SSM$ of moving one external between
-groups. A move preserves feasibility because all groups contain exactly five
-externals, so swapping two externals between two groups in the same session never
-changes a capacity.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Skeleton selection.} Choose which $29$ of the $30$ codewords are used and
+which nine go to in-house members, subject to: (a) in each coordinate the in-house
+multiplicities are $(2,2,2,1,1,1)$; (b) in each session the size-$4$ group holds
+exactly one in-house member, the deviation-minimising choice of
+Assumption~\ref{as:inh}; (c) the internal pairs induced by coordinates $1,2,3$ form
+three edge-disjoint $3$-matchings; (d) the remaining $27$ in-house edges decompose
+into four copies of $K_3\cup3K_2$. Conditions (a)--(b) make the morning valid;
+(c)--(d) realise Theorem~\ref{thm:ih}. The output is a complete skeleton.
+\item \textbf{Afternoon assignment.} With the skeleton fixed, assign the $20$
+externals to the four groups of each afternoon session; the in-house content of each
+group is already determined, so an external's choice determines exactly which
+in-house members they meet.
+\item \textbf{Local improvement.} Anneal the afternoon assignment using the exact
+incremental $\Delta\SSM$ of one exchange. All groups hold five externals, so an
+exchange never changes a capacity.
 \end{enumerate}
 
-\subsection{Skeleton selection as a constraint program}
+Step 1 is a feasibility problem with awkward side constraints and we solve it with
+the CP-SAT solver of OR-Tools~\cite{ortools}. The decomposition condition (d) is
+checked by an explicit routine rather than encoded: the model proposes a skeleton,
+the routine produces a decomposition or fails, and a no-good clause removes the
+candidate. We cap the enumeration at $30$ skeletons; $29$ admit a decomposition and
+one does not.
 
-Step A1 is a feasibility problem with a small search space but awkward side
-constraints, and we solve it with the CP-SAT solver of
-OR-Tools~\cite{ortools}. The constraint that the induced matchings must decompose
-compatibly with four copies of $K_3\cup 3K_2$ is checked by an explicit
-decomposition routine rather than encoded in the model: the model proposes a
-candidate skeleton, the routine either produces a decomposition or fails, and a
-no-good clause removes the candidate. We cap the enumeration at $30$ skeletons.
-
-Of the $30$ candidates produced, $29$ admit a decomposition of $K_9$ minus a
-$3$-matching into $3$ matchings and $4$ copies of $K_3 \cup 3K_2$; one does not and
-is discarded. The remaining $29$ are structurally distinct: the $29$ (kept-codeword
-set, in-house assignment) pairs are pairwise distinct, and they differ in one or the
-other of the two --- six of them share an in-house assignment with another skeleton
-but keep a different codeword set. Section~\ref{sec:sensitivity} reports the
-quality attained by each.
-
-\subsection{Afternoon assignment}
-
-For the annealing we use the exact incremental change in $\SSM$ rather than a
-recomputation. Moving external $e$ from group $A$ to group $B$ in one session
-changes the multiplicity of exactly the pairs $\{e,x\}$ with $x \in (A\cup B)
-\setminus\{e\}$, all by $\pm 1$. Since an afternoon group holds five externals
-plus two or three in-house members, that is at most $7+7=14$ pairs, so the move
-costs $O(1)$ to evaluate and tens of millions of moves are affordable.
-
-
-
-The temperature schedule is geometric from $\theta_1 = 1.2$ to $\theta_T = 0.02$,
-and we run several restarts, keeping the best.
+For step 3 the incremental change is the whole point. Exchanging externals $e,f$
+between groups $A,B$ in one session alters exactly the pairs $\{e,x\}$, $\{f,x\}$ with
+$x\in(A\cup B)\setminus\{e,f\}$. Since an afternoon group holds five externals plus
+two or three in-house members, that is at most sixteen pairs, so an exchange costs
+$O(1)$ and tens of millions are affordable under a geometric schedule from
+$\theta_0=1.2$ to $0.02$ with several restarts.
 
 \begin{remark}[What we deliberately do not do]
-We do not model the whole instance as a single integer program. We tried: the
-natural formulation, with $\SSM$ linearised as
-$2N_2+6N_3+12N_4+20N_5$ (using $\sum\Mij = 532$), stalls badly. Given $600$
-seconds and eight workers the CP-SAT solver reached only a feasible schedule at
-$\SSM = 876$, worse than the annealing started from a good skeleton. A
-$900$-second run of the same model produced an LP-based dual bound equivalent to
-$\SSM \ge 706$, far weaker than the combinatorial bound $790$. The structure is
-what makes this instance tractable, not the solver.
+\label{rem:solver}
+Modelling the whole instance as one integer program does not work. With $\SSM$
+linearised as $2N_2+6N_3+12N_4+20N_5$ (using $\sum\Mij=532$), the CP-SAT solver gave
+only $\SSM=876$ after $600$ seconds with eight workers --- worse than annealing from a
+good skeleton --- and a $900$-second run produced an LP-based dual bound equivalent to
+$\SSM\ge706$, far weaker than the combinatorial $790$. The structure, not the solver,
+is what makes this instance tractable.
 \end{remark}

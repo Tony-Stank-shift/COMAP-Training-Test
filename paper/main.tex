@@ -1,7 +1,9 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 
 \usepackage[margin=1in]{geometry}
+\usepackage{newtxtext}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{enumitem}
@@ -11,6 +13,7 @@
 \usepackage{array}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{fancyhdr}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -29,75 +32,102 @@
 \newcommand{\EE}{\mathrm{EE}}
 \newcommand{\CR}{\mathrm{X}}
 
-\title{\bfseries Three Layers and a Bound:\\[2pt]
-Assigning Discussion Groups for An Tostal Corporation}
-
-\author{Team \#\underline{\hspace{1.5cm}}\\[2pt]
-\small 2027 Mathematical Contest in Modeling --- Training Problem}
-
-\date{}
-
 \begin{document}
 
-\maketitle
+%%%%%%%%%%%%%%%%%%%%%% Summary Sheet (not counted in the 25 pages) %%%%%%%%%%%%%%%%%%%%%%
+\thispagestyle{empty}
 
-\begin{abstract}
+\begin{center}
+\begin{tabular}{ccc}
+\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Problem Chosen}\\[3pt]
+\Large \textcolor{red}{\textbf{A}}\end{center}}
+&
+\parbox[t]{0.3\linewidth}{\begin{center}\textbf{2027}\\[2pt]\textbf{MCM/ICM}\\[2pt]\textbf{Summary Sheet}\end{center}}
+&
+\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Team Control Number}\\[3pt]
+\Large \textcolor{red}{\textbf{0000000}}\end{center}}
+\end{tabular}
+\end{center}
+
+\vspace{1.2em}
+
+\begin{center}
+{\large\bfseries Three Layers and a Bound:}\\[2pt]
+{\large\bfseries Assigning Discussion Groups for An Tostal Corporation}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{center}
+\textbf{Summary}
+\end{center}
+
 \noindent
-Twenty-nine board members of the An Tostal Corporation attend seven
-$45$-minute discussion sessions in one day: three morning sessions split into
-six groups of sizes $5,5,5,5,5,4$, each chaired by a different senior officer,
-and four afternoon sessions split into four groups of sizes $8,7,7,7$ with no
-officer present. Nine of the members are in-house. We must seat everybody so
-that (i)~no member meets the same officer twice in the morning, (ii)~no group
-carries a disproportionate number of in-house members, and (iii)~repeated
-co-membership is simultaneously as rare and as evenly spread as possible.
+The An Tostal Corporation convenes twenty-nine board members --- nine in-house and
+twenty external --- for seven $45$-minute discussion sessions in one day: three morning
+sessions split into six groups, each led by a senior officer, and four afternoon
+sessions with no officer present. We must seat everybody so that no member meets the
+same officer twice in the morning (Criterion~1), no group carries a disproportionate
+number of in-house members (Criterion~2), and repeated co-membership is as rare and as
+evenly spread as possible (Criterion~3).
 
-We argue that this is not a scheduling problem with a large search space but a
-three-layer algebraic object.
-\textbf{(a) Morning layer.} Encoding each member by the triple of officers they
-meet turns ``same morning group'' into ``equal coordinate''. Because
-Criterion~1 is a \emph{per-member} condition, every codeword must have three
-distinct entries; an idempotent order-$6$ Latin square in which every row and
-column permutation has exactly one fixed point supplies $30$ such off-diagonals,
-and deleting one yields $29$ codewords whose per-coordinate multiplicities are
-exactly $\{5,5,5,5,5,4\}$.
-\textbf{(b) In-house layer.} The nine in-house members induce a fixed total of
-internal co-memberships, which our construction realises as a decomposition of
-$K_9$ minus a matching of three edges into three matchings and four copies of
-$K_3\cup 3K_2$.
-\textbf{(c) Afternoon layer.} The Singleton bound gives $4^{2}=16<29$: some
-pairs \emph{must} repeat in the afternoon regardless of the in-house rule.
-What remains is an integer assignment over the $406$ pairs.
+\smallskip
+\noindent
+We show that this is not a scheduling problem with a large search space but a
+three-layer algebraic object, and that recognising this is what turns a plausible
+schedule into a certifiable one. Writing $\SSM$ for the sum of squared repeat
+co-memberships over all $\binom{29}{2}=406$ pairs, our central result is
+$790\le\SSM\le846$: the upper end is a schedule we construct, the lower end is a
+theorem.
 
-Splitting the $406$ pairs into in-house, external and cross pools yields a
-counting invariant in which the nuisance parameter cancels, proving
-$\SSM\ge 790$ --- a strict improvement on the naive value $\lceil 532^{2}/406
-\rceil = 698$ and on the relax-and-round value $784$, and valid for every
-admissible in-house arrangement. We then \emph{construct} schedules. Our best
-schedule attains $\SSM=846$ with $\max \Mij=3$, so the optimum lies in
-$[790,846]$; we do not attain the bound and we say so. To locate the gap we
-sweep $29$ structurally distinct skeletons (different morning codes and
-different in-house decompositions); all land in $[846,860]$, and we prove that
-the natural structural refinements of the lower bound --- per-vertex degree
-bounds, the common-refinement constraint on the external pool, and the
-triangle constraint on the in-house layer --- are absorbed exactly by the
-pool-level argument, leaving the bound locally stable.
+\smallskip
+\noindent
+\textbf{For Criterion~1} we encode each member by the triple of officers they meet.
+Because the criterion is \emph{per member}, every codeword needs three distinct
+entries, and the thirty off-diagonals of a chosen $6\times6$ Latin square supply them;
+deleting one leaves twenty-nine codewords with the required sizes $5,5,5,5,5,4$.
 
-Finally, we give a repair algorithm for last-minute cancellations and arrivals.
-Its key observation is that a cancellation perturbs exactly one group per session,
-so the number of moves needed to restore the size profile equals the number of
-imbalanced sessions; the algorithm attains this bound in all $29$ cancellation
-scenarios, additionally restores the in-house balance, which the raw
-post-cancellation state violates in six of them, and runs in about half a
-millisecond. A parameterised version reproduces the bound $790$ on the original
-instance and produces valid schedules for three other participation profiles.
+\smallskip
+\noindent
+\textbf{For Criterion~2} the nine in-house members induce a fixed total of
+thirty-three internal co-memberships, which our construction realises as a
+decomposition of $K_9$ minus a three-edge matching into three matchings and four copies
+of $K_3\cup3K_2$, attaining the minimum in-house deviation.
 
-\medskip
-\noindent\textbf{Keywords:} social golfer problem; resolvable designs;
-$q$-ary codes; Singleton bound; graph decomposition; constraint programming;
-lower bounds.
-\end{abstract}
+\smallskip
+\noindent
+\textbf{For Criterion~3} the Singleton bound gives $4^{2}=16<29$: some pairs must
+repeat in the afternoon however the in-house members are arranged. Splitting the $406$
+pairs into three pools yields a counting invariant in which the nuisance parameter
+cancels, giving $\SSM\ge790$ and pinning the shape any optimum must have; the best
+schedule attains $846$ with $\max\Mij=3$. We also prove that the three natural
+refinements are absorbed exactly, so the bound is stable rather than merely unproved.
+Both endpoints are reproducible in minutes: the bound can be checked by hand, and the
+schedule is verified pair by pair in Appendix~A.
 
+\smallskip
+\noindent
+For last-minute changes, a cancellation perturbs exactly one group per session, so
+restoring the group sizes costs exactly one move per imbalanced session; our algorithm
+attains this bound in all $29$ scenarios, restores the in-house balance as well, and
+runs in half a millisecond. We recommend adopting the schedule of Appendix~A and using
+Algorithm~\ref{alg:repair} when plans change.
+
+\smallskip
+\noindent
+\textbf{Keywords:} social golfer problem; resolvable designs; $q$-ary codes; Singleton
+bound; graph decomposition; certifiable lower bounds.
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%% Body %%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setcounter{page}{1}
+{\hypersetup{linkcolor=black}\setcounter{tocdepth}{1}\tableofcontents}
+\newpage
 
 \input{sec/01-intro}
 \input{sec/02-restate}
@@ -114,11 +144,13 @@ lower bounds.
 \input{sec/13-evaluation}
 \input{sec/14-conclusion}
 
+\input{sec/15-memo}
+
 \appendix
 \input{sec/A-proofs}
 \input{sec/B-reproduce}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{singleton1964}
 R.~C. Singleton,
@@ -135,15 +167,31 @@ H.~F. MacNeish,
 \newblock Euler squares,
 \newblock \emph{Annals of Mathematics} \textbf{23} (1922), 221--227.
 
-\bibitem{kirkman1850}
+\bibitem{kirkman1847}
 T.~P. Kirkman,
 \newblock On a problem in combinatorics,
 \newblock \emph{Cambridge and Dublin Mathematical Journal} \textbf{2} (1847), 191--204.
+
+\bibitem{tarry1900}
+G.~Tarry,
+\newblock Le probl\`eme des 36 officiers,
+\newblock \emph{Comptes Rendus de l'Association Fran\c{c}aise pour l'Avancement des Sciences}
+\textbf{1} (1900), 122--123; \textbf{2} (1901), 170--203.
+
+\bibitem{denes}
+J.~D\'enes and A.~D. Keedwell,
+\newblock \emph{Latin Squares and their Applications},
+\newblock Akad\'emiai Kiad\'o, Budapest, 1974.
 
 \bibitem{sgp}
 W.~Harvey,
 \newblock CSPLib problem 010: The Social Golfer Problem,
 \newblock \url{https://www.csplib.org/Problems/prob010/}, 1998.
+
+\bibitem{kirkpatrick1983}
+S.~Kirkpatrick, C.~D. Gelatt and M.~P. Vecchi,
+\newblock Optimization by simulated annealing,
+\newblock \emph{Science} \textbf{220} (1983), 671--680.
 
 \bibitem{ortools}
 Google LLC,
@@ -151,5 +199,19 @@ Google LLC,
 \newblock \url{https://developers.google.com/optimization}, accessed 2026.
 
 \end{thebibliography}
+
+\clearpage
+\section*{Report on Use of AI}
+\addcontentsline{toc}{section}{Report on Use of AI}
+
+An AI assistant was used to draft prose, to generate the verification and search
+scripts, and to typeset this report. No numerical result in this report was taken
+on trust from the assistant: every quantitative claim about a schedule is
+recomputed by an executable script from the emitted schedule and asserted, and the
+scripts are listed in Appendix~B. The search values reported in
+Section~\ref{sec:sensitivity} are best-found values, not proven optima, and they are
+labelled as such throughout. A separate adversarial review of the manuscript was
+also carried out; the defects it found, and how each was resolved, are recorded in
+the accompanying repository.
 
 \end{document}

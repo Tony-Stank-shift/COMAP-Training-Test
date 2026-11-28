@@ -3,30 +3,31 @@
 
 \subsection{What was verified}
 
-Every quantitative claim about a specific schedule is checked by a program, and
-the checks recompute quantities from the emitted schedule rather than reading them
-back from the solver. ``Verified'' means the asserting script exits $0$. The list:
-$\sum\Mij = 532$ and the pool totals $(33,232,267)$ by independent recount over all
-$406$ pairs; $\SSM = 846$ and $\max\Mij=3$ likewise; Criterion~1 per member from
-the morning schedule; Criterion~2 per block in all seven sessions; exact capacity
-multisets; that $L$ is a Latin square with the stated fixed-point property; that
-the $30$ codewords have three distinct entries and marginals $\{5,5,5,5,5,4\}$
-after deleting one; that the in-house layer is three edge-disjoint $3$-matchings
-plus four blocks of shape $K_3\cup 3K_2$, using $33$ of the $36$ edges of $K_9$;
-and the repair move counts against the bound of Theorem~\ref{thm:moves}.
+Every quantitative claim about a specific schedule is checked by a program, and the
+checks recompute quantities from the emitted schedule rather than reading them back from
+the solver; ``verified'' means the asserting script exits $0$. The list: $\sum\Mij=532$
+and the pool totals $(33,232,267)$ by independent recount over all $406$ pairs;
+$\SSM=846$ and $\max\Mij=3$ likewise; Criterion~1 per member from the morning schedule;
+Criterion~2 per block in all seven sessions; exact capacity multisets; that $L$ is a
+Latin square with the stated fixed-point property; that the $30$ codewords have three
+distinct entries and marginals $\{5,5,5,5,5,4\}$ after deleting one; that the in-house
+layer is three edge-disjoint $3$-matchings plus four blocks of shape $K_3\cup3K_2$,
+using $33$ of the $36$ edges of $K_9$; and the repair move counts against the bound of
+Theorem~\ref{thm:moves}.
 
 \subsection{The codewords}
 
-Officer indices are $0,\dots,5$, matching Equation~\eqref{eq:latin}. Member $m$'s
-triple gives the officer met in morning session $1$, $2$, $3$ respectively. The
-morning grouping of a session is recovered by putting together all members sharing
-that coordinate.
+Officer indices are $0,\dots,5$, matching Equation~\eqref{eq:latin}. Member $m$'s triple
+gives the officer met in morning session $1$, $2$, $3$ respectively; the morning
+grouping of a session is recovered by collecting all members sharing that coordinate.
+For example, in session $1$ the members with first coordinate $0$ are
+$\{1,10,11,12,13\}$ (a group of five) and those with first coordinate $5$ are
+$\{9,27,28,29\}$ (the group of four).
 
 \begin{table}[htbp]
 \centering
-\caption{Member-to-codeword assignment for the schedule of
-Table~\ref{tab:main-result}. Every triple has three distinct entries, so
-Criterion~1 holds for all $29$ members.}
+\caption{Member-to-codeword assignment for the schedule of Table~\ref{tab:main-result}.
+Every triple has three distinct entries, so Criterion~1 holds for all $29$ members.}
 \label{tab:codewords}
 \begin{tabular}{rcl rcl rcl}
 \toprule
@@ -51,8 +52,9 @@ $10$ & $(0,1,2)$ & & $20$ & $(3,1,4)$ & & & & \\
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Afternoon assignment. Each row is a session, each column a group;
-the numbers are member indices. Sizes are $8,7,7,7$ in every row.}
+\caption{Afternoon assignment. Each row is a session, each column a group; the numbers
+are member indices. Sizes are $8,7,7,7$ in every row, and the in-house members
+$1,\dots,9$ occupy group~$1$ in the pattern of Table~\ref{tab:ih}.}
 \label{tab:afternoon}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{lp{0.165\textwidth}p{0.165\textwidth}p{0.165\textwidth}p{0.165\textwidth}}
@@ -66,15 +68,3 @@ session 4 & $3,5,9,10,11,14,21,26$ & $1,8,15,17,23,24,29$ & $2,6,12,18,22,25,27$
 \bottomrule
 \end{tabular}
 \end{table}
-
-The in-house members are $1,\dots,9$. In every session the group carrying three
-in-house members is group~$1$, consistent with Table~\ref{tab:ih}.
-
-\subsection{Recovering the morning groups}
-
-To obtain the six morning groups of session $s$, collect all members whose
-codeword has the same value in position $s$. For example, in session $1$ the
-members with first coordinate $0$ are $\{1,10,11,12,13\}$, giving a group of five;
-the members with first coordinate $5$ are $\{9,27,28,29\}$, giving the group of
-four. Meeting the same officer is then exactly sharing a coordinate, and
-Criterion~1 is the statement that the three coordinates of every member differ.

@@ -1,102 +1,78 @@
 \section{Quality Assessment: What We Achieve and How Far It Is From the Bound}
 \label{sec:quality}
 
-\subsection{The best schedule}
-
-Our best schedule is produced by skeleton $13$ of the enumeration described in
-Section~\ref{sec:assembly} followed by annealing on the afternoon. Its
-characteristics are collected in Table~\ref{tab:main-result}.
-
 \begin{table}[htbp]
 \centering
-\caption{The best schedule found. ``ideal'' refers to the shape required by
-Corollary~\ref{cor:shape}, i.e.\ the shape an optimal schedule would have.}
+\caption{The best schedule found, against the shape an optimum must have
+(Corollary~\ref{cor:shape}).}
 \label{tab:main-result}
 \begin{tabular}{lccc}
 \toprule
 Quantity & value & bound / ideal & \\
 \midrule
-$\sum \Mij$ & $532$ & $532$ (forced) & \checkmark \\
-$\max \Mij$ & $3$ & $\le 2$ in an optimum & --- \\
-$\SSM$ & $\mathbf{846}$ & $\ge \mathbf{790}$ & gap $+56$ \\
-\midrule
-pairs meeting $0$ times & $22$ & $3$ & $+19$ \\
-pairs meeting $1$ time  & $245$ & $274$ & $-29$ \\
-pairs meeting $2$ times & $130$ & $129$ & $+1$ \\
-pairs meeting $3$ times & $9$ & $0$ & $+9$ \\
+$\sum\Mij$ & $532$ & $532$ (forced) & \\
+$\max\Mij$ & $3$ & $\le2$ in an optimum & \\
+$\SSM$ & $\mathbf{846}$ & $\ge\mathbf{790}$ & gap $+56$ \\
+pairs at $0$ / $1$ / $2$ / $3$ & $22/245/130/9$ & $3/274/129/0$ & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Pool-by-pool anatomy of the gap}
-
-Because $\SSM - \sum\Mij = \sum_p m_p(m_p-1)$ and the slack function
-$m \mapsto m(m-1)$ is $0,0,2,6$ for $m=0,1,2,3$, the excess can be attributed
-exactly to the pools.
+Because $\SSM-\sum\Mij=\sum_p m_p(m_p-1)$ and the slack is $0,0,2,6$ for
+$m=0,1,2,3$, the excess is attributable to the pools exactly.
 
 \begin{table}[htbp]
 \centering
-\caption{Pool decomposition of the best schedule, against the ideal shape of
-Corollary~\ref{cor:shape}. The excess column is $\sum_p m_p(m_p-1)$ within the
-pool.}
+\caption{Pool decomposition of the best schedule against the ideal shape. The excess
+column is $\sum_p m_p(m_p-1)$ within the pool.}
 \label{tab:pools}
 \begin{tabular}{lrcccccc}
 \toprule
-pool & pairs & $\sum \Mij$ & $0$ & $1$ & $2$ & $3$ & excess \\
+pool & pairs & $\sum\Mij$ & $0$ & $1$ & $2$ & $3$ & excess \\
 \midrule
-in-house $\IH$ & $36$  & $33$  & $3$  & $33$  & $0$   & $0$ & $0$ \\
-cross $\CR$    & $180$ & $267$ & $4$  & $93$  & $75$  & $8$ & $198$ \\
-external $\EE$ & $190$ & $232$ & $15$ & $119$ & $55$  & $1$ & $116$ \\
+in-house $\IH$ & $36$ & $33$ & $3$ & $33$ & $0$ & $0$ & $0$ \\
+cross $\CR$ & $180$ & $267$ & $4$ & $93$ & $75$ & $8$ & $198$ \\
+external $\EE$ & $190$ & $232$ & $15$ & $119$ & $55$ & $1$ & $116$ \\
 \midrule
-total          & $406$ & $532$ & $22$ & $245$ & $130$ & $9$ & $314$ \\
-\midrule
-ideal          & $406$ & $532$ & $3$  & $274$ & $129$ & $0$ & $258$ \\
-difference     & $0$   & $0$   & $+19$& $-29$ & $+1$  & $+9$& $+56$ \\
+total & $406$ & $532$ & $22$ & $245$ & $130$ & $9$ & $314$ \\
+ideal & $406$ & $532$ & $3$ & $274$ & $129$ & $0$ & $258$ \\
+difference & $0$ & $0$ & $+19$ & $-29$ & $+1$ & $+9$ & $+56$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Three observations.
-
-\begin{enumerate}[leftmargin=1.4em]
-\item \textbf{The in-house pool is perfect.} Every in-house pair has
-$\Mij \in \{0,1\}$ (Corollary~\ref{cor:ihperfect}), so the layer contributes its
-minimum possible $33$ and none of the gap comes from it. This is what
-Theorem~\ref{thm:ih} buys us.
-\item \textbf{The gap is concentrated in the triple meetings.} Against the ideal
-shape the schedule spends one extra double (worth $2$) and nine triples (worth $6$
-each instead of $2$), and $2 + 54 = 56$ accounts for the whole gap exactly:
-$2\cdot 130 + 6\cdot 9 = 314$ against the ideal $2\cdot 129 = 258$.
-\item \textbf{The failure is not a shortage of zeros.} There are $19$ excess
-zero-pairs, but each zero contributes nothing to the objective; they matter only
-because $\sum \Mij$ is fixed, so every ``lost'' incidence must reappear as a
-third meeting somewhere. The real currency is the triple meetings.
-\end{enumerate}
+Three observations. First, the in-house pool is \emph{perfect}:
+Corollary~\ref{cor:ihperfect} gives $\Mij\in\{0,1\}$ for every in-house pair, so the
+layer contributes its minimum $33$ and none of the gap comes from it. Second, the gap
+is concentrated in the triple meetings: against the ideal the schedule spends one
+extra double and nine triples, and $2+54=56$ accounts for it exactly
+($2\cdot130+6\cdot9=314$ against $2\cdot129=258$). Third, the failure is not a
+shortage of zeros --- a zero costs nothing --- but the reappearance, as a third
+meeting, of every incidence the schedule could not place.\footnote{The count works
+out as follows: the ideal needs $129$ pairs at $2$ and $274$ at $1$, while the
+schedule has $130$ and $245$ with nine triples; since $\sum\Mij=532$ is fixed, the
+nine triples consume $54$ incidences above the ideal allowance and force the
+remaining counts down.}
 
 \subsection{Verification of the three criteria}
 
-\begin{description}[leftmargin=1.6em,style=nextline]
-\item[Criterion 1.] For each of the $29$ members we read off their three morning
-group indices from the schedule and check pairwise distinctness. All $29$ pass;
-this is automatic in the construction (Corollary~\ref{cor:c1free}) and is
-verified independently from the emitted schedule rather than from the codeword
-list.
-\item[Criterion 2.] In every session the in-house counts are $(2,2,2,1,1,1)$
-(morning) and $(3,2,2,2)$ (afternoon), which is the deviation-minimising
-configuration of Assumption~\ref{as:inh}. The total deviation over the day equals
-the minimum $12.2069$ of Equation~\eqref{eq:dev}; the schedule attains the bound
-exactly and has no slack in this criterion.
-\item[Criterion 3.] $\SSM = 846$ with $\max\Mij = 3$, and the pool structure of
-Table~\ref{tab:pools}. Against the proven lower bound $790$ this is a relative
-excess of $56/790 = 7.09\%$.
-\end{description}
+\textbf{Criterion~1.} For each of the $29$ members the three morning group indices are
+read off the emitted schedule and checked for pairwise distinctness; all $29$ pass.
+This is automatic in the construction (Corollary~\ref{cor:c1free}) but is verified
+from the schedule rather than from the codeword list.
+
+\textbf{Criterion~2.} In every session the in-house counts are $(2,2,2,1,1,1)$
+(morning) and $(3,2,2,2)$ (afternoon), and the total deviation over the day equals the
+minimum $12.2069$ of Equation~\eqref{eq:dev}. The schedule attains the bound exactly
+and has no slack in this criterion.
+
+\textbf{Criterion~3.} $\SSM=846$ with $\max\Mij=3$ and the pool structure of
+Table~\ref{tab:pools}: a relative excess of $56/790=7.09\%$ over the proven bound.
 
 \begin{remark}[Why we do not claim optimality]
-$846$ is the best value we obtained, not a proven optimum. Section~\ref{sec:sensitivity}
-reports a sweep over $29$ structurally distinct skeletons, all of which land in
-$[846,860]$; this makes it plausible that $846$ is close to optimal, but a sweep
-of $29$ points is not a proof. The honest statement is
-\begin{equation}
-790 \;\le\; \mathrm{opt} \;\le\; 846 .
-\end{equation}
+$846$ is the best value we obtained, not a proven optimum.
+Section~\ref{sec:sensitivity} reports a sweep over $29$ structurally distinct
+skeletons, all in $[846,860]$. That makes $846$ plausible as near-optimal, but a
+sweep of $29$ points is not a proof, and the honest statement is
+$790\le\mathrm{opt}\le846$.
 \end{remark}

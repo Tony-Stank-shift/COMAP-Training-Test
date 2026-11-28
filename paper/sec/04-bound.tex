@@ -1,124 +1,86 @@
 \section{A Lower Bound: Three Pools and Even Spreading}
 \label{sec:bound}
 
-This section proves the paper's central inequality,
-$\SSM \ge 790$, and identifies the shape any optimal schedule must have. The
-argument has two ingredients: an invariant that fixes the co-membership totals of
-three pools of pairs, and a convexity step that spreads each pool as evenly as
-its total allows. Neither ingredient uses Criterion~1, so the bound holds even
-for schedules that violate it.
+This section proves $\SSM\ge790$ and identifies the shape any optimal schedule must
+have. Two ingredients: an invariant fixing the co-membership totals of three pools
+of pairs, and a convexity step spreading each pool as evenly as its total allows.
+Neither uses Criterion~1, so the bound holds even for schedules that violate it.
 
 \subsection{Counting, and why perfect balance is impossible}
 
-By Equation~\eqref{eq:total},
+By Equation~\eqref{eq:total} the sessions always create
 \begin{equation}
-\sum_{s=1}^{3}\sum_{B\in\mathcal{P}_s}\binom{|B|}{2}
-= 3\left(5\binom{5}{2}+\binom{4}{2}\right) = 3\cdot 56 = 168,
+3\left(5\binom{5}{2}+\binom{4}{2}\right)=3\cdot 56=168,
+\qquad
+4\left(\binom{8}{2}+3\binom{7}{2}\right)=4\cdot 91=364,
 \end{equation}
-\begin{equation}
-\sum_{s=4}^{7}\sum_{B\in\mathcal{P}_s}\binom{|B|}{2}
-= 4\left(\binom{8}{2}+3\binom{7}{2}\right) = 4\cdot 91 = 364,
-\end{equation}
-so the schedule always creates $168 + 364 = 532$ co-membership incidences across
-$\binom{29}{2} = 406$ pairs. The mean multiplicity is
-\begin{equation}
-\bar{M} \;=\; \frac{532}{406} \;=\; \frac{266}{203} \;=\; 1.3103448\ldots
-\end{equation}
-which is not an integer. A schedule in which every pair met either
-$\lfloor \bar M \rfloor = 1$ or $\lceil \bar M \rceil = 2$ times would need
-exactly $532 - 406 = 126$ pairs at $2$ and $280$ pairs at $1$. Call such a
-schedule \emph{perfectly balanced}. We will show none exists, but the relaxation
-is still worth recording because it gives a first bound.
+co-membership incidences, so $168+364=532$ in total across $\binom{29}{2}=406$ pairs.
+The mean multiplicity is $\bar M=532/406=266/203=1.3103\ldots$, not an integer. A
+schedule in which every pair met either $1$ or $2$ times would need exactly $126$
+pairs at $2$ and $280$ at $1$.
 
 \begin{proposition}[Relaxation bound]
 \label{prop:784}
-Every schedule satisfies $\SSM \ge 784$.
+Every schedule satisfies $\SSM\ge784$.
 \end{proposition}
 
 \begin{proof}
-Ignoring all structure, we minimise $\sum_{p=1}^{406} m_p^2$ over non-negative
-integers $m_p$ subject to $\sum_p m_p = 532$. By convexity the minimum places
-the $532$ units as evenly as possible: $126$ pairs receive $2$ and $280$ receive
-$1$, giving $126\cdot 4 + 280\cdot 1 = 504 + 280 = 784$.
+Ignoring all structure, minimise $\sum_{p=1}^{406}m_p^2$ over non-negative integers
+with $\sum_p m_p=532$. By convexity the minimum spreads the $532$ units as evenly as
+possible: $126$ pairs receive $2$ and $280$ receive $1$, giving
+$126\cdot4+280=784$.
 \end{proof}
 
-$784$ is the value usually obtained by ``relax and round''. We now show it is
-not attainable, and that the true floor is $6$ higher.
+\subsection{The three pools}
 
-\subsection{Three pools}
-
-Split the pairs by type:
-\begin{equation}
-\IH = \binom{9}{2} = 36,\qquad
-\EE = \binom{20}{2} = 190,\qquad
-\CR = 9\cdot 20 = 180 .
-\label{eq:pools}
-\end{equation}
-Write $S_{\IH}, S_{\EE}, S_{\CR}$ for the sums of $\Mij$ over each pool. The
-numbers in Equation~\eqref{eq:pools} are fixed by the instance; the sums are not,
-but they are almost fixed, in the following precise sense.
-
-\subsection{Per-session pool sums}
-
-Fix one session. Its contribution to each pool depends only on the block sizes
-and on how many in-house members each block carries. Under
-Assumption~\ref{as:inh} the in-house counts are tightly constrained, which leaves
-very few cases.
+Split the pairs by type: $\IH$ (both in-house, $\binom{9}{2}=36$), $\EE$ (both
+external, $\binom{20}{2}=190$) and $\CR$ (cross, $9\cdot20=180$). Let
+$S_{\IH},S_{\EE},S_{\CR}$ be the sums of $\Mij$ over each pool. The pair counts are
+fixed; the sums almost are.
 
 \begin{table}[htbp]
 \centering
 \caption{Per-session pool contributions. A morning session has block sizes
-$5,5,5,5,5,4$; the admissible in-house counts are $(2,2,2,1,1,1)$, and the only
-question is whether the size-$4$ block carries $1$ (case~A) or $2$ (case~B)
-in-house members. An afternoon session has block sizes $8,7,7,7$; the admissible
-counts are $(3,2,2,2)$, and the only question is whether the $3$ sits on the
-size-$8$ block (case~P) or on a size-$7$ block (case~Q).}
+$5,5,5,5,5,4$ with admissible in-house counts $(2,2,2,1,1,1)$; the only question is
+whether the size-$4$ block carries $1$ (case~A) or $2$ (case~B) in-house members. An
+afternoon session has sizes $8,7,7,7$ with counts $(3,2,2,2)$; the only question is
+whether the $3$ sits on the size-$8$ block (case~P) or on a size-$7$ block (case~Q).}
 \label{tab:session-pools}
-\begin{tabular}{lcccccl}
+\begin{tabular}{lcccc}
 \toprule
-Session & case & $\IH$ & $\EE$ & $\CR$ & total & \\
+Session & case & $\IH$ & $\EE$ & $\CR$ \\
 \midrule
-Morning & A: size-$4$ block has $1$ in-house & $3$ & $24$ & $29$ & $56$ & \\
-Morning & B: size-$4$ block has $2$ in-house & $3$ & $25$ & $28$ & $56$ & \\
-\midrule
-Afternoon & P: size-$8$ block has $3$ in-house & $6$ & $40$ & $45$ & $91$ & \\
-Afternoon & Q: a size-$7$ block has $3$ in-house & $6$ & $41$ & $44$ & $91$ & \\
+Morning & A: size-$4$ block has $1$ in-house & $3$ & $24$ & $29$ \\
+Morning & B: size-$4$ block has $2$ in-house & $3$ & $25$ & $28$ \\
+Afternoon & P: size-$8$ block has $3$ in-house & $6$ & $40$ & $45$ \\
+Afternoon & Q: a size-$7$ block has $3$ in-house & $6$ & $41$ & $44$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{lemma}[Pool totals]
 \label{lem:pools}
-For any schedule satisfying Assumptions~\ref{as:cap} and~\ref{as:inh} there is
-an integer $t$ with $0 \le t \le 7$ such that
+For any schedule satisfying Assumptions~\ref{as:cap} and~\ref{as:inh} there is an
+integer $t$ with $0\le t\le7$ such that
 \begin{equation}
-S_{\IH} = 33,\qquad S_{\EE} = 232 + t,\qquad S_{\CR} = 267 - t .
+S_{\IH}=33,\qquad S_{\EE}=232+t,\qquad S_{\CR}=267-t .
 \label{eq:pooltotals}
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Let $\alpha \in \{0,1,2,3\}$ be the number of morning sessions in case~B and
-$\beta \in \{0,1,2,3,4\}$ the number of afternoon sessions in case~Q. Reading
+Let $\alpha\in\{0,1,2,3\}$ count the morning sessions in case~B and
+$\beta\in\{0,1,2,3,4\}$ the afternoon sessions in case~Q. From
 Table~\ref{tab:session-pools},
 \begin{align}
-S_{\IH} &= 3\cdot 3 + 4\cdot 6 = 33, \\
-S_{\EE} &= (3-\alpha)\,24 + \alpha\,25 \;+\; (4-\beta)\,40 + \beta\,41
-        = 232 + (\alpha+\beta), \\
-S_{\CR} &= (3-\alpha)\,29 + \alpha\,28 \;+\; (4-\beta)\,45 + \beta\,44
-        = 267 - (\alpha+\beta).
+S_{\IH}&=3\cdot3+4\cdot6=33,\\
+S_{\EE}&=(3-\alpha)24+\alpha\,25+(4-\beta)40+\beta\,41=232+(\alpha+\beta),\\
+S_{\CR}&=(3-\alpha)29+\alpha\,28+(4-\beta)45+\beta\,44=267-(\alpha+\beta).
 \end{align}
-Set $t = \alpha + \beta$; since $0\le\alpha\le 3$ and $0\le\beta\le 4$ we have
-$0 \le t \le 7$. Note that $S_{\IH}$ does not depend on $t$ at all: every
-admissible configuration contributes $3$ per morning session and $6$ per
-afternoon session. This is the reason the invariant is useful.
+Set $t=\alpha+\beta$. Note $S_{\IH}$ does not depend on $t$: every admissible
+configuration contributes $3$ per morning session and $6$ per afternoon session,
+which is why the invariant is useful.
 \end{proof}
-
-\begin{remark}
-The identity $S_{\IH}+S_{\EE}+S_{\CR} = 33+232+267 = 532$ is automatic and is a
-useful arithmetic check on Table~\ref{tab:session-pools}: the three rows of each
-half must sum to $56$ and $91$ respectively.
-\end{remark}
 
 \subsection{The bound}
 
@@ -126,89 +88,62 @@ half must sum to $56$ and $91$ respectively.
 \label{thm:790}
 Every schedule satisfying Assumptions~\ref{as:cap} and~\ref{as:inh} satisfies
 \begin{equation}
-\SSM \;=\; \sum_{1\le i<j\le 29} \Mij^{2} \;\ge\; 790 .
+\SSM=\sum_{1\le i<j\le29}\Mij^{2}\;\ge\;790 .
 \end{equation}
-The value $790$ does not depend on $t$; equivalently, the bound holds for every
+The value $790$ does not depend on $t$; equivalently the bound holds for every
 admissible arrangement of the in-house members.
 \end{theorem}
 
 \begin{proof}
-For a pool with $n$ pairs whose multiplicities sum to $S$, convexity gives
+For a pool of $n$ pairs whose multiplicities sum to $S$, convexity gives
 \begin{equation}
-\sum_{\text{pool}} \Mij^{2} \;\ge\; \operatorname{minsq}(n,S)
-\;:=\; (n-r)\,q^{2} + r\,(q+1)^{2},
-\qquad q = \Bigl\lfloor \frac{S}{n}\Bigr\rfloor,\; r = S - qn ,
+\sum_{\text{pool}}\Mij^{2}\;\ge\;\operatorname{minsq}(n,S)
+:=(n-r)q^{2}+r(q+1)^{2},
+\qquad q=\Bigl\lfloor\frac{S}{n}\Bigr\rfloor,\; r=S-qn,
 \label{eq:minsq}
 \end{equation}
-obtained by spreading $S$ as evenly as possible over the $n$ pairs. Applying
-Equation~\eqref{eq:minsq} to each pool using the totals of
-Lemma~\ref{lem:pools}:
+obtained by spreading $S$ as evenly as possible. Applying this to each pool using
+Lemma~\ref{lem:pools},
 \begin{align}
-\operatorname{minsq}(36,\,33) &= 33, \label{eq:ihval}\\
-\operatorname{minsq}(190,\,232+t) &= (190-42-t)\cdot 1 + (42+t)\cdot 4
-   = 316 + 3t, \label{eq:eeval}\\
-\operatorname{minsq}(180,\,267-t) &= (180-87+t)\cdot 1 + (87-t)\cdot 4
-   = 441 - 3t. \label{eq:crossval}
+\operatorname{minsq}(36,33)&=33,\label{eq:ihval}\\
+\operatorname{minsq}(190,232+t)&=(190-42-t)+(42+t)4=316+3t,\label{eq:eeval}\\
+\operatorname{minsq}(180,267-t)&=(180-87+t)+(87-t)4=441-3t,\label{eq:crossval}
 \end{align}
-Summing and using that $\SSM$ is the sum of the three pool sums,
-\begin{equation}
-\SSM \;\ge\; 33 + (316+3t) + (441-3t) \;=\; \boxed{790}.
-\end{equation}
-The parameter $t$ cancels identically. Since $t$ was the only free quantity left
-by Lemma~\ref{lem:pools}, the bound is independent of the in-house arrangement.
+and since $\SSM$ is the sum of the three pool sums,
+$\SSM\ge33+(316+3t)+(441-3t)=\boxed{790}$. The parameter $t$ cancels identically;
+as $t$ was the only quantity left free by Lemma~\ref{lem:pools}, the bound is
+independent of the in-house arrangement.
 \end{proof}
 
 \begin{corollary}[The shape of an optimal schedule]
 \label{cor:shape}
-If $\SSM = 790$ is attained, the multiplicities must be distributed as follows:
-$3$ in-house pairs meet $0$ times, $274$ pairs meet once, and $129$ pairs meet
-twice. In particular no pair meets $3$ or more times.
+If $\SSM=790$ is attained, then $3$ in-house pairs meet $0$ times, $274$ pairs meet
+once, and $129$ pairs meet twice. In particular no pair meets $3$ or more times.
 \end{corollary}
 
 \begin{proof}
-Equations~\eqref{eq:ihval}--\eqref{eq:crossval} are equalities only when each
-pool is spread exactly evenly. For the in-house pool, $33$ incidences over $36$
-pairs forces $33$ pairs at $1$ and $3$ at $0$. For the other two pools each
-$\operatorname{minsq}$ is attained by $r$ pairs at $q+1$ and $n-r$ at $q$, i.e.\
-$42+t$ and $87-t$ pairs at $2$ respectively, with the rest at $1$. Summing,
-\begin{equation}
-\underbrace{3}_{\IH} \text{ at } 0,\qquad
-\underbrace{33 + (148-t) + (93+t)}_{274} \text{ at } 1,\qquad
-\underbrace{(42+t) + (87-t)}_{129} \text{ at } 2 .
-\end{equation}
-The total is $3+274+129 = 406$ pairs and
-$0\cdot 3 + 1\cdot 274 + 2\cdot 129 = 532$ incidences, as required.
+The three $\operatorname{minsq}$ evaluations are equalities only when each pool is
+spread exactly evenly. The in-house pool has $33$ incidences over $36$ pairs, forcing
+$33$ at $1$ and $3$ at $0$; the other two pools contribute $42+t$ and $87-t$ pairs at
+$2$ and the rest at $1$. Summing gives $3$ at $0$, $33+(148-t)+(93+t)=274$ at $1$ and
+$(42+t)+(87-t)=129$ at $2$; the totals $406$ and $532$ check out.
 \end{proof}
 
 \subsection{Why the relaxation $784$ is unattainable}
 
-Proposition~\ref{prop:784} ignores the pool structure and concludes
-$\SSM \ge 784$. Theorem~\ref{thm:790} says $\SSM\ge 790$, so the relaxation is
-strictly weaker. It is worth seeing \emph{why}, because the reason is not
-obvious and it recurs in Section~\ref{sec:sensitivity}.
-
 A perfectly balanced schedule has $126$ pairs at $2$ and none at $0$. But
-Corollary~\ref{cor:shape} requires exactly $3$ pairs at $0$ --- necessarily
-in-house pairs --- and $129$ at $2$. The three in-house pairs at $0$ are forced
-by a simple count: the nine in-house members generate at most
-$\sum_s \sum_B \binom{i_g}{2} = 33$ internal incidences (Lemma~\ref{lem:pools}),
-while $\binom{9}{2} = 36$ in-house pairs exist. Three of them must therefore
-never meet. Each of those three ``lost'' incidences must be compensated by an
-extra one elsewhere, which is what pushes the number of double meetings from
-$126$ to $129$.
-
-In other words, the relaxation is unattainable because the in-house members are a
-\emph{minority} (nine of twenty-nine) who nonetheless generate a fixed, positive
-number of internal incidences, and a fixed count over too few pairs forces
-concentration. The $+6$ of Theorem~\ref{thm:790} relative to
-Proposition~\ref{prop:784} is the exact price of that concentration.
+Corollary~\ref{cor:shape} requires exactly $3$ pairs at $0$ --- necessarily in-house
+--- and $129$ at $2$. The three in-house zeros are forced by a count: the nine
+in-house members generate at most $33$ internal incidences
+(Lemma~\ref{lem:pools}) while $\binom{9}{2}=36$ in-house pairs exist, so three of
+them never meet. Each lost incidence must be compensated elsewhere, which is what
+pushes the number of double meetings from $126$ to $129$, and costs exactly $+6$.
 
 \begin{remark}[What the bound does not use]
 \label{rem:notuse}
 Theorem~\ref{thm:790} uses only (i) the session capacities and (ii) the in-house
-counts. It does not use Criterion~1 (the officer condition), nor the fact that
-the morning layers must form a code. This is deliberate: it makes the bound
-robust, and it means the bound cannot be improved by exploiting the code
-structure alone (Section~\ref{sec:sensitivity} shows explicitly that the natural
-refinements add nothing).
+counts. It does not use Criterion~1, nor the fact that the morning layers must form
+a code. This makes the bound robust, and it means the bound cannot be improved by
+exploiting the code structure alone; Section~\ref{sec:sensitivity} shows explicitly
+that the natural refinements add nothing.
 \end{remark}

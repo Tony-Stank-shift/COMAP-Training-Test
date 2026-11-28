@@ -3,160 +3,114 @@
 
 \subsection{The data}
 
+The instance is the following. Twenty-nine members, of whom $9$ are in-house
+($\IH=\{1,\dots,9\}$) and $20$ external ($\EE=\{10,\dots,29\}$). Seven sessions, with
+group sizes given in Table~\ref{tab:data}.
+
 \begin{table}[htbp]
 \centering
-\caption{The instance. Sizes are exact and are part of the problem statement.}
+\caption{The seven sessions. Sizes are exact: a session producing any other multiset is
+invalid.}
 \label{tab:data}
-\begin{tabular}{llll}
+\begin{tabular}{lcc}
 \toprule
-Item & Value & Item & Value \\
+ & number of groups & group sizes \\
 \midrule
-Board members & $29$ & In-house members & $9$ \\
-External members & $20$ & Senior officers & $6$ \\
-Morning sessions & $3$ & Morning groups per session & $6$ \\
-Morning group sizes & $5,5,5,5,5,4$ & Afternoon sessions & $4$ \\
-Afternoon groups per session & $4$ & Afternoon group sizes & $8,7,7,7$ \\
+morning ($3$ sessions, $6$ officers) & $6$ & $5,5,5,5,5,4$ \\
+afternoon ($4$ sessions, no officers) & $4$ & $8,7,7,7$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The problem fixes the \emph{number} of groups --- six in the morning, four in the
-afternoon --- but not their sizes. Among all splits of $29$ members into six
-groups the most even is $5,5,5,5,5,4$, and into four groups it is $8,7,7,7$; we
-adopt these, because a cruder split would manufacture imbalance that the objective
-would then have to spend itself compensating for. The choice is a modelling
-decision of ours, recorded as Assumption~\ref{as:cap}, not a datum of the problem.
+The problem fixes the \emph{number} of groups but not their sizes. Among all splits of
+$29$ members into six groups the most even is $5,5,5,5,5,4$, and into four groups it is
+$8,7,7,7$; we adopt these, because a cruder split would manufacture imbalance that the
+objective would then have to spend itself compensating for. This is a modelling decision
+of ours, recorded as Assumption~\ref{as:cap}, not a datum of the problem.
 
 \subsection{Notation}
 
-Let $V = \{1,\dots,29\}$ be the members and $I = \{1,\dots,9\} \subset V$ the
-in-house ones; write $E = V \setminus I$, so $|E| = 20$. Sessions are indexed
-$s = 1,\dots,7$; sessions $1$--$3$ are the morning sessions and $4$--$7$ the
-afternoon ones. Session $s$ induces a partition $\mathcal{P}_s$ of $V$ into
-blocks (groups); we write $g_s(m)$ for the index of the block of
-$\mathcal{P}_s$ containing $m$, and $b_s = |\mathcal{P}_s|$ for the number of
-blocks ($b_s = 6$ for $s \le 3$, $b_s = 4$ for $s \ge 4$).
+\begin{table}[htbp]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\IH,\EE$ & in-house ($|\IH|=9$) and external ($|\EE|=20$) members \\
+$s=1,\dots,7$ & session index; $s\le3$ morning, $s\ge4$ afternoon \\
+$g_s(m)$ & group of member $m$ in session $s$ \\
+$a^{\mathrm{am}}(i,j),a^{\mathrm{pm}}(i,j)$ & number of morning / afternoon sessions in which $i,j$ share a group \\
+$\Mij$ & $a^{\mathrm{am}}(i,j)+a^{\mathrm{pm}}(i,j)$, the total co-membership count \\
+$\SSM$ & $\sum_{i<j}\Mij^{2}$, the objective \\
+$i_g$ & number of in-house members in group $g$ \\
+$r_g$ & quota $9|g|/29$, the exact-proportionality target \\
+$D$ & $\sum_g|i_g-r_g|$, the in-house deviation \\
+$L$ & the order-$6$ Latin square of Equation~\eqref{eq:latin} \\
+$q$, $t$ & alphabet size in the code view; free pool parameter of Lemma~\ref{lem:pools} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The central quantity is
+Two derived quantities recur: the total co-membership
 \begin{equation}
-\Mij \;=\; \bigl|\{\, s : g_s(i) = g_s(j) \,\}\bigr|,
-\qquad 1 \le i < j \le 29,
-\label{eq:M}
-\end{equation}
-the number of sessions in which $i$ and $j$ sit in the same group. Since each
-session contributes no more than one to any pair, $\Mij$ is the number of
-co-membership incidences of the pair, and
-\begin{equation}
-\sum_{i<j} \Mij \;=\; \sum_{s=1}^{7} \sum_{B \in \mathcal{P}_s} \binom{|B|}{2}.
+\sum_{1\le i<j\le29}\Mij \;=\; 3\cdot56+4\cdot91 \;=\; 532,
 \label{eq:total}
 \end{equation}
+and the minimal in-house deviation
+\begin{equation}
+D_{\min}=3\times2.6897+4\times1.0345=12.2069 ,
+\label{eq:dev}
+\end{equation}
+whose per-session values are $2.6897$ (morning) and $1.0345$ (afternoon).
 
 \subsection{Assumptions}
 
-The problem statement leaves four quantities open. We fix them explicitly, and
-say why each fixation is either forced or harmless.
-
-\begin{assumption}[Exact capacities]
+\begin{assumption}[Fixed capacities]
 \label{as:cap}
-In every session the multiset of block sizes is exactly as in
-Table~\ref{tab:data}. No block may be larger or smaller.
+Group sizes are exactly those of Table~\ref{tab:data}. \emph{Why:} the problem states
+the number of groups and a day of $45$-minute sessions; an uneven split would waste
+capacity and is not what the corporation asked for. If relaxed, the pool totals of
+Section~\ref{sec:bound} are no longer pinned and the bound changes.
 \end{assumption}
 
-This is a modelling decision of ours, not a datum of the problem: relaxing it would
-change the instance, so we do not. (We note that we did not sweep the capacity
-profile; Section~\ref{sec:sensitivity} says so explicitly.)
-
-\begin{assumption}[In-house proportion, tier 2-A]
+\begin{assumption}[In-house tolerance]
 \label{as:inh}
-Write $r_g = 9\,|B_g|/29$ for the in-house quota of a block $B_g$, i.e.\ the
-value at which the block would carry its proportional share. We require
-\begin{equation}
-|i_g - r_g| \le 1 \quad\text{for every block,}
-\qquad\text{and we minimise } \sum_g |i_g - r_g|,
-\label{eq:2A}
-\end{equation}
-where $i_g$ is the number of in-house members in block $B_g$. Constraints of
-this form are usually called \emph{type-2} in the proportional-apportionment
-literature; the ``2-A'' label follows the tier naming used throughout this
-report.
+In every group the in-house count satisfies $|i_g-r_g|\le1$ with $r_g=9|g|/29$, and
+among all such profiles the day total $D$ is minimised. \emph{Why:} Criterion~2 asks
+only for ``no disproportionate share''; the tolerance makes that precise, and
+minimising $D$ removes the remaining freedom. For a morning session this gives
+$(2,2,2,1,1,1)$ and for an afternoon session $(2,2,2,3)$ up to ordering.
 \end{assumption}
 
-We also considered the stronger \emph{nearest-integer} requirement
-$|i_g - r_g| < \tfrac12$, which forces $i_g = \operatorname{round}(r_g)$. That
-tier is \textbf{arithmetically infeasible} here:
-
-\begin{itemize}[leftmargin=1.4em]
-\item Morning: $r_g = 9\cdot 5/29 = 1.5517$ for the five size-$5$ blocks and
-$9\cdot 4/29 = 1.2414$ for the size-$4$ block. Rounding gives
-$2+2+2+2+2+1 = 11 \neq 9$.
-\item Afternoon: $r_g = 9\cdot 8/29 = 2.4828$ for the size-$8$ block and
-$9\cdot 7/29 = 2.1724$ for the size-$7$ blocks. Rounding gives
-$2+2+2+2 = 8 \neq 9$.
-\end{itemize}
-
-So the strictest tier is empty, and Assumption~\ref{as:inh} is the tightest
-tier that is populated. Under it the minimum total deviation over the whole day is
-\begin{equation}
-\min \sum_{s=1}^{7}\sum_{g} |i_g - r_g|
-\;=\; \underbrace{3\times 2.6897}_{\text{mornings}} \;+\;
-\underbrace{4\times 1.0345}_{\text{afternoons}} \;=\; 12.2069 ,
-\label{eq:dev}
-\end{equation}
-attained by the in-house counts $(2,2,2,1,1,1)$ in each morning session and
-$(3,2,2,2)$ in each afternoon session. Within a session the alternative
-configuration costs $+0.6207$ (morning: the size-$4$ block carrying two in-house
-members instead of one; afternoon: the $3$ sitting on a size-$7$ block instead of
-the size-$8$ block).
-
-\begin{assumption}[Officer symmetry]
+\begin{assumption}[Officers are interchangeable]
 \label{as:officer}
-The six senior officers are interchangeable: no constraint in the problem
-mentions an officer's identity, only ``the same officer''. We therefore label the
-officer chairing the $o$-th group of a morning session by $o$, and read ``$i$ and
-$j$ meet the same officer'' as $g_s(i) = g_s(j)$.
+The six senior officers are indistinguishable except by which group they chair, so
+without loss of generality officer $o$ chairs group $o$ in every morning session.
+\emph{Why:} relabelling officers is a bijection on schedules and preserves all three
+criteria, so this costs nothing.
 \end{assumption}
-
-This is the standard symmetry-breaking device and it removes a factor of $6!$
-from the search space without losing any schedule: any valid assignment can be
-relabelled into this form. It is also what makes the morning layer a
-\emph{code} (Section~\ref{sec:morning}).
 
 \begin{assumption}[Full attendance]
 \label{as:full}
-For the construction and the bound, all $29$ members attend all seven sessions.
-Last-minute cancellations and arrivals are handled separately in
+Every member attends every session. \emph{Why:} the problem describes a single day with
+all board members present; departures are handled separately in
 Section~\ref{sec:repair}.
 \end{assumption}
 
 \subsection{The three criteria, formally}
 
-\begin{description}[leftmargin=1.4em,style=nextline]
-\item[Criterion 1 (no repeated officer).] For every member $m$ and every pair of
-distinct morning sessions $s \neq s'$, $g_s(m) \neq g_{s'}(m)$.
+\textbf{Criterion~1.} For each $m\in V$, the three values $g_1(m),g_2(m),g_3(m)$ are
+pairwise distinct.
 
-\item[Criterion 2 (no disproportionate group).] Assumption~\ref{as:inh} holds in
-every session.
+\textbf{Criterion~2.} For every group $g$ in every session, $|i_g-r_g|\le1$, with $D$
+minimal among such profiles.
 
-\item[Criterion 3 (rare and even mixing).] $\Mij$ is as small as possible
-\emph{and} as evenly spread as possible. We make this precise by minimising the
-second moment
-\begin{equation}
-\SSM \;=\; \sum_{1 \le i < j \le 29} \Mij^{2},
-\label{eq:obj}
-\end{equation}
-subject to the constraints of the instance. Because $\sum \Mij = 532$ is fixed
-by the session capacities (Equation~\eqref{eq:total}), minimising $\SSM$ is the
-same as minimising the variance of the pair counts, and the same as minimising
-the number of pairs that meet more often than necessary.
-\end{description}
+\textbf{Criterion~3.} Minimise $\SSM=\sum_{i<j}\Mij^{2}$.
 
-\begin{remark}
-A reader might ask why we minimise the second moment rather than, say, the
-maximum $\Mij$. They are not the same objective. On this instance, imposing the
-hard constraint $\Mij \le 2$ made our search worse: the best schedule we found
-\emph{without} that constraint has $\max \Mij = 3$ and $\SSM = 846$, whereas the
-best we found \emph{with} it reaches only $\SSM = 866$. We therefore do not treat
-$\Mij \le 2$ as a valid simplification and never impose it. (The $866$ is a
-best-found value under the constraint, not a proven constrained optimum; what it
-establishes is that the constraint is not obviously free.)
-\end{remark}
+Criterion~3 is not the same as minimising $\max\Mij$. On this instance, imposing
+$\Mij\le2$ made our search worse: the best schedule we found \emph{without} it has
+$\max\Mij=3$ and $\SSM=846$, whereas the best we found \emph{with} it reaches only $866$.
+We therefore never impose it. (The $866$ is a best-found value, not a proven constrained
+optimum; what it establishes is that the constraint is not obviously free.)

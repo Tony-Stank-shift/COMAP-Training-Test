@@ -3,135 +3,80 @@
 
 \subsection{The situation}
 
-The An Tostal Corporation brings its board of directors together for a
-single day of discussion. There are twenty-nine members. Of these, nine are
-\emph{in-house} (company officers sitting on the board) and twenty are
-\emph{external} (independent directors). The day contains seven
-$45$-minute sessions. The three \emph{morning} sessions are each split into
-six groups, one group per senior officer, with sizes $5,5,5,5,5,4$; a member
-who sits in an officer's group in the morning ``meets'' that officer, and
-Criterion~1 forbids meeting the same officer twice. The four
-\emph{afternoon} sessions have no officers and are split into four groups of
-sizes $8,7,7,7$. Criterion~2 asks that no group contain a disproportionate
-number of in-house members. Criterion~3 asks that repeated co-membership be
-\emph{both} rare and evenly spread.
+The An Tostal Corporation brings its board of directors together for a single day of
+discussion. There are twenty-nine members: nine are \emph{in-house} (company officers
+sitting on the board) and twenty are \emph{external} (independent directors). The day
+contains seven $45$-minute sessions. The three \emph{morning} sessions have a senior
+officer in each discussion group --- six officers in all, so six groups --- and the
+four \emph{afternoon} sessions have no officers, so four groups. Every group must
+contain at least one in-house director, and the corporation has asked the following.
 
-The
-instance is small enough to state in one line and large enough that the naive
-reading of ``evenly spread'' is already impossible: there are
-$\binom{29}{2}=406$ pairs of members but the seven sessions create
-$532$ co-membership incidences, so the average pair meets
-$532/406 = 1.3103\ldots$ times, which is not an integer. A perfectly balanced
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Criterion~1 (officers).} No member may meet the same senior officer twice
+in the morning.
+\item \textbf{Criterion~2 (in-house balance).} No group should carry a disproportionate
+share of the in-house directors.
+\item \textbf{Criterion~3 (even repetition).} Repeated co-membership should be as
+uncommon as possible --- and, where unavoidable, spread as evenly as possible.
+\end{enumerate}
+
+The instance is small enough to state in one line and large enough that the naive
+reading of ``evenly spread'' is already impossible: there are $\binom{29}{2}=406$ pairs
+of members but the seven sessions create $532$ co-membership incidences, so the average
+pair meets $532/406=1.3103\ldots$ times, which is not an integer. A perfectly balanced
 schedule, in which every pair met either $1$ or $2$ times, would need exactly $126$
-pairs at $2$ and $280$ at $1$. We prove that its second moment is at least $790$
-and that $790$ could only be reached by a schedule with $129$ pairs at $2$, $274$
-at $1$ and $3$ at $0$; whether such a schedule exists we leave open, and our best
-construction reaches $846$.
+pairs at $2$ and $280$ at $1$. We prove that $\SSM\ge790$ and that $790$ could only be
+reached by a schedule with $129$ pairs at $2$, $274$ at $1$ and $3$ at $0$; whether
+such a schedule exists we leave open, and our best construction reaches $846$.
 
 \subsection{Why this is not a scheduling problem}
 
-A first instinct is to treat the task as a constraint-satisfaction problem and
-hand it to a solver. One can do that, and we do use a solver --- but only as
-one component. The reason is that a solver tells you what it found, not how far
-from optimal it is. For this instance the difference matters: our constructed
-schedules attain $\SSM = 846$, the counting bound is $790$, and a solver left
-to its own devices on the full model reports a feasible schedule at
-$\SSM = 1030$. Without the structure one cannot even tell whether $846$ is good.
+A first instinct is to treat the task as a search over schedules, and to reach for a
+constraint solver. That instinct is wrong, and the numbers say so: on the full model the
+CP-SAT solver reached only $\SSM=876$ in ten minutes, well short of the $846$ this paper
+obtains by exploiting structure (Remark~\ref{rem:solver}). The instance is a
+\emph{combinatorial object with layers}, and each layer has its own language: the
+morning is a code, the in-house layer is a graph decomposition, and the afternoon is a
+residual integer assignment. The independence between layers is what makes the bound
+provable, and provability is what makes the answer useful: a schedule nobody can check
+is a guess.
 
-The structure we exploit is a \emph{three-layer decomposition}, and it is what
-turns the problem from ``search harder'' into ``prove a bound and then close
-the gap by construction'':
+\subsection{Relation to previous work}
 
-\begin{description}[leftmargin=1.2em,style=nextline]
-\item[Morning layer --- a $q$-ary code.]
-Give each member the triple of officers they meet in the three morning
-sessions. Two members share a morning group exactly when they agree in some
-coordinate. Because Criterion~1 is \emph{per member}, every member's triple must
-have three distinct entries. The set of admissible triples is therefore the
-off-diagonal cells of an idempotent order-$6$ Latin square, and the per-session
-group sizes become per-coordinate symbol counts.
-\item[In-house layer --- a graph decomposition.]
-Restricted to the nine in-house members, the seven sessions induce a fixed
-number of internal co-memberships. In particular the mornings contribute three
-matchings and the afternoons four copies of $K_3 \cup 3K_2$, so the layer is a
-decomposition of $K_9$ minus a matching of size three.
-\item[Afternoon layer --- an obstruction, then a residual assignment.]
-The Singleton bound gives $4^{4-3+1} = 16 < 29$, so \emph{some} pairs must
-repeat in the afternoon no matter how the in-house members are arranged. After
-that obstruction is isolated, what remains is an integer assignment of the
-$364$ afternoon co-membership slots to the $406$ pairs.
-\end{description}
-
-\subsection{Position relative to the literature}
-
-Stripped of the corporate vocabulary this is a \emph{social golfer problem}:
-schedule $g$ golfers in groups of $p$ over $w$ weeks so that no two golfers
-play together twice~\cite{sgp}. The classical theory behind it is the theory of
-resolvable designs and transversal designs~\cite{handbook,macneish1922}, and the
-$36$-officers problem of Euler and Tarry is the first famous instance of the
-corresponding non-existence phenomenon.
-
-Our instance differs in two ways that matter.
-
-\begin{enumerate}[leftmargin=1.4em]
-\item \textbf{The rounds are heterogeneous.} Standard social-golfer and
-resolvable-design treatments assume every round has the same block structure.
-Here the morning rounds have six blocks of sizes $5,5,5,5,5,4$ while the
-afternoon rounds have four blocks of sizes $8,7,7,7$. It is precisely this
-heterogeneity that produces the three-pool invariant of
-Section~\ref{sec:bound}: the pools see different totals in the two halves of
-the day, and the difference cancels.
-\item \textbf{There is a second, non-uniformity constraint.} Criterion~1 (no
-repeated officer) is a constraint on codewords, and Criterion~2 (in-house
-proportion) is a constraint on block composition. Neither is a standard
-social-golfer constraint, and both interact with the objective.
-\end{enumerate}
-
-We therefore do not claim a new general theorem about social golfer instances.
-We claim a complete, auditable treatment of one heterogeneous instance, in which
-the bound is proved, the construction is explicit, the gap is measured, and the
-repair procedure is proved optimal in its own metric.
+The underlying object is the social golfer problem~\cite{sgp}, a standard benchmark:
+schedule $g$ groups of $p$ golfers over $w$ weeks with no pair meeting twice. The
+classical constructions are resolvable designs and transversal designs
+\cite{handbook,macneish1922}, descending from Kirkman's schoolgirl problem
+\cite{kirkman1847}; the nonexistence of an orthogonal array for order $6$
+\cite{tarry1900,denes} is the reason our Latin square must be chosen with care. The
+Singleton bound~\cite{singleton1964} supplies the afternoon obstruction. Our problem
+differs from the standard benchmark in three ways that matter: the number of groups
+changes between morning and afternoon, membership is $(2,2,2,1,1,1)$-constrained rather
+than free, and repetition is permitted but priced.
 
 \subsection{Contributions}
 
-\begin{enumerate}[leftmargin=1.4em]
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
 \item \textbf{A sharpened, unconditional lower bound.} The naive relaxation gives
-$\SSM \ge 784$ and is unattainable. The three-pool split produces a
-two-parameter family of pool totals whose parameters cancel, giving
-$\SSM \ge 790$ for every admissible in-house arrangement
-(Theorem~\ref{thm:790}), together with the shape an optimum must have:
-$129$ pairs at $2$, $274$ at $1$, $3$ at $0$.
-\item \textbf{An explicit three-layer construction.} An idempotent order-$6$
-Latin square whose every row and column permutation has exactly one fixed point
-supplies $30$ codewords satisfying Criterion~1; deleting one leaves $29$ with the
-required multiplicities. The in-house layer is an explicit decomposition of $K_9$
-minus a $3$-matching.
-\item \textbf{A schedule at $\SSM=846$, with the gap stated.} We construct a full
-seven-session schedule with $\SSM=846$ and $\max\Mij=3$. We do not close the
+$\SSM\ge784$ and is unattainable. The three-pool split produces a two-parameter family
+of pool totals whose parameters cancel, giving $\SSM\ge790$ for every admissible
+in-house arrangement (Theorem~\ref{thm:790}), together with the shape an optimum must
+have: $129$ pairs at $2$, $274$ at $1$, $3$ at $0$.
+\item \textbf{An explicit three-layer construction.} The morning layer is $29$ of the
+$30$ off-diagonal codewords of an idempotent order-$6$ Latin square; the in-house layer
+is an explicit decomposition of $K_9$ minus a $3$-matching.
+\item \textbf{A schedule at $\SSM=846$, with the gap stated.} We do not close the
 interval and we do not call $846$ optimal.
-\item \textbf{Evidence on why the gap is hard.} A sweep of $29$ structurally
-distinct skeletons all lands in $[846,860]$, and three natural refinements of the
-lower bound improve it by exactly zero, so the bound is \emph{locally stable}
-rather than merely unproved.
-\item \textbf{A repair algorithm with a provably minimal move count.} A
-cancellation perturbs exactly one group per session, hence one move per imbalanced
-session is necessary and sufficient; the algorithm attains this in all $29$
-cancellation and all $406$ double-cancellation scenarios, in $0.2$--$0.4$~ms.
-\item \textbf{A parameterised version.} Both the bound and the construction accept
-arbitrary member counts, in-house fractions, officer counts and session profiles;
-the parameterised bound reproduces $790$ on the original instance.
+\item \textbf{Evidence on why the gap is hard.} A sweep of $29$ skeletons lands in
+$[846,860]$, and three natural refinements of the bound improve it by exactly zero.
+\item \textbf{A repair algorithm with a provably minimal capacity move count.}
+\item \textbf{A parameterised version} whose bound reproduces $790$ on the original
+instance.
 \end{enumerate}
 
-\subsection{Organisation}
-
-Section~\ref{sec:restate} fixes notation and states the three criteria formally.
-Section~\ref{sec:graph} recasts the instance as a weighted multigraph.
-Section~\ref{sec:bound} proves the bound $790$. Sections~\ref{sec:morning},
-\ref{sec:inhouse} and~\ref{sec:afternoon} develop the three layers.
-Section~\ref{sec:assembly} assembles schedules and describes the search.
-Section~\ref{sec:quality} reports the quality of the best schedule and the gap.
-Section~\ref{sec:repair} gives the repair algorithm.
-Section~\ref{sec:general} generalises, Section~\ref{sec:sensitivity} reports
-sensitivity and robustness, Section~\ref{sec:evaluation} evaluates the model, and
-Section~\ref{sec:conclusion} concludes. Appendices collect the longer proofs and
-the reproduction instructions.
+Section~\ref{sec:restate} fixes notation and assumptions; Sections~\ref{sec:graph} and
+\ref{sec:bound} build the graph view and the bound; Sections~\ref{sec:morning}--%
+\ref{sec:afternoon} treat the three layers; Sections~\ref{sec:assembly}--%
+\ref{sec:quality} assemble and assess; Sections~\ref{sec:repair}--%
+\ref{sec:general} handle changes and generalisation; Sections~\ref{sec:sensitivity}--%
+\ref{sec:conclusion} test, evaluate and conclude.

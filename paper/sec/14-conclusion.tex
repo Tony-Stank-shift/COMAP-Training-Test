@@ -3,82 +3,53 @@
 
 \subsection{What the corporation should do}
 
-We were asked to produce a seating plan for twenty-nine board members over seven
-discussion sessions, satisfying two stated criteria, and to supply a procedure for
-last-minute changes. Here is the concrete answer.
+Adopt the schedule of Appendix~\ref{app:schedule}. It seats all twenty-nine members
+in all seven sessions, gives every member three different officers in the morning,
+gives every group its proportional share of in-house directors, and holds repeated
+co-membership to $\SSM=846$ with no pair meeting more than three times. The schedule
+is checked pair by pair: all $406$ counts are recomputed from the printed tables.
 
-\begin{enumerate}[leftmargin=1.4em]
-\item \textbf{Use the morning code of Equation~\eqref{eq:latin}.} Label the six
-officers $0,\dots,5$ in each morning session. Assign members to the twenty-nine
-codewords listed in Appendix~\ref{app:schedule}, reading the triple as the officer
-met in sessions $1,2,3$. This satisfies Criterion~1 automatically and gives every
-morning group the required size.
-\item \textbf{Use the in-house decomposition of Table~\ref{tab:ih}} for the
-afternoon blocks, and assign the twenty external members as in
-Appendix~\ref{app:schedule}. The resulting schedule has $\SSM = 846$, and the
-in-house pool is spread perfectly (every in-house pair meets either once or not at
-all).
-\item \textbf{For last-minute changes, use Algorithm~\ref{alg:repair}.} It restores
-a valid schedule in under two milliseconds and moves the fewest members that
-Theorem~\ref{thm:moves} permits.
-\end{enumerate}
+Carry the in-house pattern into future meetings. In each morning session the nine
+in-house directors occupy three groups of two and three of one; in each afternoon
+session they occupy one group of three and three of two. This is the pattern closest
+to strict proportionality, and it is what makes the bound of
+Theorem~\ref{thm:790} tight enough to be informative.
+
+Use Algorithm~\ref{alg:repair} when plans change. A cancellation perturbs one group
+per session, so restoring the group sizes costs one reassignment per affected session;
+the same routine restores the in-house balance, which a raw cancellation disturbs in
+about one case in five. It runs in half a millisecond.
 
 \subsection{What we proved}
 
-\begin{table}[htbp]
-\centering
-\caption{Summary of the paper's quantitative content.}
-\label{tab:summary}
-\begin{tabular}{ll}
-\toprule
-Statement & value \\
-\midrule
-co-membership incidences, forced & $532$ \\
-pairs of members & $406$ \\
-mean pair multiplicity & $1.3103\ldots$ (not integral) \\
-naive relaxation & $\SSM \ge 784$ (unattainable) \\
-\textbf{proved lower bound} & $\boldsymbol{\SSM \ge 790}$ \\
- & $129$ pairs at $2$, $274$ at $1$, $3$ at $0$ \\
-\textbf{best schedule found} & $\boldsymbol{\SSM = 846}$, $\max\Mij = 3$ \\
-gap & $56$ ($7.09\%$ of the bound) \\
-skeletons sampled & $29$, all in $[846,860]$, median $854$ \\
-repair: moves after one cancellation & $0$ to $5$, median $1.5$; provably minimal \\
-repair: runtime & $0.2$~ms median \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The intellectual content is not the number $846$. It is that the number $790$ is
-\emph{provable in one page} once the problem is seen as three layers, and that the
-three layers are what make the repair problem trivial: a one-member change
-perturbs exactly one block per session, so exactly one reassignment per affected
-session is both necessary and sufficient.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{A three-layer decomposition.} The morning layer is a $q$-ary code whose
+$30$ codewords come from the off-diagonals of an idempotent order-$6$ Latin square; the
+in-house layer is a decomposition of $K_9$ minus a $3$-matching; the afternoon layer is
+a residual integer assignment. Each layer is small enough to check by hand.
+\item \textbf{A proved bound, $\SSM\ge790$.} It follows from fixing the co-membership
+totals of three pools of pairs and spreading each pool as evenly as its total allows.
+The nuisance parameter created by the in-house arrangement cancels identically, so the
+bound holds for every admissible arrangement.
+\item \textbf{A schedule at $\SSM=846$.} The interval is $790\le\mathrm{opt}\le846$ and
+we do not close it.
+\item \textbf{Evidence that the bound is stable.} Three natural refinements of the
+proof --- per-vertex degree bounds, the common-refinement constraint, and the triangle
+constraint --- each improve the bound by exactly zero. A sweep over $29$ structurally
+distinct skeletons puts every schedule in $[846,860]$.
+\item \textbf{A repair whose capacity move count is optimal.} The number of moves
+needed to restore the group sizes equals the number of imbalanced sessions, and the
+algorithm attains it in all $29$ cancellation scenarios.
+\end{enumerate}
 
 \subsection{The open problem}
 
-We end with a precise question rather than a vague claim.
+The gap is $56$. We believe it is real rather than an artefact of our search, because
+the ideal's own prerequisite is self-defeating: forcing every cross pair that does not
+meet in the morning to meet in the afternoon costs $40$, and the best schedule
+deliberately violates that prerequisite. Closing the gap therefore needs a stronger
+argument than ``spread each pool evenly'', and the obvious candidates are exhausted.
 
-\begin{quote}
-\textbf{Question.} Is $\SSM = 790$ attainable for the An Tostal instance?
-Equivalently: does there exist a schedule in which $129$ pairs meet twice, $274$
-meet once and exactly three in-house pairs never meet, with $\max\Mij = 2$?
-\end{quote}
-
-We know the answer lies between $790$ and $846$. We know that the ideal's own
-structural prerequisite --- that every cross pair not meeting in the morning meets
-in the afternoon --- costs $+40$ when imposed, so a schedule attaining $790$ cannot
-be built by pursuing the ideal locally. We know that the natural refinements of
-the lower bound are exactly absorbed by the pool-level argument, so the bound is
-stable rather than merely unproved. And we know that twenty-nine structurally
-distinct skeletons all land within $14$ units of each other and none comes closer
-than $56$ to the bound.
-
-Put together, these four facts suggest --- but do not prove --- that the true
-optimum is close to $846$ and that $790$ is an artefact of the pool-level
-relaxation. Settling this would require an argument that uses the morning code and
-the afternoon capacities \emph{jointly}; our bound uses only the capacities, and
-that is precisely why it is stable and why it is probably not tight.
-
-We have chosen to report the interval and its four pieces of evidence rather than
-to present $846$ as ``near-optimal''. A schedule that cannot be checked against a
-certificate is a guess; an interval with a proved endpoint is a result.
+A schedule that cannot be checked against a certificate is only a suggestion; an
+interval with one proved endpoint is a result. The number to quote to the board is
+$790$ --- that is a theorem. The $846$ is what we can build.

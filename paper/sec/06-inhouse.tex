@@ -1,118 +1,74 @@
-\section{The In-House Layer: A Graph Decomposition}
+\section{Criterion~2: The In-House Balance as a Graph Decomposition}
 \label{sec:inhouse}
 
-Nine members out of twenty-nine are in-house. Because Assumption~\ref{as:inh}
-controls how many of them sit in each group, the internal co-memberships are
-\emph{almost} fixed: their total is pinned at $33$ by Lemma~\ref{lem:pools},
-against $\binom{9}{2}=36$ available pairs. This section states the resulting
-decomposition problem and exhibits a solution.
+Nine members of twenty-nine are in-house, and Assumption~\ref{as:inh} controls how
+many sit in each group. Their internal co-memberships are therefore almost fixed:
+Lemma~\ref{lem:pools} pins the total at $33$ against $\binom{9}{2}=36$ available
+pairs, so at least three in-house pairs never meet, and Corollary~\ref{cor:shape}
+says an optimal schedule spreads the $33$ incidences over $33$ distinct pairs.
 
-\subsection{The count}
+\subsection{The two halves}
 
-Let $G_{I}$ be the meeting multigraph of Section~\ref{sec:graph} restricted to
-$I$; it has $\binom{9}{2}=36$ edges counted without multiplicity. Its total
-weight is $S_{\IH}=33$ by Lemma~\ref{lem:pools}. Two consequences:
+Fix a morning session. The in-house counts are $(2,2,2,1,1,1)$, so each group of two
+contributes one internal co-membership and each singleton none: the session
+contributes exactly $3$, supported on three \emph{disjoint} pairs, i.e.\ a matching
+of size $3$ on the nine in-house vertices. Three sessions give three matchings.
 
-\begin{itemize}[leftmargin=1.4em]
-\item At least $36-33 = 3$ in-house pairs have weight $0$, i.e.\ they never sit
-together in any of the seven sessions. (Exactly three if the layer is spread
-evenly; more if some pair repeats.)
-\item Pairwise repetitions among in-house members are \emph{not} required: the
-pool can be spread as $33$ pairs at weight $1$ and $3$ at $0$, and
-Corollary~\ref{cor:shape} says that this is exactly what an optimal schedule
-does.
-\end{itemize}
-
-So the in-house layer asks for a schedule in which the $33$ internal incidences
-are spread over $33$ distinct pairs. That is a decomposition problem on $K_9$.
-
-\subsection{The morning part: three matchings}
-
-Fix a morning session. By Assumption~\ref{as:inh} combined with the capacity
-profile of Lemma~\ref{lem:marginals}, the in-house members occupy the six groups
-with counts $(2,2,2,1,1,1)$. Each group of $2$ contributes $\binom{2}{2}=1$
-internal co-membership and each group of $1$ contributes none, so the session
-contributes exactly $3$ internal incidences, supported on a set of three
-\emph{disjoint} pairs: a matching of size $3$ on the $9$ in-house vertices.
-
-Three sessions give three matchings, i.e.\ nine internal incidences, and we
-require the three matchings to be edge-disjoint so that no in-house pair repeats
-in the morning. (This is automatic if the morning layer is a code: by
-Corollary~\ref{cor:dist2} no pair repeats at all in the morning.)
-
-\subsection{The afternoon part: four copies of $K_3\cup 3K_2$}
-
-Fix an afternoon session. The block sizes are $8,7,7,7$ and the in-house counts
-are $(3,2,2,2)$. The block carrying $3$ in-house members contributes
-$\binom{3}{2} = 3$ internal incidences and each block carrying $2$ contributes
-$\binom{2}{2}=1$, for a total of $6$ per session and $24$ over the four
-afternoons. Structurally each session contributes a $K_3$ (the triangle) plus
-three independent edges, i.e.\ a copy of $K_3 \cup 3K_2$.
-
-\subsection{The decomposition}
-
-Combining the two halves:
+Fix an afternoon session. The counts are $(3,2,2,2)$: the block carrying three
+contributes $\binom{3}{2}=3$ and each pair contributes $1$, so the session
+contributes $6$ and is structurally a $K_3$ plus three independent edges --- a copy
+of $K_3\cup3K_2$. Four sessions give four such blocks, $24$ incidences in all.
 
 \begin{theorem}[In-house layering, as realised by our construction]
 \label{thm:ih}
 In any schedule satisfying Assumptions~\ref{as:cap} and~\ref{as:inh} the in-house
-layer carries exactly $33$ incidences: three per morning session and six per
-afternoon session. In our construction these $33$ incidences fall on $33$
-\emph{distinct} pairs, so the layer is a decomposition of $K_9$ minus a matching of
-size $3$ into
+layer carries exactly $33$ incidences, three per morning session and six per
+afternoon session. In our construction these fall on $33$ \emph{distinct} pairs, so
+the layer is a decomposition of $K_9$ minus a matching of size $3$ into
 \begin{equation}
-\underbrace{M_1, M_2, M_3}_{\text{morning, each a $3$-matching}}
+\underbrace{M_1,M_2,M_3}_{\text{morning, each a $3$-matching}}
 \quad\text{and}\quad
-\underbrace{B_1, B_2, B_3, B_4}_{\text{afternoon, each } K_3\cup 3K_2},
-\qquad 3\cdot 3 + 4\cdot 6 = 33 .
+\underbrace{B_1,B_2,B_3,B_4}_{\text{afternoon, each }K_3\cup3K_2},
+\qquad 3\cdot3+4\cdot6=33 .
 \end{equation}
 \end{theorem}
 
-\begin{remark}[The decomposition is optimal, not forced]
-\label{rem:ihnotforced}
-Only the count of $33$ is forced; which pairs carry it is not. Exchanging the
-session-$1$ groups of the in-house members $2$ and $8$ --- whose words are
-$(1,2,3)$ and $(4,5,2)$, becoming $(4,2,3)$ and $(1,5,2)$ --- keeps Criterion~1,
-the capacities and Criterion~2 intact, but makes the pair $(3,8)$ meet twice in the
-morning; the $33$ incidences then fall on only $32$ distinct pairs and the layer is
-no longer a decomposition of $K_9$ minus a $3$-matching. The decomposition is what
-an \emph{optimal} schedule does --- Corollary~\ref{cor:shape} requires the in-house
-pool to be spread evenly --- and it is what our construction achieves.
-\end{remark}
-
-An explicit such decomposition, taken from the schedule of
-Section~\ref{sec:assembly}, is given in Table~\ref{tab:ih}.
-
 \begin{table}[htbp]
 \centering
-\caption{The in-house layer of our schedule. Vertices are member numbers
-$1,\dots,9$. The three morning matchings are edge-disjoint from each other and
-from the four afternoon blocks, so every in-house pair in $\bigcup M_s \cup
-\bigcup B_k$ has weight exactly $1$. The three omitted pairs form a matching and
-have weight $0$.}
+\caption{The in-house layer of our schedule. The three morning matchings are
+edge-disjoint from each other and from the four afternoon blocks, so every listed
+pair has $\Mij=1$; the three omitted pairs form a matching and have $\Mij=0$.}
 \label{tab:ih}
 \begin{tabular}{ll}
 \toprule
 Layer & Internal grouping \\
 \midrule
-Morning session 1 & $M_1 = \{(2,3),\,(4,5),\,(7,8)\}$ \\
-Morning session 2 & $M_2 = \{(1,5),\,(6,7),\,(3,8)\}$ \\
-Morning session 3 & $M_3 = \{(1,7),\,(4,9),\,(2,5)\}$ \\
-\midrule
-Afternoon session 1 & $B_1 = \{(1,2,4),\,(5,6),\,(3,7),\,(8,9)\}$ \\
-Afternoon session 2 & $B_2 = \{(4,6,8),\,(1,3),\,(2,9),\,(5,7)\}$ \\
-Afternoon session 3 & $B_3 = \{(1,6,9),\,(3,4),\,(2,7),\,(5,8)\}$ \\
-Afternoon session 4 & $B_4 = \{(3,5,9),\,(1,8),\,(2,6),\,(4,7)\}$ \\
-\midrule
-Never together & $\{(2,8),\,(3,6),\,(7,9)\}$ \\
+Morning session 1 & $M_1=\{(2,3),(4,5),(7,8)\}$ \\
+Morning session 2 & $M_2=\{(1,5),(6,7),(3,8)\}$ \\
+Morning session 3 & $M_3=\{(1,7),(4,9),(2,5)\}$ \\
+Afternoon session 1 & $B_1=\{(1,2,4),(5,6),(3,7),(8,9)\}$ \\
+Afternoon session 2 & $B_2=\{(4,6,8),(1,3),(2,9),(5,7)\}$ \\
+Afternoon session 3 & $B_3=\{(1,6,9),(3,4),(2,7),(5,8)\}$ \\
+Afternoon session 4 & $B_4=\{(3,5,9),(1,8),(2,6),(4,7)\}$ \\
+Never together & $\{(2,8),(3,6),(7,9)\}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{corollary}
 \label{cor:ihperfect}
-In the schedule of Table~\ref{tab:ih}, every in-house pair has $\Mij \in
-\{0,1\}$: the in-house pool is spread exactly evenly, so it contributes its
-minimum possible $\operatorname{minsq}(36,33) = 33$ to $\SSM$ and is not a source
-of loss.
+In the schedule of Table~\ref{tab:ih} every in-house pair has $\Mij\in\{0,1\}$, so
+the in-house pool contributes its minimum possible $\operatorname{minsq}(36,33)=33$
+and is not a source of loss.
 \end{corollary}
+
+\begin{remark}[The decomposition is optimal, not forced]
+\label{rem:ihnotforced}
+Only the count of $33$ is forced; which pairs carry it is not. Exchanging the
+session-$1$ groups of the in-house members $2$ and $8$ --- whose words are $(1,2,3)$
+and $(4,5,2)$, becoming $(4,2,3)$ and $(1,5,2)$ --- keeps Criterion~1, the capacities
+and Criterion~2 intact, but makes $(3,8)$ meet twice, so the $33$ incidences fall on
+only $32$ pairs and the layer is no longer a decomposition of $K_9$ minus a
+$3$-matching. The decomposition is what an \emph{optimal} schedule does, and what
+ours achieves.
+\end{remark}

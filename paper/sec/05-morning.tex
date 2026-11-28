@@ -1,73 +1,36 @@
-\section{The Morning Layer: A $q$-ary Code}
+\section{Criterion~1: The Morning Groups as a $q$-ary Code}
 \label{sec:morning}
 
-The three morning sessions are usually treated as three independent partitions.
-They are not: Criterion~1 couples them vertexwise, and once that coupling is
-written down the morning layer becomes a code.
-
-\subsection{Members as codewords}
-
-Under Assumption~\ref{as:officer} the six officers of a morning session are
-labelled $0,\dots,5$ by the group they chair. Give member $m$ the word
-\begin{equation}
-w(m) \;=\; \bigl(g_1(m),\; g_2(m),\; g_3(m)\bigr) \;\in\; \{0,\dots,5\}^{3},
-\end{equation}
-where $g_s(m)$ is the officer met in session $s$. Then
+Under Assumption~\ref{as:officer} label the six officers of a morning session
+$0,\dots,5$ by the group they chair, and give member $m$ the word
+$w(m)=(g_1(m),g_2(m),g_3(m))\in\{0,\dots,5\}^3$. Then
 \begin{equation}
 \text{$i,j$ share a morning group}
-\;\iff\; \exists s:\; g_s(i) = g_s(j)
-\;\iff\; w(i),\,w(j) \text{ agree in some coordinate.}
+\iff \exists s:\;g_s(i)=g_s(j)
+\iff w(i),w(j)\text{ agree in some coordinate,}
 \label{eq:code-equiv}
 \end{equation}
-So ``co-membership in the morning'' is exactly ``Hamming agreement''. Two
-consequences follow immediately:
-
-\begin{itemize}[leftmargin=1.4em]
-\item The number of morning co-memberships of the pair $\{i,j\}$ equals the
-number of coordinates in which $w(i)$ and $w(j)$ agree. Write $a^{\mathrm{am}}(i,j)$
-for this number; then $0 \le a^{\mathrm{am}}(i,j) \le 3$.
-\item Criterion~1 says that $m$ does not meet the same officer twice, i.e.\ the
-three entries of $w(m)$ are pairwise distinct.
-\end{itemize}
+so morning co-membership is Hamming agreement. Criterion~1 says the three entries of
+$w(m)$ are pairwise distinct.
 
 \begin{remark}[Why the usual reading fails]
-It is tempting to read Criterion~1 as a condition on \emph{pairs}: ``no two
-members meet the same officer twice.'' That reading would forbid
-$a^{\mathrm{am}}(i,j) \ge 2$, a pairwise condition, and would lead to a code with
-minimum distance $2$. But the criterion is stated per member: it is member $m$
-who must not meet officer $o$ in two different sessions. Members $i$ and $j$ may
-perfectly well both meet officer $o$, in the same session or in different ones.
-Conflating the two readings produces a code with the wrong distance and an
-infeasible instance; we record this because it is the single most natural
-modelling error in this problem.
+\label{rem:notpairwise2}
+It is tempting to read Criterion~1 as a \emph{pairwise} condition, ``no two members
+meet the same officer twice'', which would force minimum distance $2$. But the
+criterion is stated per member: it is $m$ who must not meet officer $o$ twice.
+Members $i$ and $j$ may both meet officer $o$, in the same session or in different
+ones. Conflating the two readings gives an instance that is infeasible for the wrong
+reason; it is the most natural modelling error in this problem.
 \end{remark}
 
 \subsection{The governing Latin square}
 
-Because Criterion~1 is per member, the admissible words are the triples with
-three distinct entries. But not every such triple set is compatible with the
-session capacities: coordinate $s$ must use its six symbols with multiplicities
-exactly $5,5,5,5,5,4$.
-
-The object that supplies such a set is a Latin square.
-
-\begin{definition}
-An order-$n$ Latin square is an $n\times n$ array $L$ over $\{0,\dots,n-1\}$ in
-which every row and every column is a permutation. It is \emph{idempotent} if
-$L(x,x)=x$ for all $x$, and \emph{off-diagonally deranged} if $L(x,y)\notin\{x,y\}$
-for all $x \neq y$.
-\end{definition}
-
-For an idempotent Latin square, the condition $L(x,y) \ne x$ for $x\neq y$ says
-precisely that row $x$, viewed as a permutation, has its only fixed point at
-$y=x$; the condition $L(x,y)\ne y$ says the same for column $y$. So an idempotent
-off-diagonally deranged Latin square is exactly one in which every row
-permutation and every column permutation has precisely one fixed point, namely the
-diagonal one.
-
-Such a square of order $6$ is:
+An order-$n$ Latin square is \emph{idempotent} if $L(x,x)=x$ and \emph{off-diagonally
+deranged} if $L(x,y)\notin\{x,y\}$ for $x\ne y$; the second condition says precisely
+that every row permutation and every column permutation has exactly one fixed point,
+the diagonal one. A square of order $6$ with both properties is
 \begin{equation}
-L \;=\;
+L=
 \begin{pmatrix}
 0&2&1&4&5&3\\
 2&1&3&5&0&4\\
@@ -75,95 +38,64 @@ L \;=\;
 1&4&5&3&2&0\\
 5&3&0&1&4&2\\
 3&0&4&2&1&5
-\end{pmatrix}
+\end{pmatrix}.
 \label{eq:latin}
 \end{equation}
-Rows and columns are permutations, $L(x,x)=x$ for all $x$, and direct inspection
-shows $L(x,y)\notin\{x,y\}$ whenever $x\neq y$. (Section~\ref{sec:sensitivity}
-records that a cyclic square would \emph{not} work.)
 
 \begin{lemma}[The $30$ codewords]
 \label{lem:30}
-The triples
-\begin{equation}
-\mathcal{C} \;=\; \bigl\{\,(x,\; y,\; L(x,y)) \;:\; x,y \in \{0,\dots,5\},\ x\neq y \,\bigr\}
-\end{equation}
-number $\binom{6}{2}\cdot 2 = 30$, each has three distinct entries, and any two
-distinct members of $\mathcal{C}$ agree in at most one coordinate.
+The triples $\mathcal{C}=\{(x,y,L(x,y)):x\ne y\}$ number $30$, each has three
+distinct entries, and any two distinct members of $\mathcal{C}$ agree in at most one
+coordinate.
 \end{lemma}
 
 \begin{proof}
-There are $6\cdot 5 = 30$ off-diagonal cells, and the three entries are distinct
-by the derangement property. For the distance claim, let $(x,y,L(x,y))$ and
-$(x',y',L(x',y'))$ be distinct.
-If they agreed in the first two coordinates then $x=x'$ and $y=y'$, hence the
-codewords are equal, contradiction.
-If they agreed in the first and third, then $x=x'$ and $L(x,y)=L(x,y')$; since
-column $x$ of $L$ is injective, $y=y'$, contradiction.
-The second and third coordinates are handled by the injectivity of row $x$.
+There are $6\cdot5=30$ off-diagonal cells and the entries are distinct by
+derangement. If two codewords agreed in the first two coordinates they would be
+equal; if they agreed in the first and third, injectivity of \emph{row} $x$ forces
+$y=y'$; the second and third coordinates are handled by injectivity of column $y$.
 \end{proof}
-
-\subsection{Reducing to $29$ members}
-
-Lemma~\ref{lem:30} gives one codeword more than we need. The per-coordinate
-symbol multiplicities of $\mathcal{C}$ are worth recording.
 
 \begin{lemma}[Coordinate marginals]
 \label{lem:marginals}
-In $\mathcal{C}$ each of the six symbols occurs exactly $5$ times in each of the
-three coordinates. Consequently, deleting any single codeword produces $29$ words
-whose per-coordinate multiplicities are exactly the multiset $\{5,5,5,5,5,4\}$.
+In $\mathcal{C}$ each of the six symbols occurs exactly $5$ times in each coordinate.
+Deleting any single codeword leaves $29$ words whose per-coordinate multiplicities
+are exactly $\{5,5,5,5,5,4\}$.
 \end{lemma}
 
 \begin{proof}
-First coordinate: the symbol $x$ appears once for each $y \neq x$, i.e.\ five
-times. Second coordinate: symmetrically. Third coordinate: the value $v$ is
-attained at the six cells of the Latin square containing $v$, exactly one of which
-is diagonal (namely $(v,v)$, by idempotence); so $v$ appears five times
-off-diagonally. Deleting one codeword decreases the multiplicity of exactly one
-symbol in each coordinate from $5$ to $4$, leaving $\{5,5,5,5,5,4\}$.
+First coordinate: symbol $x$ appears once for each $y\ne x$, i.e.\ five times; the
+second is symmetric. Third: value $v$ is attained at the six cells containing $v$,
+exactly one of which is diagonal by idempotence.
 \end{proof}
 
-This is precisely the capacity profile of a morning session: five groups of five
-and one group of four, with the symbol of multiplicity $4$ naming the small group.
-So the $30$ codewords supply exactly the capacities of a morning session, and our
-construction uses $29$ of them.
+The profile $\{5,5,5,5,5,4\}$ is exactly the capacity profile of a morning session,
+with the symbol of multiplicity $4$ naming the small group. So the $30$ codewords
+supply exactly those capacities, and our construction uses $29$ of them.
 
-\subsection{What the construction contributes, and what it does not}
+\subsection{What the construction does and does not give}
 
-\begin{corollary}[Criterion 1 is automatic in the construction]
+\begin{corollary}[Criterion~1 is automatic in the construction]
 \label{cor:c1free}
-Any assignment of $29$ of the $30$ codewords to the members satisfies Criterion~1.
+Any assignment of $29$ of the $30$ codewords satisfies Criterion~1.
 \end{corollary}
 
 \begin{corollary}[The construction is a distance-$2$ code]
 \label{cor:dist2}
-In our construction $a^{\mathrm{am}}(i,j) \le 1$ for all $i\neq j$. Equivalently,
-the $168$ morning co-memberships of our schedule are supported on $168$ distinct
-pairs.
+In our construction $w(i)$ and $w(j)$ agree in at most one coordinate, so the $168$
+morning co-memberships are supported on $168$ distinct pairs.
 \end{corollary}
 
-\begin{remark}[What does \emph{not} follow from Criterion~1]
-\label{rem:notpairwise}
+\begin{remark}[What does \emph{not} follow]
 Corollary~\ref{cor:dist2} is a property of the code, not a consequence of the
-constraints. Criterion~1 is \emph{per member}, and two members who each meet three
-distinct officers may nevertheless share two groups. A counterexample: take the
-schedule of Table~\ref{tab:codewords} and exchange the session-$1$ groups of the
-external members $10$ and $20$, whose words are $(0,1,2)$ and $(3,1,4)$, so that
-they become $(3,1,2)$ and $(0,1,4)$. Every member still has three distinct
-coordinates and every group keeps its size, so Criterion~1 and the capacities both
-hold --- yet $10$ and $22$ now share two groups, as do $12$ and $20$, and the
-$168$ morning incidences are supported on only $166$ distinct pairs.
-
-Consequently a valid schedule need not be a subset of $\mathcal{C}$, and the
-statement ``the morning layer of every valid schedule is $29$ of the $30$
-codewords'' would be false. What \emph{is} true is that using $\mathcal{C}$
-guarantees $a^{\mathrm{am}} \le 1$ for free, which is why we build the schedule
-that way. The lower bound of Theorem~\ref{thm:790} does not use the pairwise
-property at all (Remark~\ref{rem:notuse}), so nothing in
-Section~\ref{sec:bound} depends on this distinction.
+constraints. Take the schedule of Appendix~\ref{app:schedule} and exchange the
+session-$1$ groups of the external members $10$ and $20$, whose words are $(0,1,2)$
+and $(3,1,4)$; they become $(3,1,2)$ and $(0,1,4)$. Every member still has three
+distinct coordinates and every group keeps its size, so Criterion~1 and the capacities
+hold --- yet $10$ and $22$ now share two groups, and the $168$ incidences sit on only
+$166$ pairs. A valid schedule therefore need \emph{not} be a subset of
+$\mathcal{C}$, and the claim ``the morning layer of every valid schedule is $29$ of
+the $30$ codewords'' would be false. What is true is that using $\mathcal{C}$ gives
+$a^{\mathrm{am}}\le1$ for free. The bound of Section~\ref{sec:bound} does not use
+this property (Remark~\ref{rem:notuse}), so nothing there depends on the difference.
 \end{remark}
-
-In our construction the morning therefore spreads its $168$ incidences over $168$
-distinct pairs, and $\binom{29}{2} = 406$ pairs remain, $238$ of which meet not at
-all in the morning.

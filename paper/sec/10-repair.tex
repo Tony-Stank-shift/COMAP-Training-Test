@@ -1,53 +1,47 @@
 \section{A One-Hour Repair Algorithm}
 \label{sec:repair}
 
-The problem asks for an algorithm the secretary can use to adjust the schedule
-``with an hour's notice''. Two things happen at short notice: a listed member
-cancels, or an unlisted member appears. We treat both, and we prove that the
-number of reassignments our algorithm performs is the minimum possible.
+Two things happen at short notice: a listed member cancels, or an unlisted one
+appears. We treat both and prove that the number of reassignments needed to restore
+the group sizes is the minimum possible.
 
 \subsection{The key observation}
 
-Let a schedule be \emph{canonical} if every session has the capacity profile of
-Table~\ref{tab:data} and satisfies Criteria~1--2. Suppose member $x$ cancels.
+Call a schedule \emph{canonical} if every session has its capacity profile and
+satisfies Criteria~1--2. Suppose member $x$ cancels.
 
 \begin{lemma}[A cancellation perturbs one block per session]
 \label{lem:one-block}
-Removing $x$ from a canonical schedule leaves, in each session, a block-size
-multiset that either already equals the canonical profile for $N-1 = 28$ members,
-or differs from it by exactly one unit.
+Removing $x$ from a canonical schedule leaves, in each session, a block-size multiset
+that either already equals the canonical profile for $28$ members or differs from it
+by exactly one unit.
 \end{lemma}
 
 \begin{proof}
-For a session with $k$ blocks, removing $x$ decreases exactly one block size by
-$1$, and decreases the total by $1$. The canonical profile for $N-1$ over $k$
-blocks is obtained from the canonical profile for $N$ by moving one unit from a
-largest block to a smallest block (since $\lfloor N/k\rfloor$ or $\lceil N/k
-\rceil$ drops by one in exactly the affected classes). For the morning,
-$29 \mapsto 5,5,5,5,5,4$ and $28 \mapsto 5,5,5,5,4,4$: one unit moves. For the
-afternoon, $29 \mapsto 8,7,7,7$ and $28 \mapsto 7,7,7,7$: one unit moves. Hence
-after removing $x$ the multiset differs from canonical$(N-1)$ in at most one
-$+1$ and one $-1$ entry, and not at all if $x$ sat in the block that was about to
-shrink.
+Removing $x$ decreases one block size by $1$ and the total by $1$. The canonical
+profile for $28$ over $k$ blocks is obtained from that for $29$ by moving one unit
+from a largest to a smallest block: for the morning $5,5,5,5,5,4\mapsto5,5,5,5,4,4$,
+and for the afternoon $8,7,7,7\mapsto7,7,7,7$. Hence after removal the multiset
+differs from canonical$(28)$ in at most one $+1$ and one $-1$ entry, and not at all
+when $x$ sat in the block that was going to shrink.
 \end{proof}
 
 \begin{theorem}[Move-count optimality]
 \label{thm:moves}
-After a cancellation, the minimum number of member-reassignments needed to restore
+After a cancellation the minimum number of member-reassignments needed to restore
 canonical capacity is exactly
 \begin{equation}
-D_{\min} \;=\; \#\{\, s : \text{the size profile of session } s \text{ changes} \,\}.
+D_{\min}=\#\{\,s:\text{the size profile of session }s\text{ changes}\,\},
 \end{equation}
-Moreover $D_{\min} \le 7$, and each affected session needs exactly one move.
+and $D_{\min}\le7$, each affected session needing exactly one move.
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:one-block} each session needs at most one move, obtained by
-moving any member from the over-full block to the under-full block. A session
-whose profile already matches canonical$(N-1)$ needs none, and no scheme can fix
-it with a negative number of moves, so the per-session minimum is $0$ or $1$.
-Summing over the seven sessions gives $D_{\min}$, and since there are seven
-sessions, $D_{\min}\le 7$.
+By Lemma~\ref{lem:one-block} each session needs at most one move, obtained by moving
+any member from the over-full to the under-full block. A session whose profile
+already matches needs none, and no scheme can use fewer than zero, so the per-session
+minimum is $0$ or $1$. Summing over the seven sessions gives $D_{\min}$, and since
+there are seven sessions, $D_{\min}\le7$.
 \end{proof}
 
 \subsection{The algorithm}
@@ -56,66 +50,48 @@ sessions, $D_{\min}\le 7$.
 \caption{Freeze-and-repair}
 \label{alg:repair}
 \begin{algorithmic}[1]
-\Require canonical schedule $S$, event $c$ (cancellation of $x$, or arrival of $y$)
-\Ensure repaired canonical schedule, list of moves
-\If{$c$ is a cancellation}
-   \State remove $x$ from all seven sessions
-\Else
-   \For{each session $s$}
-      \State choose the group of $s$ minimising $\Delta\SSM$ subject to
-             Criterion~1 (for $s\le 3$) and capacity
-      \State place $y$
-   \EndFor
+\Require canonical schedule $S$, event $c$
+\Ensure repaired schedule, move list
+\If{$c$ is a cancellation} \State remove $x$ from all seven sessions
+\Else \For{each session $s$} \State place $y$ in the group minimising $\Delta\SSM$
+subject to Criterion~1 (for $s\le3$) and capacity \EndFor
 \EndIf
 \For{each session $s$}
-   \While{the size profile of $s$ differs from canonical$(N')$}
-      \State $A \gets$ a block whose size exceeds its rank quota
-      \State $B \gets$ a smallest block
-      \State choose $m \in A$ minimising the lexicographic key
-             \Statex\hspace{3em}$\bigl(\text{Criterion-2 violations},\ \Delta\SSM\bigr)$
-             among members whose move preserves Criterion~1
-      \State move $m$ from $A$ to $B$
-   \EndWhile
+  \While{the size profile of $s$ differs from canonical$(N')$}
+    \State $A\gets$ a block exceeding its rank quota;\; $B\gets$ a smallest block
+    \State move $m\in A$ to $B$, minimising $(\text{Criterion-2 violations},\Delta\SSM)$
+           among members whose move preserves Criterion~1
+  \EndWhile
 \EndFor
-\State \textbf{Criterion-2 pass:} for each session, while some block violates the
-tolerance, exchange one in-house and one external member between two blocks so that
-the number of violating blocks strictly decreases, choosing the cheapest such
-exchange that preserves Criterion~1
-\State \Return $S'$, the move list, and the verification report
+\State \textbf{Criterion-2 pass:} per session, while a block violates the tolerance,
+       exchange one in-house and one external member so that the number of violating
+       blocks strictly decreases, cheapest such exchange first
+\State \Return $S'$ and the move list
 \end{algorithmic}
 \end{algorithm}
 
-Two design choices deserve comment.
-
-\begin{itemize}[leftmargin=1.4em]
-\item \textbf{Lexicographic, not weighted.} Criterion~2 is a stated requirement,
-not a preference. We therefore rank candidate moves first by how many blocks they
-push outside the tolerance, and only then by $\Delta\SSM$. Ranking by a weighted
-sum would allow the optimiser to buy quality with tolerance violations, which the
-problem does not sanction.
-\item \textbf{Freeze everything else.} Only members in the over-full block are
-candidates for moving. This is what keeps the number of reassignments at the
-optimum of Theorem~\ref{thm:moves}: a scheme that also moved other members could
-not do better on the capacity and would do worse on disruption.
-\end{itemize}
+Two design choices matter. The ranking is \emph{lexicographic}, not weighted, because
+Criterion~2 is a stated requirement rather than a preference: ranking by a weighted
+sum would let the optimiser buy quality with tolerance violations. And only members of
+the over-full block are candidates, which is what keeps the capacity move count at the
+optimum of Theorem~\ref{thm:moves}.
 
 \subsection{Measured performance}
 
-We test three event types and keep them separate, because they are not the same
-problem. In particular, ``a member who had cancelled turns up'' is \emph{not} the
-same as ``an unlisted member appears'': the first returns the board to size $29$,
-the second grows it to $30$ and changes the canonical profile to $5^{6}$ in the
+The three event types are kept separate because they are not the same problem: ``a
+member who had cancelled turns up'' returns the board to $29$, whereas ``an unlisted
+member appears'' grows it to $30$ and changes the canonical profile to $5^6$ in the
 morning and $8,8,7,7$ in the afternoon.
 
 \begin{table}[htbp]
 \centering
-\caption{Repair performance by event type. ``Moves'' counts member-session
-reassignments; the ``capacity'' column counts those spent restoring the size
-profile, and ``crit.~2'' those spent restoring the in-house balance.}
+\caption{Repair performance by event type. ``Capacity'' counts moves spent restoring
+the size profile, ``crit.~2'' those spent restoring the in-house balance; both are
+medians.}
 \label{tab:repair}
 \begin{tabular}{lcccc}
 \toprule
-event & scenarios & moves $\mathrm{med}$ & capacity $\mathrm{med}$ & crit.~2 $\mathrm{med}$ \\
+event & scenarios & moves & capacity & crit.~2 \\
 \midrule
 cancellation ($29\to28$) & $29$ & $4$ & $3$ & $0$ \\
 return of a cancelled member ($28\to29$) & $29$ & $0$ & $0$ & $0$ \\
@@ -124,33 +100,20 @@ new member arrives ($29\to30$) & $1$ & $0$ & $0$ & $0$ \\
 \end{tabular}
 \end{table}
 
-\begin{itemize}[leftmargin=1.4em]
-\item \textbf{Feasibility.} All $59$ scenarios end with canonical capacities and
-Criterion~1 satisfied, and Criterion~2 satisfied as well. The raw
-post-cancellation state violates Criterion~2 in $6$ of the $29$ cancellation
-scenarios; the repair removes every one of those violations.
-\item \textbf{Capacity moves are provably minimal.} The moves spent restoring the
-size profile equal the bound of Theorem~\ref{thm:moves} in all $29$ cancellation
-scenarios (median $3$, range $2$--$5$).
-\item \textbf{Restoring Criterion~2 costs extra moves.} Theorem~\ref{thm:moves}
-counts capacity restoration only. When a cancellation disturbs the in-house
-balance, an additional internal/external exchange is required --- $0$ in most
-scenarios, up to $2$ --- so the total is median $4$ rather than $3$. We report both
-rather than conflate them, and we do \emph{not} claim minimality for the total.
-\item \textbf{Runtime.} Median $0.5$~ms, maximum $2.3$~ms over all $59$ events, so
-a full hour accommodates more than $1.5$ million repairs even at the slowest
-observed time. The binding constraint on the secretary is human, not computational.
-\end{itemize}
+All $59$ scenarios end with canonical capacities, Criterion~1 satisfied and
+Criterion~2 satisfied. The raw post-cancellation state violates Criterion~2 in $6$ of
+the $29$ cancellation scenarios; the repair removes every one. Capacity moves equal
+the bound of Theorem~\ref{thm:moves} in all $29$ cancellations (median $3$, range
+$2$--$5$). Restoring Criterion~2 costs extra moves --- $0$ in most scenarios, up to
+$2$ --- so the total is median $4$ rather than $3$; we report both rather than
+conflate them, and we do \emph{not} claim minimality for the total. Median runtime is
+$0.5$~ms and the maximum $2.3$~ms, so an hour accommodates more than $1.5$ million
+repairs even at the slowest observed time. An optional exchange-based polish improves
+$\SSM$ in a minority of scenarios without increasing the move count; we regard it as
+optional rather than part of the guaranteed procedure.
 
-\subsection{An optional quality polish}
-
-After feasibility is restored, an exchange-based local search with the lexicographic
-objective (Criterion-2 violations, then moves, then $\SSM$) can be applied. On the
-scenarios tested it never increased the move count and improved $\SSM$ in a minority
-of them; the gain is small relative to the $846$ baseline and we regard the polish
-as optional rather than as part of the guaranteed procedure.
-The repair remains greedy per session and does not consider joint moves across
-sessions; for cancellations Theorem~\ref{thm:moves} shows that cannot help the
-capacity count, but it does not rule out savings on the Criterion-2 moves, and for
-arrivals we have no optimality proof at all. Three or more simultaneous events are
-handled by iterating the procedure but were not tested systematically.
+The repair is greedy per session and does not consider joint moves across sessions.
+For cancellations Theorem~\ref{thm:moves} shows this cannot help the capacity count,
+but it does not rule out savings on the Criterion-2 moves, and for arrivals we have no
+optimality proof at all. Three or more simultaneous events are handled by iteration
+but were not tested systematically.

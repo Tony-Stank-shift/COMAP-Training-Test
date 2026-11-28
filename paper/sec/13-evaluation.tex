@@ -1,48 +1,50 @@
 \section{Model Evaluation}
 \label{sec:evaluation}
 
-\paragraph{Strengths.}
-(i) \emph{The bound is a certificate.} $790$ follows from the session capacities,
+\subsection{Strengths}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{The bound is a certificate.} $790$ follows from the session capacities,
 the in-house counts and one convexity inequality; a reader can reproduce it with a
-calculator and the script is short. (ii) \emph{The structure is explained, not
-discovered.} Each layer can be checked by hand on a small piece of paper; none
-requires trusting a solver. (iii) \emph{The construction is explicit}: the
-codewords are the off-diagonals of a printed array and the in-house decomposition
-is four rows of a table. (iv) \emph{Three independent probes agree that $846$ is hard to beat}
---- the bound is $56$ below it, all $29$ skeletons land within $14$ units of it, and
-following the ideal's own logic costs $40$ more --- though they measure different
-things and are not three estimates of one gap. (v) \emph{The repair is optimal in its natural metric}: move counts equal a
-proven lower bound.
+calculator, and the script that checks it is short.
+\item \emph{The structure is explained, not discovered.} Each layer can be verified by
+hand on a small piece of paper; none requires trusting a solver.
+\item \emph{The construction is explicit.} The codewords are the off-diagonals of a
+printed array and the in-house decomposition is eight rows of a table.
+\item \emph{Three independent probes agree that $846$ is hard to beat} --- the bound is
+$56$ below it, all $29$ skeletons land within $14$ units of it, and following the
+ideal's own logic costs $40$ more.
+\item \emph{The repair is optimal in its natural metric}: capacity move counts equal a
+proven lower bound in all $29$ cancellation scenarios.
+\end{enumerate}
 
-\paragraph{Weaknesses.}
-(i) \emph{We do not close the gap}: the honest summary is
-$790 \le \mathrm{opt} \le 846$, and the interval has width $56$. (ii) \emph{The
-skeleton sweep is a sample}, not an enumeration: the constraint program was capped
-at $30$ skeletons, and a different sample might contain a better one. (iii)
-\emph{Assumption~\ref{as:inh} is a choice}: a board weighting proportionality
-differently would move the pool totals and hence the bound. (iv) \emph{Arrivals
-have no optimality proof}; Theorem~\ref{thm:moves} covers cancellations only. (v)
-\emph{The annealer is not a certificate}: roughly $5\cdot 10^{7}$ moves across the
-sweep and the deep runs, with the single-exchange neighbourhood of
-Section~\ref{sec:assembly}, found no improvement on $846$; a separate adversarial
-review of an earlier schedule also tried $3$- and $4$-cycles and two-session
-large-neighbourhood search without improvement. That is evidence, not proof, and the
-wider neighbourhoods are not part of the shipped code.
+\subsection{Weaknesses, with a possible remedy for each}
 
-\paragraph{When the model breaks.}
-The bound rests on capacities being fixed; with free group sizes the pool totals
-are not pinned and the invariant disappears. If the number of morning sessions
-exceeded the number of officers, Criterion~1 would be unsatisfiable --- the
-instance has $S_m = 3 < 6 = o$, with room to spare. If the in-house fraction were
-extreme, the type-2-A system could be empty. And if both halves had to use the same
-partitions, $t$ would collapse to a constant and the arithmetic would change.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{The gap is not closed.} We have $790\le\mathrm{opt}\le846$, an interval of
+width $56$.
+\\\emph{Possible solution:} formulate the afternoon as a set-partitioning program with
+columns indexed by partitions of the $20$ externals and solve it by column generation;
+the LP bound of that formulation should be far stronger than the direct model's $706$.
+\item \emph{The skeleton sweep is a sample, not an enumeration.} The constraint program
+was capped at $30$ skeletons and a different sample might contain a better one.
+\\\emph{Possible solution:} extend the sweep to several hundred randomised skeletons,
+converting ``all $29$ land in $[846,860]$'' into a distribution.
+\item \emph{Assumption~\ref{as:inh} is a choice.} A board weighting proportionality
+differently would move the pool totals, and hence the bound.
+\\\emph{Possible solution:} repeat the analysis for alternative tolerances; the
+parameterised bound of Section~\ref{sec:general} already accepts them.
+\item \emph{Arrivals have no optimality proof.} Theorem~\ref{thm:moves} covers
+cancellations only, and the annealer is not a certificate.
+\\\emph{Possible solution:} prove an analogous bound for the arrival case by analysing
+the effect of a single insertion on the block-size multiset.
+\end{enumerate}
 
-\paragraph{With more time.}
-The gap is the whole story, so the next steps all aim at it: (i) formulate the
-afternoon assignment as a set-partitioning integer program with columns indexed by
-partitions of the $20$ externals and solve it by column generation --- the LP bound
-of that formulation should be far stronger than the direct model's $706$; (ii)
-seek a combinatorial improvement of Theorem~\ref{thm:790} that uses the code layer,
-which the current argument ignores entirely; (iii) extend the sweep to several
-hundred randomised skeletons, converting ``all $29$ land in $[846,860]$'' into a
-distribution.
+\subsection{When the model breaks}
+
+The bound rests on capacities being fixed; with free group sizes the pool totals are
+not pinned and the invariant disappears. If the number of morning sessions exceeded the
+number of officers, Criterion~1 would be unsatisfiable --- the instance has
+$S_m=3<6=o$, with room to spare. If the in-house fraction were extreme, the type-2-A
+system could be empty. And if both halves had to use the same partitions, the parameter
+$t$ would collapse to a constant and the arithmetic would change.

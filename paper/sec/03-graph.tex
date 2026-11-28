@@ -1,40 +1,28 @@
 \section{The Meeting Multigraph}
 \label{sec:graph}
 
-\begin{definition}[Meeting multigraph]
-Let $G = (V, \mathcal{E})$ be the multigraph on $V = \{1,\dots,29\}$ in which the
-edge $\{i,j\}$ has multiplicity exactly $\Mij$.
-\end{definition}
-
-A session is a partition into blocks; in $G$ a block of size $b$ contributes a
-clique $K_b$, and the seven sessions contribute the \emph{sum} of seven such clique
-covers,
+A session is a partition of the members into blocks; in graph language a block of
+size $b$ contributes a clique $K_b$. Give the pair $\{i,j\}$ the multiplicity
+$\Mij$, the number of sessions in which $i$ and $j$ share a block. Then the seven
+sessions contribute the sum of seven clique covers,
 \begin{equation}
-G \;=\; \sum_{s=1}^{7} \sum_{B \in \mathcal{P}_s} K_{|B|},
-\qquad\text{with}\quad
-\sum_{B \in \mathcal{P}_s} |B| = 29 \ \text{ for every } s .
+G=\sum_{s=1}^{7}\sum_{B\in\mathcal{P}_s}K_{|B|},
+\qquad \sum_{B\in\mathcal{P}_s}|B|=29,
 \label{eq:decomp}
 \end{equation}
-This is the multigraph restatement of Equation~\eqref{eq:total}: the total edge
-multiplicity is fixed at $\sum_s \sum_B \binom{|B|}{2} = 168 + 364 = 532$ however
-the members are placed. All freedom lies in \emph{which} cliques are formed, never
-in how many edges exist.
+and the total edge multiplicity is $\sum_s\sum_B\binom{|B|}{2}=168+364=532$ however
+the members are placed. All freedom lies in \emph{which} cliques are formed, never in
+how many edges exist.
 
-The three criteria become three statements about $G$. \textbf{Criterion~1} is a
-condition on a vertex: the three morning sessions must place $m$ in three different
-blocks. \textbf{Criterion~2} is a condition on blocks: the in-house vertices must
-be spread within the tolerance of Assumption~\ref{as:inh}. \textbf{Criterion~3} is
-a condition on edge multiplicities: minimise $\sum_{e} m(e)^2$.
-
-The value of the reformulation is that the objective becomes a statement about the
-weighted adjacency matrix $A$: since $G$ has no loops,
+The three criteria are three statements about $G$. Criterion~1 constrains the
+\emph{vertices}: the three morning sessions must put each vertex in three different
+blocks. Criterion~2 constrains the \emph{blocks}. Criterion~3 constrains the
+\emph{edge multiplicities} through
 \begin{equation}
-\SSM \;=\; \sum_{i<j} A_{ij}^{2},
+\SSM=\sum_{i<j}A_{ij}^{2},
 \end{equation}
-so minimising $\SSM$ is minimising the squared Frobenius norm of the off-diagonal
-part of $A$, subject to $A$ being a sum of seven clique-cover adjacency matrices
-with prescribed clique sizes. That is the form in which Section~\ref{sec:bound}
-proves the bound. We note that the eigenvalues of $A$ do not help directly: the
-clique covers are not regular and $A$ has no reason to resemble a design incidence
-matrix. What does help is that $\SSM$ is additive over a partition of the edge set,
-which is exactly what Section~\ref{sec:bound} exploits.
+where $A$ is the weighted adjacency matrix; minimising $\SSM$ is minimising the
+squared Frobenius norm of the off-diagonal part of $A$ subject to $A$ being a sum of
+seven clique covers with prescribed block sizes. The feature we actually use is not
+spectral but \emph{additive}: $\SSM$ splits over any partition of the edge set, which
+is exactly what Section~\ref{sec:bound} exploits.

@@ -1,144 +1,87 @@
-\section{The Afternoon Layer: An Obstruction and a Residual Assignment}
+\section{Criterion~3: The Afternoon Obstruction and the Residual Assignment}
 \label{sec:afternoon}
-
-The afternoon is where the instance stops being a design and becomes an
-optimisation. This section isolates the obstruction that makes repetition
-unavoidable, then states the residual problem.
 
 \subsection{Why some pair must repeat}
 
-Encode each member by the quadruple of group indices they occupy in the four
-afternoon sessions,
-\begin{equation}
-v(m) \;=\; \bigl(g_4(m),\, g_5(m),\, g_6(m),\, g_7(m)\bigr) \;\in\; \{0,1,2,3\}^{4}.
-\end{equation}
-Exactly as in the morning, two members share an afternoon group in session $s$
-if and only if their words agree in coordinate $s$. So the number of afternoon
-co-memberships of a pair is the Hamming agreement of its words.
+Encode each member by the quadruple $v(m)=(g_4(m),\dots,g_7(m))\in\{0,1,2,3\}^4$.
+Two members share an afternoon group in session $s$ if and only if their words agree
+in coordinate $s$, exactly as in the morning.
 
 \begin{proposition}[Singleton obstruction]
 \label{prop:singleton}
-In every valid schedule some pair of members shares an afternoon group in at
-least two of the four afternoon sessions. Consequently
-$\max_{4\le s\le 7}$ repetitions cannot be avoided, independently of
-Criterion~2.
+In every valid schedule some pair shares an afternoon group in at least two of the
+four afternoon sessions. Consequently intra-afternoon repetition cannot be avoided,
+independently of Criterion~2.
 \end{proposition}
 
 \begin{proof}
-Suppose for contradiction that every pair agrees in at most one of the four
-coordinates. Then $\{v(m) : m \in V\}$ is a code of length $4$ over an alphabet of
-size $4$ with minimum distance at least $3$. The Singleton
-bound~\cite{singleton1964} gives, for any code of length $n$, size $q$ alphabet
-and minimum distance $d$,
-\begin{equation}
-A_q(n,d) \;\le\; q^{\,n-d+1}.
-\end{equation}
-Here $A_4(4,3) \le 4^{4-3+1} = 4^{2} = 16 < 29$, so no such code can carry $29$
-codewords. Contradiction.
+Suppose every pair agreed in at most one of the four coordinates. Then
+$\{v(m):m\in V\}$ would be a code of length $4$ over an alphabet of size $4$ with
+minimum distance at least $3$, and the Singleton bound~\cite{singleton1964}
+$A_q(n,d)\le q^{n-d+1}$ would give $A_4(4,3)\le4^{4-3+1}=16<29$, contradicting the
+$29$ members.
 \end{proof}
 
-\begin{remark}
-The bound is attained structurally: $16$ codewords is the size of a $[4,2,3]_4$
-MDS code, so the obstruction is not an artefact of a weak estimate. It is the
-statement that four sessions with four groups apiece can keep at most sixteen
-people mutually ``almost disjoint''; the instance has twenty-nine.
-\end{remark}
-
-Proposition~\ref{prop:singleton} has a concrete reading in terms of the pools.
-The afternoon has $364$ co-membership slots and there are $406$ pairs, so an
-assignment in which no pair met twice could serve at most $364$ distinct pairs and
-would leave at least $42$ pairs unmet. Those $42$ would have to be pairs that
-already met in the morning, and the morning supplies $168$ of them --- so this
-counting on its own produces no contradiction. What it does show is that the
-afternoon cannot spread itself thin: it is forced to concentrate, and
+The bound is attained structurally --- $16$ codewords is the size of a $[4,2,3]_4$
+MDS code --- so the obstruction is sharp rather than an artefact of a weak estimate.
+A counting reading: the afternoon has $364$ slots and there are $406$ pairs, so an
+assignment with no repeat could serve at most $364$ pairs and would leave at least
+$42$ unmet. Those $42$ would have to be pairs that already met in the morning, and
+the morning supplies $168$ of them, so the count alone yields no contradiction; what
+it does show is that the afternoon cannot spread itself thin, and
 Proposition~\ref{prop:singleton} is the sharp statement of that.
 
 \subsection{A structural constraint on the external pool}
 
-The external members are twenty, and in every afternoon session they are split
-into four groups of exactly five (the in-house members occupying the remaining
-seats). Write $a_p \ge 0$ for the number of afternoon sessions in which the
-external pair $p$ is co-grouped, so
+In every afternoon session the twenty externals are split into four groups of exactly
+five. Let $a_p\ge0$ be the number of afternoon sessions in which the external pair
+$p$ is co-grouped, so
 \begin{equation}
-\sum_{p \, \in \, \EE} a_p \;=\; 4\cdot 4\cdot \binom{5}{2} \;=\; 160 .
+\sum_{p\in\EE}a_p=4\cdot4\cdot\binom{5}{2}=160 .
 \label{eq:ee-slots}
 \end{equation}
 
 \begin{lemma}[Common-refinement bound]
 \label{lem:refinement}
-For every valid afternoon assignment,
-\begin{equation}
-\sum_{p \, \in \, \EE} \binom{a_p}{2} \;\ge\; 24 .
-\end{equation}
+For every valid afternoon assignment, $\sum_{p\in\EE}\binom{a_p}{2}\ge24$.
 \end{lemma}
 
 \begin{proof}
-Fix two afternoon sessions. The common refinement of their external partitions is
-a $4\times 4$ matrix $(x_{ij})$ of non-negative integers with all row sums and all
-column sums equal to $5$, and total $20$. The number of external pairs that are
-co-grouped in \emph{both} sessions is exactly $\sum_{ij}\binom{x_{ij}}{2}$. By
-convexity this is minimised when the $20$ units are as evenly spread over the $16$
-cells as possible, namely twelve cells with $1$ and four cells with $2$, giving
-\begin{equation}
-\min \sum_{ij}\binom{x_{ij}}{2} \;=\; 12\cdot 0 + 4\cdot 1 \;=\; 4 .
-\end{equation}
-Summing over the $\binom{4}{2} = 6$ pairs of afternoon sessions counts each
-external pair once for each pair of sessions in which it is co-grouped, i.e.\
-$\sum_p \binom{a_p}{2}$:
-\begin{equation}
-\sum_{p} \binom{a_p}{2} \;=\; \sum_{1\le s<t\le 4} \bigl(\text{pairs co-grouped in both } s,t\bigr)
-\;\ge\; 6\cdot 4 \;=\; 24 .
-\end{equation}
+Fix two afternoon sessions. The common refinement of their external partitions is a
+$4\times4$ matrix $(x_{ij})$ of non-negative integers with all row sums and all column
+sums equal to $5$, total $20$; the external pairs co-grouped in both sessions number
+exactly $\sum_{ij}\binom{x_{ij}}{2}$, which by convexity is minimised when the $20$
+units are as evenly spread over the $16$ cells as possible, i.e.\ twelve cells with
+$1$ and four with $2$, giving $12\cdot0+4\cdot1=4$. Summing over the
+$\binom{4}{2}=6$ pairs of sessions counts each external pair once per pair of sessions
+in which it is co-grouped, so $\sum_p\binom{a_p}{2}\ge6\cdot4=24$.
 \end{proof}
 
 \begin{corollary}[At least $42$ external pairs never meet in the afternoon]
 \label{cor:42}
-Let $n_0 = |\{p \in \EE : a_p = 0\}|$. Then $n_0 \ge 42$.
+Let $n_0=|\{p\in\EE:a_p=0\}|$. Then $n_0\ge42$.
 \end{corollary}
 
 \begin{proof}
-From Equations~\eqref{eq:ee-slots} and the identity $|\EE| = 190$,
-\begin{equation}
-n_0 \;=\; 190 - \bigl|\{p : a_p \ge 1\}\bigr|
-\;=\; 30 + \sum_{a\ge 2}(a-1)\,N_a ,
-\end{equation}
-where $N_a = |\{p : a_p = a\}|$; indeed
-$190 = \sum_a N_a$ and $160 = \sum_a a N_a$ differ by $30$, and
-$\sum_a (a-1)N_a = \sum_{a\ge 2}(a-1)N_a - N_0 + 0$, giving the stated form after
-rearranging. Since $a_p \le 4$ always, for $a\in\{2,3,4\}$ we have
-$a-1 \ge \tfrac12\binom{a}{2}$ (equality at $a=4$). Hence
-\begin{equation}
-\sum_{a\ge 2}(a-1)N_a \;\ge\; \tfrac12 \sum_{a\ge 2}\binom{a}{2}N_a
-\;=\; \tfrac12 \sum_p \binom{a_p}{2} \;\ge\; 12 ,
-\end{equation}
-by Lemma~\ref{lem:refinement}, and therefore $n_0 \ge 30 + 12 = 42$.
+From Equation~\eqref{eq:ee-slots} and $|\EE|=190$,
+$n_0=190-|\{p:a_p\ge1\}|=30+\sum_{a\ge2}(a-1)N_a$ where $N_a=|\{p:a_p=a\}|$. Since
+$a_p\le4$ always, $a-1\ge\tfrac12\binom{a}{2}$ for $a\in\{2,3,4\}$ (equality at
+$a=4$), so
+$\sum_{a\ge2}(a-1)N_a\ge\tfrac12\sum_p\binom{a_p}{2}\ge12$ by
+Lemma~\ref{lem:refinement}, giving $n_0\ge30+12=42$.
 \end{proof}
 
-\begin{remark}
-The number $42$ is tight as a statement about the afternoon alone: an assignment
-in which four external pairs meet in all four sessions and the rest are spread
-attains $\sum_p\binom{a_p}{2} = 24$ and $n_0 = 42$ exactly. It is however not the
-quantity that matters for $\SSM$, because the morning can cover some afternoon
-zeros. In Section~\ref{sec:sensitivity} we show that this lemma, and the triangle
-constraint of Section~\ref{sec:sensitivity}, both fail to improve Theorem~\ref{thm:790}
---- they are absorbed by the pool-level argument. We retain them because they
-explain the anatomy of the gap.
-\end{remark}
+The value $42$ is tight for the afternoon alone. It is not the quantity that matters
+for $\SSM$, because the morning can cover some afternoon zeros;
+Section~\ref{sec:sensitivity} shows this lemma is absorbed by the pool-level
+argument.
 
 \subsection{The residual assignment problem}
 
-After the morning code and the in-house skeleton are fixed, what remains is:
-
-\begin{quote}
-Assign each of the $20$ external members to one of the $4$ afternoon groups in
-each of the $4$ afternoon sessions, so that every group receives exactly $5$
-externals, so that the in-house counts of Assumption~\ref{as:inh} are respected,
-and so that $\SSM$ is minimised.
-\end{quote}
-
-This is a small integer program --- $20\times 4 = 80$ decision variables --- but
-its objective couples all $406$ pairs, and for a single session the feasible region
-already has $20!/(5!^{4}\,4!) \approx 4.9\cdot 10^{8}$ points, so the full product
-is about $5.7\cdot 10^{34}$.
-Section~\ref{sec:assembly} describes how we solve it, and
-Section~\ref{sec:quality} reports how well.
+Once the morning code and the in-house skeleton are fixed, what remains is: assign
+each of the $20$ externals to one of four afternoon groups in each of the four
+sessions, so that every group receives exactly $5$ externals, the in-house counts of
+Assumption~\ref{as:inh} are respected, and $\SSM$ is minimised. This is small ---
+$80$ decision variables --- but its objective couples all $406$ pairs, and a single
+session already has $20!/(5!^{4}4!)\approx4.9\cdot10^{8}$ feasible partitions, so
+the full product is about $5.7\cdot10^{34}$.
