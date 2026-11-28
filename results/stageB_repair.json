@@ -30,7 +30,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0031501999910688028
+      "seconds": 0.001445300003979355
     },
     {
       "kind": "cancel",
@@ -68,7 +68,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.000981999997748062
+      "seconds": 0.0011357000039424747
     },
     {
       "kind": "cancel",
@@ -106,7 +106,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0006561000045621768
+      "seconds": 0.00034420000156387687
     },
     {
       "kind": "cancel",
@@ -144,7 +144,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0008181000011973083
+      "seconds": 0.00033310000435449183
     },
     {
       "kind": "cancel",
@@ -182,7 +182,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.0002462999982526526
+      "seconds": 0.00037480000173673034
     },
     {
       "kind": "cancel",
@@ -213,7 +213,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.00020379999477881938
+      "seconds": 0.0007287999906111509
     },
     {
       "kind": "cancel",
@@ -258,7 +258,7 @@
           "delta_sum_sq": -5
         }
       ],
-      "seconds": 0.00026899999647866935
+      "seconds": 0.0007938000053400174
     },
     {
       "kind": "cancel",
@@ -303,7 +303,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.00024959999427665025
+      "seconds": 0.0007795999990776181
     },
     {
       "kind": "cancel",
@@ -341,7 +341,7 @@
           "delta_sum_sq": -5
         }
       ],
-      "seconds": 0.0002170999941881746
+      "seconds": 0.0007419000030495226
     },
     {
       "kind": "cancel",
@@ -386,7 +386,7 @@
           "delta_sum_sq": -7
         }
       ],
-      "seconds": 0.0002538999979151413
+      "seconds": 0.00032970000756904483
     },
     {
       "kind": "cancel",
@@ -417,7 +417,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.00019969999266322702
+      "seconds": 0.00024309998843818903
     },
     {
       "kind": "cancel",
@@ -462,7 +462,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.000251600009505637
+      "seconds": 0.0003150999982608482
     },
     {
       "kind": "cancel",
@@ -507,7 +507,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002552999940235168
+      "seconds": 0.0003112999984296039
     },
     {
       "kind": "cancel",
@@ -538,7 +538,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.00018370000179857016
+      "seconds": 0.00022090000857133418
     },
     {
       "kind": "cancel",
@@ -590,7 +590,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002733000001171604
+      "seconds": 0.00033290000283159316
     },
     {
       "kind": "cancel",
@@ -628,7 +628,7 @@
           "delta_sum_sq": -5
         }
       ],
-      "seconds": 0.0002280000044265762
+      "seconds": 0.00026870000874623656
     },
     {
       "kind": "cancel",
@@ -673,7 +673,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002626000059535727
+      "seconds": 0.0003041000018129125
     },
     {
       "kind": "cancel",
@@ -704,7 +704,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.0002001999964704737
+      "seconds": 0.0002275000006193295
     },
     {
       "kind": "cancel",
@@ -742,7 +742,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002310999989276752
+      "seconds": 0.000267999988864176
     },
     {
       "kind": "cancel",
@@ -780,7 +780,7 @@
           "delta_sum_sq": -3
         }
       ],
-      "seconds": 0.00023020000662654638
+      "seconds": 0.00026679999427869916
     },
     {
       "kind": "cancel",
@@ -818,7 +818,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.00022999999055173248
+      "seconds": 0.00026679999427869916
     },
     {
       "kind": "cancel",
@@ -870,7 +870,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002823999966494739
+      "seconds": 0.0004413999995449558
     },
     {
       "kind": "cancel",
@@ -915,7 +915,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002641000028233975
+      "seconds": 0.00045029999455437064
     },
     {
       "kind": "cancel",
@@ -946,7 +946,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0001973999897018075
+      "seconds": 0.000625100001343526
     },
     {
       "kind": "cancel",
@@ -991,7 +991,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.00026270000671502203
+      "seconds": 0.0008533999935025349
     },
     {
       "kind": "cancel",
@@ -1029,7 +1029,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.00021660000493284315
+      "seconds": 0.0007047000108286738
     },
     {
       "kind": "cancel",
@@ -1081,7 +1081,7 @@
           "delta_sum_sq": 1
         }
       ],
-      "seconds": 0.0002738999901339412
+      "seconds": 0.0007193999917944893
     },
     {
       "kind": "cancel",
@@ -1119,7 +1119,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0002125000028172508
+      "seconds": 0.0007914000016171485
     },
     {
       "kind": "cancel",
@@ -1164,7 +1164,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.00024760000815149397
+      "seconds": 0.0011183000024175271
     },
     {
       "kind": "walkin",
@@ -1180,7 +1180,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0017659000004641712
+      "seconds": 0.000727299993741326
     },
     {
       "kind": "walkin",
@@ -1196,7 +1196,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00045360000513028353
+      "seconds": 0.00024370000755880028
     },
     {
       "kind": "walkin",
@@ -1212,7 +1212,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00030620000325143337
+      "seconds": 0.00021749999723397195
     },
     {
       "kind": "walkin",
@@ -1228,7 +1228,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00030449999030679464
+      "seconds": 0.00021409998589660972
     },
     {
       "kind": "walkin",
@@ -1244,7 +1244,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00029230001382529736
+      "seconds": 0.00021330000890884548
     },
     {
       "kind": "walkin",
@@ -1260,7 +1260,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0002941999991890043
+      "seconds": 0.0006085000059101731
     },
     {
       "kind": "walkin",
@@ -1276,7 +1276,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0006644000095548108
+      "seconds": 0.0006099000020185485
     },
     {
       "kind": "walkin",
@@ -1292,7 +1292,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0005826999986311421
+      "seconds": 0.0003406000032555312
     },
     {
       "kind": "walkin",
@@ -1308,7 +1308,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.000298400002066046
+      "seconds": 0.0002199000009568408
     },
     {
       "kind": "walkin",
@@ -1324,7 +1324,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0002848999865818769
+      "seconds": 0.000222100003156811
     },
     {
       "kind": "walkin",
@@ -1340,7 +1340,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0002778000052785501
+      "seconds": 0.00021769999875687063
     },
     {
       "kind": "walkin",
@@ -1356,7 +1356,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00028140000358689576
+      "seconds": 0.0002162000018870458
     },
     {
       "kind": "walkin",
@@ -1372,7 +1372,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00028730000485666096
+      "seconds": 0.000215300009585917
     },
     {
       "kind": "walkin",
@@ -1388,7 +1388,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00047890000860206783
+      "seconds": 0.00021749999723397195
     },
     {
       "kind": "walkin",
@@ -1404,7 +1404,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0007902000070316717
+      "seconds": 0.0002179000002797693
     },
     {
       "kind": "walkin",
@@ -1420,7 +1420,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0007266000029630959
+      "seconds": 0.0006589999975403771
     },
     {
       "kind": "walkin",
@@ -1436,7 +1436,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.000403900005039759
+      "seconds": 0.0006095999997342005
     },
     {
       "kind": "walkin",
@@ -1460,7 +1460,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0004788000078406185
+      "seconds": 0.0007324000034714118
     },
     {
       "kind": "walkin",
@@ -1484,7 +1484,7 @@
           "delta_sum_sq": -1
         }
       ],
-      "seconds": 0.0005053000058978796
+      "seconds": 0.0007919000054243952
     },
     {
       "kind": "walkin",
@@ -1500,7 +1500,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0005403999966802076
+      "seconds": 0.0005950000049779192
     },
     {
       "kind": "walkin",
@@ -1516,7 +1516,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.000374700000975281
+      "seconds": 0.0006560000038007274
     },
     {
       "kind": "walkin",
@@ -1532,7 +1532,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0003755999932764098
+      "seconds": 0.0005967000033706427
     },
     {
       "kind": "walkin",
@@ -1548,7 +1548,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00038640000275336206
+      "seconds": 0.0005764999950770289
     },
     {
       "kind": "walkin",
@@ -1564,7 +1564,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0003682999958982691
+      "seconds": 0.0005582000012509525
     },
     {
       "kind": "walkin",
@@ -1580,7 +1580,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.00036759999056812376
+      "seconds": 0.0005833000031998381
     },
     {
       "kind": "walkin",
@@ -1596,7 +1596,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.000368200009688735
+      "seconds": 0.00043220000225119293
     },
     {
       "kind": "walkin",
@@ -1612,7 +1612,7 @@
         "inhouse_deviation": 12.207
       },
       "moves": [],
-      "seconds": 0.0003704999980982393
+      "seconds": 0.0002930000046035275
     },
     {
       "kind": "walkin",
@@ -1628,7 +1628,7 @@
         "inhouse_deviation": 12.828
       },
       "moves": [],
-      "seconds": 0.0007384999917121604
+      "seconds": 0.0003600999916670844
     },
     {
       "kind": "walkin",
@@ -1644,14 +1644,14 @@
         "inhouse_deviation": 13.448
       },
       "moves": [],
-      "seconds": 0.0004084999964106828
+      "seconds": 0.0002882999979192391
     }
   ],
   "summary": {
     "n": 58,
     "moves_mean": 1.6896551724137931,
     "moves_max": 5,
-    "runtime_max_s": 0.0031501999910688028,
+    "runtime_max_s": 0.001445300003979355,
     "c1_all_ok": true
   }
 }

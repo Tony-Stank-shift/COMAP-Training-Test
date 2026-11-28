@@ -1,0 +1,78 @@
+[
+  {
+    "P": {
+      "name": "原题（29 人 / 9 内部 / 6 高管 / 3 上午 / 4 下午）",
+      "n": 29,
+      "h": 9,
+      "officers": 6,
+      "S_m": 3,
+      "S_a": 4,
+      "G_a": 4
+    },
+    "lower_bound": 790,
+    "status": "FEASIBLE",
+    "sum_sq_cpsat": 1030,
+    "sum_sq_sa": 866,
+    "max_M": 4,
+    "gap": 76,
+    "c1_violations": 0,
+    "capacity_violations": 0
+  },
+  {
+    "P": {
+      "name": "扩容（30 人 / 10 内部 / 6 高管 / 3 上午 / 4 下午）",
+      "n": 30,
+      "h": 10,
+      "officers": 6,
+      "S_m": 3,
+      "S_a": 4,
+      "G_a": 4
+    },
+    "lower_bound": 848,
+    "status": "FEASIBLE",
+    "sum_sq_cpsat": 1090,
+    "sum_sq_sa": 924,
+    "max_M": 4,
+    "gap": 76,
+    "c1_violations": 0,
+    "capacity_violations": 0
+  },
+  {
+    "P": {
+      "name": "缩编（24 人 / 8 内部 / 5 高管 / 3 上午 / 3 下午）",
+      "n": 24,
+      "h": 8,
+      "officers": 5,
+      "S_m": 3,
+      "S_a": 3,
+      "G_a": 3
+    },
+    "lower_bound": 618,
+    "status": "FEASIBLE",
+    "sum_sq_cpsat": 740,
+    "sum_sq_sa": 702,
+    "max_M": 4,
+    "gap": 84,
+    "c1_violations": 0,
+    "capacity_violations": 0
+  },
+  {
+    "P": {
+      "name": "多高管（28 人 / 9 内部 / 7 高管 / 3 上午 / 4 下午）",
+      "n": 28,
+      "h": 9,
+      "officers": 7,
+      "S_m": 3,
+      "S_a": 4,
+      "G_a": 4
+    },
+    "lower_bound": 642,
+    "status": "FEASIBLE",
+    "sum_sq_cpsat": 802,
+    "sum_sq_sa": 702,
+    "max_M": 3,
+    "gap": 60,
+    "c1_violations": 0,
+    "capacity_violations": 0
+  }
+]
