@@ -8,10 +8,10 @@ calculator and the script is short. (ii) \emph{The structure is explained, not
 discovered.} Each layer can be checked by hand on a small piece of paper; none
 requires trusting a solver. (iii) \emph{The construction is explicit}: the
 codewords are the off-diagonals of a printed array and the in-house decomposition
-is four rows of a table. (iv) \emph{The gap is measured three independent ways}
---- against the bound ($+56$), against a sweep of $29$ skeletons, and against the
-cost of following the ideal's own logic ($+40$) --- and all three say the same
-thing. (v) \emph{The repair is optimal in its natural metric}: move counts equal a
+is four rows of a table. (iv) \emph{Three independent probes agree that $846$ is hard to beat}
+--- the bound is $56$ below it, all $29$ skeletons land within $14$ units of it, and
+following the ideal's own logic costs $40$ more --- though they measure different
+things and are not three estimates of one gap. (v) \emph{The repair is optimal in its natural metric}: move counts equal a
 proven lower bound.
 
 \paragraph{Weaknesses.}
@@ -22,9 +22,12 @@ at $30$ skeletons, and a different sample might contain a better one. (iii)
 \emph{Assumption~\ref{as:inh} is a choice}: a board weighting proportionality
 differently would move the pool totals and hence the bound. (iv) \emph{Arrivals
 have no optimality proof}; Theorem~\ref{thm:moves} covers cancellations only. (v)
-\emph{The annealer is not a certificate}: $10^8$ moves and several neighbourhoods
-(1-exchanges, $3$- and $4$-cycles, single- and two-session large-neighbourhood
-search) found no improvement on $846$, but that is evidence, not proof.
+\emph{The annealer is not a certificate}: roughly $5\cdot 10^{7}$ moves across the
+sweep and the deep runs, with the single-exchange neighbourhood of
+Section~\ref{sec:assembly}, found no improvement on $846$; a separate adversarial
+review of an earlier schedule also tried $3$- and $4$-cycles and two-session
+large-neighbourhood search without improvement. That is evidence, not proof, and the
+wider neighbourhoods are not part of the shipped code.
 
 \paragraph{When the model breaks.}
 The bound rests on capacities being fixed; with free group sizes the pool totals

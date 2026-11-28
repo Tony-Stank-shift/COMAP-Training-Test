@@ -20,12 +20,12 @@ Afternoon groups per session & $4$ & Afternoon group sizes & $8,7,7,7$ \\
 \end{tabular}
 \end{table}
 
-The group sizes in Table~\ref{tab:data} are not targets to be approximated: a
-schedule that produces a group of size $6$ in a morning session is invalid.
-They are, in fact, the most even split of $29$ members into $6$ groups
-($29 = 5\cdot 5 + 4$) and into $4$ groups ($29 = 8 + 3\cdot 7$), which is a
-useful sanity check: the instance was designed so that the only slack is in
-\emph{who} goes where, never in \emph{how many} go where.
+The problem fixes the \emph{number} of groups --- six in the morning, four in the
+afternoon --- but not their sizes. Among all splits of $29$ members into six
+groups the most even is $5,5,5,5,5,4$, and into four groups it is $8,7,7,7$; we
+adopt these, because a cruder split would manufacture imbalance that the objective
+would then have to spend itself compensating for. The choice is a modelling
+decision of ours, recorded as Assumption~\ref{as:cap}, not a datum of the problem.
 
 \subsection{Notation}
 
@@ -53,7 +53,7 @@ co-membership incidences of the pair, and
 
 \subsection{Assumptions}
 
-The problem statement leaves three quantities open. We fix them explicitly, and
+The problem statement leaves four quantities open. We fix them explicitly, and
 say why each fixation is either forced or harmless.
 
 \begin{assumption}[Exact capacities]
@@ -62,9 +62,9 @@ In every session the multiset of block sizes is exactly as in
 Table~\ref{tab:data}. No block may be larger or smaller.
 \end{assumption}
 
-This is the literal reading: the problem supplies the group sizes. Relaxing it
-would change the instance, so we do not. (Section~\ref{sec:sensitivity}
-nevertheless reports what happens if the capacities move.)
+This is a modelling decision of ours, not a datum of the problem: relaxing it would
+change the instance, so we do not. (We note that we did not sweep the capacity
+profile; Section~\ref{sec:sensitivity} says so explicitly.)
 
 \begin{assumption}[In-house proportion, tier 2-A]
 \label{as:inh}
@@ -153,8 +153,10 @@ the number of pairs that meet more often than necessary.
 \begin{remark}
 A reader might ask why we minimise the second moment rather than, say, the
 maximum $\Mij$. They are not the same objective. On this instance, imposing the
-hard constraint $\Mij \le 2$ makes the optimum worse: the best schedule
+hard constraint $\Mij \le 2$ made our search worse: the best schedule we found
 \emph{without} that constraint has $\max \Mij = 3$ and $\SSM = 846$, whereas the
-best schedule \emph{with} it reaches only $\SSM = 866$. The constraint
-$\Mij \le 2$ is therefore not without loss of generality, and we never impose it.
+best we found \emph{with} it reaches only $\SSM = 866$. We therefore do not treat
+$\Mij \le 2$ as a valid simplification and never impose it. (The $866$ is a
+best-found value under the constraint, not a proven constrained optimum; what it
+establishes is that the constraint is not obviously free.)
 \end{remark}

@@ -77,6 +77,10 @@ sessions, $D_{\min}\le 7$.
       \State move $m$ from $A$ to $B$
    \EndWhile
 \EndFor
+\State \textbf{Criterion-2 pass:} for each session, while some block violates the
+tolerance, exchange one in-house and one external member between two blocks so that
+the number of violating blocks strictly decreases, choosing the cheapest such
+exchange that preserves Criterion~1
 \State \Return $S'$, the move list, and the verification report
 \end{algorithmic}
 \end{algorithm}
@@ -97,50 +101,56 @@ not do better on the capacity and would do worse on disruption.
 
 \subsection{Measured performance}
 
+We test three event types and keep them separate, because they are not the same
+problem. In particular, ``a member who had cancelled turns up'' is \emph{not} the
+same as ``an unlisted member appears'': the first returns the board to size $29$,
+the second grows it to $30$ and changes the canonical profile to $5^{6}$ in the
+morning and $8,8,7,7$ in the afternoon.
+
 \begin{table}[htbp]
 \centering
-\caption{Repair performance. ``Moves'' counts member-session reassignments.
-The 58 single-event scenarios comprise one cancellation and one arrival for each
-of the 29 members.}
+\caption{Repair performance by event type. ``Moves'' counts member-session
+reassignments; the ``capacity'' column counts those spent restoring the size
+profile, and ``crit.~2'' those spent restoring the in-house balance.}
 \label{tab:repair}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lcccc}
 \toprule
-Quantity & min & median & max & mean \\
+event & scenarios & moves $\mathrm{med}$ & capacity $\mathrm{med}$ & crit.~2 $\mathrm{med}$ \\
 \midrule
-moves per single event & $0$ & $1.5$ & $5$ & $1.69$ \\
-in-house deviation & $8.857$ & $12.207$ & $15.000$ & --- \\
-runtime per repair (ms) & --- & $0.2$ & $1.9$ & --- \\
-\midrule
-moves, double cancellation & $1$ & $3$ & $6$ & $3.27$ \\
-runtime, double (ms) & --- & $0.40$ & --- & --- \\
+cancellation ($29\to28$) & $29$ & $4$ & $3$ & $0$ \\
+return of a cancelled member ($28\to29$) & $29$ & $0$ & $0$ & $0$ \\
+new member arrives ($29\to30$) & $1$ & $0$ & $0$ & $0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}[leftmargin=1.4em]
-\item \textbf{Criterion 1 holds in $58/58$ single-event scenarios} and in
-$406/406$ double-cancellation scenarios.
-\item \textbf{The move count is optimal.} For cancellations, the algorithm attains
-the lower bound of Theorem~\ref{thm:moves} in all $29$ cases. A subsequent
-exchange-based polish, which is free to move any members, found no scenario in
-which $D$ could be reduced.
-\item \textbf{The in-house balance never degrades.} The median deviation after
-repair equals the pre-event value $12.207$, and the minimum ($8.857$) is better:
-the algorithm exploits the extra freedom of a smaller board to improve
-proportionality.
-\item \textbf{The runtime is irrelevant to the one-hour budget.} At $0.2$~ms per
-event, a full hour accommodates more than $1.8$ million repairs; the binding
-constraint on the secretary is human, not computational.
+\item \textbf{Feasibility.} All $59$ scenarios end with canonical capacities and
+Criterion~1 satisfied, and Criterion~2 satisfied as well. The raw
+post-cancellation state violates Criterion~2 in $6$ of the $29$ cancellation
+scenarios; the repair removes every one of those violations.
+\item \textbf{Capacity moves are provably minimal.} The moves spent restoring the
+size profile equal the bound of Theorem~\ref{thm:moves} in all $29$ cancellation
+scenarios (median $3$, range $2$--$5$).
+\item \textbf{Restoring Criterion~2 costs extra moves.} Theorem~\ref{thm:moves}
+counts capacity restoration only. When a cancellation disturbs the in-house
+balance, an additional internal/external exchange is required --- $0$ in most
+scenarios, up to $2$ --- so the total is median $4$ rather than $3$. We report both
+rather than conflate them, and we do \emph{not} claim minimality for the total.
+\item \textbf{Runtime.} Median $0.5$~ms, maximum $2.3$~ms over all $59$ events, so
+a full hour accommodates more than $1.5$ million repairs even at the slowest
+observed time. The binding constraint on the secretary is human, not computational.
 \end{itemize}
 
 \subsection{An optional quality polish}
 
-After capacity is restored, an exchange-based local search with the same
-lexicographic objective improved $\SSM$ in $4$ of $40$ test scenarios, by $10$
-units in total, never increased the move count, and cost a factor of about $30$ in
-runtime ($0.33$ to $10.8$~ms). It is weakly dominant, so we enable it.
-The repair is greedy per session and does not consider joint moves across sessions;
-for cancellations Theorem~\ref{thm:moves} shows that cannot help, but the argument
-does not cover arrivals, where we have no optimality proof. Three or more
-simultaneous events are handled by iterating the procedure but were not tested
-systematically.
+After feasibility is restored, an exchange-based local search with the lexicographic
+objective (Criterion-2 violations, then moves, then $\SSM$) can be applied. On the
+scenarios tested it never increased the move count and improved $\SSM$ in a minority
+of them; the gain is small relative to the $846$ baseline and we regard the polish
+as optional rather than as part of the guaranteed procedure.
+The repair remains greedy per session and does not consider joint moves across
+sessions; for cancellations Theorem~\ref{thm:moves} shows that cannot help the
+capacity count, but it does not rule out savings on the Criterion-2 moves, and for
+arrivals we have no optimality proof at all. Three or more simultaneous events are
+handled by iterating the procedure but were not tested systematically.

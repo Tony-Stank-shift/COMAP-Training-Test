@@ -126,28 +126,44 @@ symbol in each coordinate from $5$ to $4$, leaving $\{5,5,5,5,5,4\}$.
 
 This is precisely the capacity profile of a morning session: five groups of five
 and one group of four, with the symbol of multiplicity $4$ naming the small group.
-So Lemmas~\ref{lem:30} and~\ref{lem:marginals} together say that the morning layer
-of \emph{any} valid schedule is, up to relabelling, twenty-nine of the thirty
-codewords of Equation~\eqref{eq:latin}.
+So the $30$ codewords supply exactly the capacities of a morning session, and our
+construction uses $29$ of them.
 
-\subsection{What the morning layer contributes}
+\subsection{What the construction contributes, and what it does not}
 
-Two facts now follow without further work.
-
-\begin{corollary}[Criterion 1 is automatic]
+\begin{corollary}[Criterion 1 is automatic in the construction]
 \label{cor:c1free}
 Any assignment of $29$ of the $30$ codewords to the members satisfies Criterion~1.
 \end{corollary}
 
-\begin{corollary}[The morning is a distance-$2$ code]
+\begin{corollary}[The construction is a distance-$2$ code]
 \label{cor:dist2}
-$a^{\mathrm{am}}(i,j) \le 1$ for all $i\neq j$. Equivalently, the $168$ morning
-co-memberships are supported on $168$ distinct pairs: no pair meets twice in the
-morning.
+In our construction $a^{\mathrm{am}}(i,j) \le 1$ for all $i\neq j$. Equivalently,
+the $168$ morning co-memberships of our schedule are supported on $168$ distinct
+pairs.
 \end{corollary}
 
-Corollary~\ref{cor:dist2} is the form in which the morning layer enters the lower
-bound and the construction. It also explains why the afternoon carries the burden:
-the morning can spread its $168$ incidences over $168$ distinct pairs, but it
-cannot do better, and $\binom{29}{2} = 406$ pairs remain, $238$ of which meet not
-at all in the morning.
+\begin{remark}[What does \emph{not} follow from Criterion~1]
+\label{rem:notpairwise}
+Corollary~\ref{cor:dist2} is a property of the code, not a consequence of the
+constraints. Criterion~1 is \emph{per member}, and two members who each meet three
+distinct officers may nevertheless share two groups. A counterexample: take the
+schedule of Table~\ref{tab:codewords} and exchange the session-$1$ groups of the
+external members $10$ and $20$, whose words are $(0,1,2)$ and $(3,1,4)$, so that
+they become $(3,1,2)$ and $(0,1,4)$. Every member still has three distinct
+coordinates and every group keeps its size, so Criterion~1 and the capacities both
+hold --- yet $10$ and $22$ now share two groups, as do $12$ and $20$, and the
+$168$ morning incidences are supported on only $166$ distinct pairs.
+
+Consequently a valid schedule need not be a subset of $\mathcal{C}$, and the
+statement ``the morning layer of every valid schedule is $29$ of the $30$
+codewords'' would be false. What \emph{is} true is that using $\mathcal{C}$
+guarantees $a^{\mathrm{am}} \le 1$ for free, which is why we build the schedule
+that way. The lower bound of Theorem~\ref{thm:790} does not use the pairwise
+property at all (Remark~\ref{rem:notuse}), so nothing in
+Section~\ref{sec:bound} depends on this distinction.
+\end{remark}
+
+In our construction the morning therefore spreads its $168$ incidences over $168$
+distinct pairs, and $\binom{29}{2} = 406$ pairs remain, $238$ of which meet not at
+all in the morning.

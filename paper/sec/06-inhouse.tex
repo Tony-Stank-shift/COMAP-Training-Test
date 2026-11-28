@@ -53,10 +53,12 @@ three independent edges, i.e.\ a copy of $K_3 \cup 3K_2$.
 
 Combining the two halves:
 
-\begin{theorem}[In-house layering]
+\begin{theorem}[In-house layering, as realised by our construction]
 \label{thm:ih}
-The in-house layer of any schedule satisfying Assumptions~\ref{as:cap}
-and~\ref{as:inh} is a decomposition of the $33$ edges of $K_9$ minus a matching of
+In any schedule satisfying Assumptions~\ref{as:cap} and~\ref{as:inh} the in-house
+layer carries exactly $33$ incidences: three per morning session and six per
+afternoon session. In our construction these $33$ incidences fall on $33$
+\emph{distinct} pairs, so the layer is a decomposition of $K_9$ minus a matching of
 size $3$ into
 \begin{equation}
 \underbrace{M_1, M_2, M_3}_{\text{morning, each a $3$-matching}}
@@ -65,6 +67,18 @@ size $3$ into
 \qquad 3\cdot 3 + 4\cdot 6 = 33 .
 \end{equation}
 \end{theorem}
+
+\begin{remark}[The decomposition is optimal, not forced]
+\label{rem:ihnotforced}
+Only the count of $33$ is forced; which pairs carry it is not. Exchanging the
+session-$1$ groups of the in-house members $2$ and $8$ --- whose words are
+$(1,2,3)$ and $(4,5,2)$, becoming $(4,2,3)$ and $(1,5,2)$ --- keeps Criterion~1,
+the capacities and Criterion~2 intact, but makes the pair $(3,8)$ meet twice in the
+morning; the $33$ incidences then fall on only $32$ distinct pairs and the layer is
+no longer a decomposition of $K_9$ minus a $3$-matching. The decomposition is what
+an \emph{optimal} schedule does --- Corollary~\ref{cor:shape} requires the in-house
+pool to be spread evenly --- and it is what our construction achieves.
+\end{remark}
 
 An explicit such decomposition, taken from the schedule of
 Section~\ref{sec:assembly}, is given in Table~\ref{tab:ih}.

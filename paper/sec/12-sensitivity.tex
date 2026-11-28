@@ -51,18 +51,25 @@ $\sum_p\binom{a_p}{2}\ge 24$, which the pool argument does not use. Writing the
 external excess as
 $E_{\EE} = 2\sum_p\binom{a_p}{2} + 2\sum_{m_p=1,\,a_p\ge1} a_p$, the first term is
 at least $48$ but the pool bound already requires $84$. Minimising $E_{\EE}$
-exactly over all $(N_0,\dots,N_4)$ with $\sum a_p = 160$ and
+exactly over all $(N_0,\dots,N_4)$ with $\sum a_p = 160$, $\sum m_p = 72$ and
 $\sum\binom{a_p}{2}\ge 24$ returns $84$, attained at
 $(54,112,24,0,0)$ where the constraint holds with equality. The absorbing identity
 is $N_0 \le 30 + \sum\binom{a_p}{2}$. Yield: $0$.
 
-\paragraph{The triangle constraint.} If the three members of an afternoon triangle
-all partitioned their externals into four disjoint blocks, the triangle's shared
-block would recur in all four sessions, giving ten external pairs with
-$\Mij\ge 4$ --- incompatible with the ideal shape. So at least one triangle member
-fails to partition, i.e.\ with $O_i = \sum_e\binom{a_{ie}}{2}$ we get
-$\sum_i O_i \ge 1$. But the ideal permits $\sum_i O_i$ up to $87$, so a
-contradiction needs $\sum_i O_i \ge 88$. Yield: $0$, with a gap of a factor $87$.
+\paragraph{The triangle constraint.} Suppose an afternoon session has a triangle of
+three in-house members sharing an external block $B$, and suppose each of the three
+partitions the $20$ externals into four disjoint blocks of five --- this is what
+``meeting every external exactly once in the afternoon'' means. In any other session
+the three sit in \emph{different} in-house blocks, because an in-house pair meets at
+most once in the ideal shape; hence they occupy three distinct external blocks, and
+by the partition property each is disjoint from $B$. Three disjoint $5$-blocks
+avoiding $B$ exhaust the $15$ elements outside $B$, so the fourth block of that
+session is $B$ itself, and $B$ recurs in all four sessions. That gives ten external
+pairs with $a_p = 4$ and therefore $\Mij \ge 4$ --- incompatible with the ideal
+shape. So at least one triangle member fails to partition, i.e.\ with
+$O_i = \sum_e\binom{a_{ie}}{2}$ we get $\sum_i O_i \ge 1$. But the ideal permits
+$\sum_i O_i$ up to $87$, so a contradiction needs $\sum_i O_i \ge 88$. Yield: $0$;
+the shortfall is additive ($1$ against $88$), not a matter of a constant factor.
 
 \begin{table}[htbp]
 \centering
@@ -103,3 +110,11 @@ We did not map the bound as a function of the capacity profile, the in-house
 fraction, or the officer count. Equation~\eqref{eq:gen-bound} makes all three easy
 to \emph{evaluate}, and Table~\ref{tab:general} gives four profiles end-to-end, but
 a systematic sweep is the natural next experiment rather than a claim.
+
+\paragraph{A construction we discarded.} It is worth recording why
+Equation~\eqref{eq:latin} is the square we use. The cyclic square
+$L(x,y) = x+y \bmod 6$ is not idempotent, and the simplest affine variant that
+restores row and column permutations yields only $20$ off-diagonal cells whose three
+entries are distinct --- fewer than the $29$ members. The idempotent, off-diagonally
+deranged square of Equation~\eqref{eq:latin} is what makes Lemma~\ref{lem:30}
+available at all.

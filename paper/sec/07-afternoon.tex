@@ -45,13 +45,13 @@ people mutually ``almost disjoint''; the instance has twenty-nine.
 \end{remark}
 
 Proposition~\ref{prop:singleton} has a concrete reading in terms of the pools.
-The morning provides $168$ distinct pairs (Corollary~\ref{cor:dist2}). Any pair
-meeting in the morning can afford at most one more meeting if we want total
-weight $\le 2$; any pair not meeting in the morning can afford two. Since
-$238 = 406 - 168$ pairs are morning-free, the afternoon has to serve $238$ pairs
-at least once and cannot serve all of them exactly once: it has only $364$ slots
-and $364 < 238 + 238$. This is the precise sense in which the afternoon is
-oversubscribed.
+The afternoon has $364$ co-membership slots and there are $406$ pairs, so an
+assignment in which no pair met twice could serve at most $364$ distinct pairs and
+would leave at least $42$ pairs unmet. Those $42$ would have to be pairs that
+already met in the morning, and the morning supplies $168$ of them --- so this
+counting on its own produces no contradiction. What it does show is that the
+afternoon cannot spread itself thin: it is forced to concentrate, and
+Proposition~\ref{prop:singleton} is the sharp statement of that.
 
 \subsection{A structural constraint on the external pool}
 
@@ -120,7 +120,7 @@ in which four external pairs meet in all four sessions and the rest are spread
 attains $\sum_p\binom{a_p}{2} = 24$ and $n_0 = 42$ exactly. It is however not the
 quantity that matters for $\SSM$, because the morning can cover some afternoon
 zeros. In Section~\ref{sec:sensitivity} we show that this lemma, and the triangle
-lemma of Section~\ref{sec:inhouse}, both fail to improve Theorem~\ref{thm:790}
+constraint of Section~\ref{sec:sensitivity}, both fail to improve Theorem~\ref{thm:790}
 --- they are absorbed by the pool-level argument. We retain them because they
 explain the anatomy of the gap.
 \end{remark}
@@ -137,7 +137,8 @@ and so that $\SSM$ is minimised.
 \end{quote}
 
 This is a small integer program --- $20\times 4 = 80$ decision variables --- but
-its objective couples all $406$ pairs, and its feasible region has
-$\left(20!/(5!^{4}\,4!)\right)^{4} \approx 4.9\cdot 10^{8}$ points per session.
+its objective couples all $406$ pairs, and for a single session the feasible region
+already has $20!/(5!^{4}\,4!) \approx 4.9\cdot 10^{8}$ points, so the full product
+is about $5.7\cdot 10^{34}$.
 Section~\ref{sec:assembly} describes how we solve it, and
 Section~\ref{sec:quality} reports how well.

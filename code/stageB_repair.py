@@ -109,6 +109,112 @@ def apply_move(M, s_groups, member, from_g, to_g):
     s_groups[to_g].sort()
 
 
+def c1_ok_after(state, s, member, target_g):
+    """成员在本场换到 target_g 后，三个上午场的组号是否仍互异。"""
+    if s >= 3:
+        return True
+    for ss in range(3):
+        if ss == s:
+            continue
+        for gi, g in enumerate(state[ss]):
+            if member in g:
+                if gi == target_g:
+                    return False
+                break
+    return True
+
+
+def swap_delta(M, groups, m1, g1, m2, g2):
+    """m1: g1->g2, m2: g2->g1，返回 ΔΣM²。"""
+    d = 0
+    src1 = [x for x in groups[g1] if x != m1]
+    src2 = [x for x in groups[g2] if x != m2]
+    for x in src1:
+        k = (m1, x) if m1 < x else (x, m1)
+        v = M.get(k, 0)
+        d += (v - 1) ** 2 - v * v
+        k = (m2, x) if m2 < x else (x, m2)
+        v = M.get(k, 0)
+        d += (v + 1) ** 2 - v * v
+    for x in src2:
+        k = (m1, x) if m1 < x else (x, m1)
+        v = M.get(k, 0)
+        d += (v + 1) ** 2 - v * v
+        k = (m2, x) if m2 < x else (x, m2)
+        v = M.get(k, 0)
+        d += (v - 1) ** 2 - v * v
+    return d
+
+
+def apply_swap(M, groups, m1, g1, m2, g2):
+    for x in groups[g1]:
+        if x == m1:
+            continue
+        k = (m1, x) if m1 < x else (x, m1)
+        M[k] = M.get(k, 0) - 1
+        k = (m2, x) if m2 < x else (x, m2)
+        M[k] = M.get(k, 0) + 1
+    for x in groups[g2]:
+        if x == m2:
+            continue
+        k = (m1, x) if m1 < x else (x, m1)
+        M[k] = M.get(k, 0) + 1
+        k = (m2, x) if m2 < x else (x, m2)
+        M[k] = M.get(k, 0) - 1
+    groups[g1].remove(m1)
+    groups[g2].remove(m2)
+    groups[g1].append(m2)
+    groups[g2].append(m1)
+    groups[g1].sort()
+    groups[g2].sort()
+
+
+def fix_criterion2(st, M, moves, verbose=False):
+    """在容量已规范的前提下修判据 2：内部↔外部交换，直到无违规或动不了。
+
+    返回仍然违规的组数（会话内求和）。
+    """
+    for s, groups in enumerate(st):
+        guard = 0
+        while c2_violations(groups) > 0 and guard < 20:
+            guard += 1
+            v0 = c2_violations(groups)
+            best = None
+            for g1, g2 in itertools.combinations(range(len(groups)), 2):
+                for m1 in list(groups[g1]):
+                    for m2 in list(groups[g2]):
+                        if m1 not in groups[g1] or m2 not in groups[g2]:
+                            continue
+                        # 只有一内一外的交换会改变各组内部董事数
+                        if (m1 <= N_INH) == (m2 <= N_INH):
+                            continue
+                        if s < 3:
+                            if not c1_ok_after(st, s, m1, g2):
+                                continue
+                            if not c1_ok_after(st, s, m2, g1):
+                                continue
+                        trial = [list(g) for g in groups]
+                        trial[g1].remove(m1)
+                        trial[g1].append(m2)
+                        trial[g2].remove(m2)
+                        trial[g2].append(m1)
+                        v = c2_violations(trial)
+                        if v >= v0:
+                            continue
+                        d = swap_delta(M, groups, m1, g1, m2, g2)
+                        score = (v, d, m1, g1, m2, g2)
+                        if best is None or score < best:
+                            best = score
+            if best is None:
+                break
+            v, d, m1, g1, m2, g2 = best
+            apply_swap(M, groups, m1, g1, m2, g2)
+            moves.append(dict(session=s + 1, member=m1, from_group=g1 + 1,
+                              to_group=g2 + 1, swap_with=m2, delta_sum_sq=d,
+                              purpose="criterion2"))
+    return sum(c2_violations(g) for g in st)
+
+
 def officer_ok(state, n_sessions_morning=3):
     """判据 1：每人三个上午场的组号互不相同。"""
     for m in sorted({x for g in state[0] for x in g}):
@@ -255,14 +361,20 @@ def repair(state, remove=None, add=None, verbose=False):
             moves.append(dict(session=s + 1, member=member, from_group=over + 1,
                               to_group=under + 1, delta_sum_sq=d))
 
+    # --- 3. 容量已规范后，再修判据 2（内部↔外部交换）
+    residual_c2 = fix_criterion2(st, M, moves, verbose=verbose)
+
     q1 = total_sq(M)
     ok, bad = officer_ok(st)
+    n_cap = sum(1 for x in moves if x.get("purpose") != "criterion2")
+    n_c2 = len(moves) - n_cap
     metrics = dict(
         n_members=n_members,
         sum_sq_before=q0, sum_sq_after=q1, delta=q1 - q0,
-        n_moves=len(moves),
+        n_moves=len(moves), n_capacity_moves=n_cap, n_c2_moves=n_c2,
         officer_c1_ok=ok, officer_violator=bad,
         inhouse_deviation=round(inhouse_deviation(st), 3),
+        c2_violations=residual_c2,
     )
     return st, moves, metrics
 
@@ -299,21 +411,33 @@ def main():
     rows = []
     times = []
 
+    def raw_metrics(st):
+        MM = co_membership(st)
+        return dict(dev=round(inhouse_deviation(st), 3),
+                    c2=sum(c2_violations(g) for g in st),
+                    sum_sq=total_sq(MM))
+
     # 场景 A：取消
     for m in range(1, N_MEMBERS + 1):
-        if len(rows) >= n_scen // 2:
-            break
         t0 = time.perf_counter()
         st, moves, met = repair(state, remove=m)
         dt = time.perf_counter() - t0
         times.append(dt)
         assert_canonical(st, met["n_members"])
-        rows.append(dict(kind="cancel", member=m, metrics=met, moves=moves, seconds=dt))
+        # 对照：只移除、不修复时的判据 2 状态
+        import copy as _c
+        raw = _c.deepcopy(state)
+        for groups in raw:
+            for g in groups:
+                if m in g:
+                    g.remove(m)
+                    break
+        before = raw_metrics(raw)
+        rows.append(dict(kind="cancel", member=m, metrics=met, moves=moves,
+                         seconds=dt, before=before))
 
-    # 场景 B：到访（先移出再放回，等价于名单外的人临时出现）
+    # 场景 B：取消后又回来（先移除再放回，29 人）
     for m in range(1, N_MEMBERS + 1):
-        if len(rows) >= n_scen:
-            break
         import copy
         st0 = copy.deepcopy(state)
         for groups in st0:
@@ -321,34 +445,66 @@ def main():
                 if m in g:
                     g.remove(m)
                     break
+        before = raw_metrics(st0)
         t0 = time.perf_counter()
         st, moves, met = repair(st0, add=m)
         dt = time.perf_counter() - t0
         times.append(dt)
         assert_canonical(st, met["n_members"])
-        rows.append(dict(kind="walkin", member=m, metrics=met, moves=moves, seconds=dt))
+        rows.append(dict(kind="return", member=m, metrics=met, moves=moves,
+                         seconds=dt, before=before))
+
+    # 场景 C：真正的名单外成员到场（第 30 人，外部董事）
+    for y in (30,):
+        before = raw_metrics(state)
+        t0 = time.perf_counter()
+        st, moves, met = repair(state, add=y)
+        dt = time.perf_counter() - t0
+        times.append(dt)
+        assert_canonical(st, met["n_members"])
+        assert met["n_members"] == 30
+        rows.append(dict(kind="arrival", member=y, metrics=met, moves=moves,
+                         seconds=dt, before=before))
 
     # 汇总
     import statistics
-    mv = [r["metrics"]["n_moves"] for r in rows]
-    dq = [r["metrics"]["delta"] for r in rows]
-    c1 = [r["metrics"]["officer_c1_ok"] for r in rows]
-    dev = [r["metrics"]["inhouse_deviation"] for r in rows]
+    def agg(kind):
+        r = [x for x in rows if x["kind"] == kind]
+        return r
     print()
-    print(f"[B] scenarios = {len(rows)}   (all passed assert_canonical)")
-    print(f"[B] moves per scenario : min={min(mv)} median={statistics.median(mv)} "
-          f"max={max(mv)} mean={statistics.mean(mv):.2f}")
-    print(f"[B] quality delta      : min={min(dq)} median={statistics.median(dq)} max={max(dq)}")
-    print(f"[B] in-house deviation : min={min(dev):.3f} median={statistics.median(dev):.3f} "
-          f"max={max(dev):.3f}   (base 12.207)")
+    for kind in ("cancel", "return", "arrival"):
+        r = agg(kind)
+        if not r:
+            continue
+        mv = [x["metrics"]["n_moves"] for x in r]
+        cap = [x["metrics"].get("n_capacity_moves", x["metrics"]["n_moves"]) for x in r]
+        c2m = [x["metrics"].get("n_c2_moves", 0) for x in r]
+        c2 = [x["metrics"].get("c2_violations", 0) for x in r]
+        dev_b = [x["before"]["dev"] for x in r]
+        dev_a = [x["metrics"]["inhouse_deviation"] for x in r]
+        c2_b = [x["before"]["c2"] for x in r]
+        print(f"[B] {kind}: n={len(r)}")
+        print(f"    moves total  : min={min(mv)} median={statistics.median(mv)} "
+              f"max={max(mv)} mean={statistics.mean(mv):.2f}")
+        print(f"    .. capacity  : min={min(cap)} median={statistics.median(cap)} max={max(cap)}")
+        print(f"    .. criterion2: min={min(c2m)} median={statistics.median(c2m)} max={max(c2m)}")
+        print(f"    deviation    : before med={statistics.median(dev_b):.3f} "
+              f"-> after med={statistics.median(dev_a):.3f}")
+        print(f"    C2 violations: before total={sum(c2_b)} -> after total={sum(c2)}"
+              f"  (still violating: {sum(1 for x in c2 if x > 0)}/{len(r)})")
+    c1 = [x["metrics"]["officer_c1_ok"] for x in rows]
+    print()
+    print(f"[B] scenarios = {len(rows)}   (all passed assert_canonical: capacity + C1)")
     print(f"[B] C1 satisfied in {sum(1 for x in c1 if x)}/{len(c1)} scenarios")
-    print(f"[B] runtime per repair : median={statistics.median(times)*1000:.1f} ms "
-          f"max={max(times)*1000:.1f} ms")
-    print(f"[B] => 1 小时预算内可完成 {int(3600/max(times)):,} 次以上修复")
+    print(f"[B] runtime: median={statistics.median(times)*1000:.2f} ms "
+          f"max={max(times)*1000:.2f} ms")
 
     payload = dict(base_sum_sq=base_q, scenarios=rows,
-                   summary=dict(n=len(rows), moves_mean=statistics.mean(mv),
-                                moves_max=max(mv), runtime_max_s=max(times),
+                   summary=dict(n=len(rows),
+                                moves_mean=statistics.mean(x["metrics"]["n_moves"] for x in rows),
+                                moves_max=max(x["metrics"]["n_moves"] for x in rows),
+                                runtime_median_s=statistics.median(times),
+                                runtime_max_s=max(times),
                                 c1_all_ok=all(c1)))
     with open(OUT_PATH, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)

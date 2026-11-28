@@ -61,9 +61,9 @@ distinct entries; an idempotent order-$6$ Latin square in which every row and
 column permutation has exactly one fixed point supplies $30$ such off-diagonals,
 and deleting one yields $29$ codewords whose per-coordinate multiplicities are
 exactly $\{5,5,5,5,5,4\}$.
-\textbf{(b) In-house layer.} The nine in-house members induce a fixed multiset
-of internal co-memberships, so the layer is a decomposition of $K_9$ minus a
-matching of three edges into three perfect-ish matchings and four copies of
+\textbf{(b) In-house layer.} The nine in-house members induce a fixed total of
+internal co-memberships, which our construction realises as a decomposition of
+$K_9$ minus a matching of three edges into three matchings and four copies of
 $K_3\cup 3K_2$.
 \textbf{(c) Afternoon layer.} The Singleton bound gives $4^{2}=16<29$: some
 pairs \emph{must} repeat in the afternoon regardless of the in-house rule.
@@ -84,13 +84,13 @@ triangle constraint on the in-house layer --- are absorbed exactly by the
 pool-level argument, leaving the bound locally stable.
 
 Finally, we give a repair algorithm for last-minute cancellations and arrivals.
-Its key observation is that a single change perturbs exactly one group per
-session, so exactly one move per imbalanced session suffices; the algorithm
-attains this bound in $29/29$ cancellation scenarios (and $406/406$ for double
-cancellations), runs in $0.2$--$0.4$~ms, and provably never worsens the
-in-house balance. A parameterised version reproduces the bound $790$ on the
-original instance and produces valid schedules for four other participation
-profiles.
+Its key observation is that a cancellation perturbs exactly one group per session,
+so the number of moves needed to restore the size profile equals the number of
+imbalanced sessions; the algorithm attains this bound in all $29$ cancellation
+scenarios, additionally restores the in-house balance, which the raw
+post-cancellation state violates in six of them, and runs in about half a
+millisecond. A parameterised version reproduces the bound $790$ on the original
+instance and produces valid schedules for three other participation profiles.
 
 \medskip
 \noindent\textbf{Keywords:} social golfer problem; resolvable designs;
@@ -142,18 +142,13 @@ T.~P. Kirkman,
 
 \bibitem{sgp}
 W.~Harvey,
-\newblock Problem 001: The Social Golfer Problem,
-\newblock \emph{Constraints} (1998); also archived in the CSPLib problem repository.
+\newblock CSPLib problem 010: The Social Golfer Problem,
+\newblock \url{https://www.csplib.org/Problems/prob010/}, 1998.
 
 \bibitem{ortools}
 Google LLC,
 \newblock OR-Tools CP-SAT solver,
 \newblock \url{https://developers.google.com/optimization}, accessed 2026.
-
-\bibitem{networkflows}
-R.~K. Ahuja, T.~L. Magnanti and J.~B. Orlin,
-\newblock \emph{Network Flows: Theory, Algorithms, and Applications},
-\newblock Prentice Hall, 1993.
 
 \end{thebibliography}
 

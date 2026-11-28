@@ -24,6 +24,10 @@ excess 的分解：
 
 import itertools
 import sys
+try:                                      # 保证在 GBK 控制台下也不崩
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 
 def main():

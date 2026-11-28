@@ -34,6 +34,10 @@ import itertools
 import json
 import os
 import sys
+try:                                      # 保证在 GBK 控制台下也不崩
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "results", "refined_best.json")

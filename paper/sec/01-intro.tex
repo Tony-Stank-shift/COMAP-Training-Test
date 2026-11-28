@@ -16,14 +16,17 @@ sizes $8,7,7,7$. Criterion~2 asks that no group contain a disproportionate
 number of in-house members. Criterion~3 asks that repeated co-membership be
 \emph{both} rare and evenly spread.
 
-The instance is small enough to state in one line and large enough that the
-naive reading of ``evenly spread'' is already impossible: there are
+The
+instance is small enough to state in one line and large enough that the naive
+reading of ``evenly spread'' is already impossible: there are
 $\binom{29}{2}=406$ pairs of members but the seven sessions create
 $532$ co-membership incidences, so the average pair meets
-$532/406 = 1.3103\ldots$ times, which is not an integer. A perfect schedule in
-which every pair meets either $1$ or $2$ times would need exactly $126$ pairs
-at $2$ and $280$ at $1$; we prove that no schedule can do that, and that the
-true floor is $129$ pairs at $2$ with a correspondingly larger spread.
+$532/406 = 1.3103\ldots$ times, which is not an integer. A perfectly balanced
+schedule, in which every pair met either $1$ or $2$ times, would need exactly $126$
+pairs at $2$ and $280$ at $1$. We prove that its second moment is at least $790$
+and that $790$ could only be reached by a schedule with $129$ pairs at $2$, $274$
+at $1$ and $3$ at $0$; whether such a schedule exists we leave open, and our best
+construction reaches $846$.
 
 \subsection{Why this is not a scheduling problem}
 

@@ -28,6 +28,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stageA_afternoon as A  # noqa: E402
 
 from ortools.sat.python import cp_model  # noqa: E402
+try:                                      # 保证在 GBK 控制台下也不崩
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 
 def main():
