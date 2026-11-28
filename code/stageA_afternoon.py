@@ -149,7 +149,13 @@ def solve(wM, ihg, blocks, time_limit=600.0, workers=8, seed=20261128):
     solver.parameters.num_search_workers = workers
     solver.parameters.random_seed = seed
     st = solver.Solve(model)
-    return st, solver, cv, m_ee, m_cross, m_ii, solver.StatusName(st)
+    solved = st in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    info = dict(
+        status=solver.StatusName(st),
+        incumbent=solver.ObjectiveValue() if solved else None,
+        dual_bound=solver.BestObjectiveBound() if solved else None,
+    )
+    return st, solver, cv, m_ee, m_cross, m_ii, info
 
 
 def build_schedule(solver, cv, ihg):
@@ -178,8 +184,14 @@ def main():
     print(f"[A2] morning co-memberships = {sum(wM.values())} (expect 168)")
     assert sum(wM.values()) == 168
 
-    st, solver, cv, m_ee, m_cross, m_ii, status = solve(wM, ihg, blocks)
+    st, solver, cv, m_ee, m_cross, m_ii, info = solve(wM, ihg, blocks)
+    status = info["status"]
     print(f"[A2] objective = min Sum(M^2) (no artificial max<=2). status = {status}")
+    if info["dual_bound"] is not None:
+        print(f"[A2] CP-SAT dual bound on excess = {info['dual_bound']:.1f}"
+              f"  =>  Sum(M^2) >= {532 + info['dual_bound']:.1f}")
+        print(f"[A2] CP-SAT incumbent excess    = {info['incumbent']:.1f}"
+              f"  =>  Sum(M^2) <= {532 + info['incumbent']:.1f}")
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         print("[A2] FAIL: no solution")
         return 2
