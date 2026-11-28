@@ -22,6 +22,21 @@
 | **下午层** | Singleton 障碍 + 外部董事分配 | `4² = 16 < 29` ⇒ 必有一对下午同组 ≥ 2 次 | ✅ 已解 |
 | **拼装** | 完整 7 场排程 | `ΣM² = 848`，`max = 3` | ✅ 已产出 |
 
+## 论文
+
+英文正文已完成，**25 页**（LaTeX 源 `paper/main.tex`，含 14 节 + 2 附录 + 8 图/表）：
+
+```bash
+cd paper && tectonic main.tex      # 产出 paper/main.pdf
+```
+
+结构：Introduction · Restatement · Meeting Multigraph · **Lower Bound 790** ·
+**Morning Layer (q-ary code)** · **In-House Layer (graph decomposition)** ·
+**Afternoon Layer (Singleton obstruction)** · Assembly & Search ·
+Quality Assessment · **One-Hour Repair** · Generalisation · Sensitivity ·
+Evaluation · Conclusion · Appendix A (verification + full schedule) ·
+Appendix B (reproduction package).
+
 ## 当前结论
 
 $$\boxed{790 \;\le\; \Sigma M^2 \;\le\; 846}$$
@@ -41,6 +56,10 @@ $$\boxed{790 \;\le\; \Sigma M^2 \;\le\; 846}$$
 | `04-图论与编码视角.md` | 图论三层分解的完整推导与显式构造 |
 | `05-论文主线.md` | 论文骨架、状态台账、执行顺序 |
 | `06-阶段A结果.md` | 阶段 A 实况、收敛路径、结构性下界 42、区间与开放问题 |
+| `07-下界攻坚.md` | 下界攻坚：五条路、各自的边际价值、以及"界稳定性"负结果 |
+| `08-阶段B改派算法.md` | 改派算法：可证最优的移动次数、58/406 场景实测 |
+| `09-阶段C参数化推广.md` | 参数化下界与排组，原题复现 790 |
+| **`paper/main.tex`** | **英文论文正文（LaTeX，25 页），编译产物 `paper/main.pdf`** |
 | `code/verify_bound.py` | 下界 790 的复现 |
 | `code/graph_view_probe.py` | 码构造 / Singleton 障碍 / `K₉` 分解的验证 |
 | `code/stageA_align.py` | 阶段 A1：码层与内部董事层对齐（AC0–AC8） |
@@ -52,7 +71,7 @@ $$\boxed{790 \;\le\; \Sigma M^2 \;\le\; 846}$$
 
 - 7 场累计组内碰面 **532** 次；两两配对仅 **406** 对 ⇒ 平均 1.3103 次 ⇒ **完美平衡不可能**
 - 下界形态：**129 对碰 2 次、274 对碰 1 次、3 对（均为内部董事）碰 0 次** ⇒ `ΣM² = 790`
-- 内部董事比例约束：逐组取最近整数**算术上不可行**；采用"最大偏差 ≤ 1 且最小化总偏差"，全天最小总偏差 **3.7241**
+- 内部董事比例约束：逐组取最近整数**算术上不可行**；采用"最大偏差 ≤ 1 且最小化总偏差"，全天最小总偏差 **12.2069**（`= 3 × 2.6897 + 4 × 1.0345`）
 - 外外池结构性下界：**至少 42 对**在下午完全碰不到（`06` §3）
 
 ## 复现

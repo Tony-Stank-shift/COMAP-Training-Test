@@ -1,0 +1,84 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\subsection{What the corporation should do}
+
+We were asked to produce a seating plan for twenty-nine board members over seven
+discussion sessions, satisfying two stated criteria, and to supply a procedure for
+last-minute changes. Here is the concrete answer.
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Use the morning code of Equation~\eqref{eq:latin}.} Label the six
+officers $0,\dots,5$ in each morning session. Assign members to the twenty-nine
+codewords listed in Appendix~\ref{app:schedule}, reading the triple as the officer
+met in sessions $1,2,3$. This satisfies Criterion~1 automatically and gives every
+morning group the required size.
+\item \textbf{Use the in-house decomposition of Table~\ref{tab:ih}} for the
+afternoon blocks, and assign the twenty external members as in
+Appendix~\ref{app:schedule}. The resulting schedule has $\SSM = 846$, and the
+in-house pool is spread perfectly (every in-house pair meets either once or not at
+all).
+\item \textbf{For last-minute changes, use Algorithm~\ref{alg:repair}.} It restores
+a valid schedule in under two milliseconds and moves the fewest members that
+Theorem~\ref{thm:moves} permits.
+\end{enumerate}
+
+\subsection{What we proved}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the paper's quantitative content.}
+\label{tab:summary}
+\begin{tabular}{ll}
+\toprule
+Statement & value \\
+\midrule
+co-membership incidences, forced & $532$ \\
+pairs of members & $406$ \\
+mean pair multiplicity & $1.3103\ldots$ (not integral) \\
+naive relaxation & $\SSM \ge 784$ (unattainable) \\
+\textbf{proved lower bound} & $\boldsymbol{\SSM \ge 790}$ \\
+ & $129$ pairs at $2$, $274$ at $1$, $3$ at $0$ \\
+\textbf{best schedule found} & $\boldsymbol{\SSM = 846}$, $\max\Mij = 3$ \\
+gap & $56$ ($7.09\%$ of the bound) \\
+skeletons sampled & $29$, all in $[846,860]$, median $854$ \\
+repair: moves after one cancellation & $0$ to $5$, median $1.5$; provably minimal \\
+repair: runtime & $0.2$~ms median \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The intellectual content is not the number $846$. It is that the number $790$ is
+\emph{provable in one page} once the problem is seen as three layers, and that the
+three layers are what make the repair problem trivial: a one-member change
+perturbs exactly one block per session, so exactly one reassignment per affected
+session is both necessary and sufficient.
+
+\subsection{The open problem}
+
+We end with a precise question rather than a vague claim.
+
+\begin{quote}
+\textbf{Question.} Is $\SSM = 790$ attainable for the An Tostal instance?
+Equivalently: does there exist a schedule in which $129$ pairs meet twice, $274$
+meet once and exactly three in-house pairs never meet, with $\max\Mij = 2$?
+\end{quote}
+
+We know the answer lies between $790$ and $846$. We know that the ideal's own
+structural prerequisite --- that every cross pair not meeting in the morning meets
+in the afternoon --- costs $+40$ when imposed, so a schedule attaining $790$ cannot
+be built by pursuing the ideal locally. We know that the natural refinements of
+the lower bound are exactly absorbed by the pool-level argument, so the bound is
+stable rather than merely unproved. And we know that twenty-nine structurally
+distinct skeletons all land within $14$ units of each other and none comes closer
+than $56$ to the bound.
+
+Put together, these four facts suggest --- but do not prove --- that the true
+optimum is close to $846$ and that $790$ is an artefact of the pool-level
+relaxation. Settling this would require an argument that uses the morning code and
+the afternoon capacities \emph{jointly}; our bound uses only the capacities, and
+that is precisely why it is stable and why it is probably not tight.
+
+We have chosen to report the interval and its four pieces of evidence rather than
+to present $846$ as ``near-optimal''. A schedule that cannot be checked against a
+certificate is a guess; an interval with a proved endpoint is a result.

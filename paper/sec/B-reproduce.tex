@@ -1,0 +1,64 @@
+\section{Reproduction Package}
+\label{app:reproduce}
+
+All claims are reproducible. Scripts print ASCII only and exit $0$ when every
+assertion passes, so ``reproduced'' means ``the command exited $0$''.
+
+\paragraph{Scripts.} Each file names the claim it establishes.
+
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \texttt{verify\_bound.py} --- proves $\SSM\ge 790$; enumerates every
+$(\alpha,\beta)$ and checks that $t$ cancels.
+\item \texttt{graph\_view\_probe.py} --- Latin-square sanity, the $30$ codewords,
+the Singleton obstruction, the $K_9$ decomposition.
+\item \texttt{stageA\_align.py} --- skeleton selection; emits codewords and the
+in-house decomposition with the checks listed in Appendix~\ref{app:schedule}.
+\item \texttt{stageA\_afternoon.py}, \texttt{stageA\_local\_search.py} ---
+constraint program and annealing for the afternoon.
+\item \texttt{skeleton\_sweep.py}, \texttt{refine\_best.py} ---
+the $29$-skeleton sweep of Table~\ref{tab:sweep} and the deep annealing on the
+best skeleton.
+\item \texttt{lower\_bound\_probe.py} --- CP-SAT dual bound (reports $706$).
+\item \texttt{b1\_yield\_audit.py}, \texttt{b2\_lemma\_yield.py} --- exact yield
+of the two structural refinements of Section~\ref{sec:sensitivity}: both $0$.
+\item \texttt{diagnose\_846.py}, \texttt{test\_ideal\_condition.py},
+\texttt{attack\_846.py} --- which pairs are at $0$ or $3$, feasibility of the
+ideal's necessary condition, and the forced search yielding $886$.
+\item \texttt{stageB\_repair.py}, \texttt{stageB\_polish.py} --- the repair
+algorithm, its $58$ scenarios, and the exchange polish.
+\item \texttt{stageC\_general.py} --- the parameterised bound and construction.
+\end{itemize}
+
+\paragraph{Artefacts.} \texttt{results/refined\_best.json} holds the schedule of
+Table~\ref{tab:main-result} (codewords, afternoon groups, all $406$
+multiplicities, metrics); \texttt{results/stageA\_align.json} the skeleton;
+\texttt{results/skeleton\_sweep.json} the $29$ skeletons;
+\texttt{results/stageB\_repair.json} the repair scenarios;
+\texttt{results/stageC\_general.json} the four profiles.
+
+\paragraph{Commands.}
+
+\begin{verbatim}
+python code/verify_bound.py         # lower bound 790
+python code/graph_view_probe.py     # Latin square, codewords, Singleton, K9
+python code/stageA_align.py         # skeleton
+python code/stageA_local_search.py  # annealing
+python code/skeleton_sweep.py       # the 29-skeleton sweep
+python code/refine_best.py 13       # deep annealing on skeleton 13
+python code/stageB_repair.py        # repair, 58 scenarios
+python code/stageC_general.py       # parameterised version
+\end{verbatim}
+
+\paragraph{Runtime.} Two scripts dominate: \texttt{stageA\_afternoon.py} and
+\texttt{lower\_bound\_probe.py} each run a solver for several minutes, and
+\texttt{skeleton\_sweep.py} for roughly ten. The rest finish in seconds.
+
+\paragraph{Environment.} Python $3.12$ and OR-Tools $9.15$
+(\texttt{cp\_sat})~\cite{ortools}; the annealing is implemented directly. No other
+third-party dependencies.
+
+\paragraph{Bibliography caveat.} The classical
+references~\cite{singleton1964,handbook,macneish1922,kirkman1850,sgp} are cited for
+the results they state and were not re-verified against the original sources for
+this paper. The OR-Tools reference is a software URL current at the time of
+writing.

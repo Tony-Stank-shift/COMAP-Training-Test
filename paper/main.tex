@@ -1,0 +1,160 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mij}{M_{ij}}
+\newcommand{\SSM}{\Sigma M^{2}}
+\newcommand{\IH}{\mathrm{IH}}
+\newcommand{\EE}{\mathrm{EE}}
+\newcommand{\CR}{\mathrm{X}}
+
+\title{\bfseries Three Layers and a Bound:\\[2pt]
+Assigning Discussion Groups for An Tostal Corporation}
+
+\author{Team \#\underline{\hspace{1.5cm}}\\[2pt]
+\small 2027 Mathematical Contest in Modeling --- Training Problem}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Twenty-nine board members of the An Tostal Corporation attend seven
+$45$-minute discussion sessions in one day: three morning sessions split into
+six groups of sizes $5,5,5,5,5,4$, each chaired by a different senior officer,
+and four afternoon sessions split into four groups of sizes $8,7,7,7$ with no
+officer present. Nine of the members are in-house. We must seat everybody so
+that (i)~no member meets the same officer twice in the morning, (ii)~no group
+carries a disproportionate number of in-house members, and (iii)~repeated
+co-membership is simultaneously as rare and as evenly spread as possible.
+
+We argue that this is not a scheduling problem with a large search space but a
+three-layer algebraic object.
+\textbf{(a) Morning layer.} Encoding each member by the triple of officers they
+meet turns ``same morning group'' into ``equal coordinate''. Because
+Criterion~1 is a \emph{per-member} condition, every codeword must have three
+distinct entries; an idempotent order-$6$ Latin square in which every row and
+column permutation has exactly one fixed point supplies $30$ such off-diagonals,
+and deleting one yields $29$ codewords whose per-coordinate multiplicities are
+exactly $\{5,5,5,5,5,4\}$.
+\textbf{(b) In-house layer.} The nine in-house members induce a fixed multiset
+of internal co-memberships, so the layer is a decomposition of $K_9$ minus a
+matching of three edges into three perfect-ish matchings and four copies of
+$K_3\cup 3K_2$.
+\textbf{(c) Afternoon layer.} The Singleton bound gives $4^{2}=16<29$: some
+pairs \emph{must} repeat in the afternoon regardless of the in-house rule.
+What remains is an integer assignment over the $406$ pairs.
+
+Splitting the $406$ pairs into in-house, external and cross pools yields a
+counting invariant in which the nuisance parameter cancels, proving
+$\SSM\ge 790$ --- a strict improvement on the naive value $\lceil 532^{2}/406
+\rceil = 698$ and on the relax-and-round value $784$, and valid for every
+admissible in-house arrangement. We then \emph{construct} schedules. Our best
+schedule attains $\SSM=846$ with $\max \Mij=3$, so the optimum lies in
+$[790,846]$; we do not attain the bound and we say so. To locate the gap we
+sweep $29$ structurally distinct skeletons (different morning codes and
+different in-house decompositions); all land in $[846,860]$, and we prove that
+the natural structural refinements of the lower bound --- per-vertex degree
+bounds, the common-refinement constraint on the external pool, and the
+triangle constraint on the in-house layer --- are absorbed exactly by the
+pool-level argument, leaving the bound locally stable.
+
+Finally, we give a repair algorithm for last-minute cancellations and arrivals.
+Its key observation is that a single change perturbs exactly one group per
+session, so exactly one move per imbalanced session suffices; the algorithm
+attains this bound in $29/29$ cancellation scenarios (and $406/406$ for double
+cancellations), runs in $0.2$--$0.4$~ms, and provably never worsens the
+in-house balance. A parameterised version reproduces the bound $790$ on the
+original instance and produces valid schedules for four other participation
+profiles.
+
+\medskip
+\noindent\textbf{Keywords:} social golfer problem; resolvable designs;
+$q$-ary codes; Singleton bound; graph decomposition; constraint programming;
+lower bounds.
+\end{abstract}
+
+
+\input{sec/01-intro}
+\input{sec/02-restate}
+\input{sec/03-graph}
+\input{sec/04-bound}
+\input{sec/05-morning}
+\input{sec/06-inhouse}
+\input{sec/07-afternoon}
+\input{sec/08-assembly}
+\input{sec/09-quality}
+\input{sec/10-repair}
+\input{sec/11-generalization}
+\input{sec/12-sensitivity}
+\input{sec/13-evaluation}
+\input{sec/14-conclusion}
+
+\appendix
+\input{sec/A-proofs}
+\input{sec/B-reproduce}
+
+\begin{thebibliography}{9}
+
+\bibitem{singleton1964}
+R.~C. Singleton,
+\newblock Maximum distance $q$-nary codes,
+\newblock \emph{IEEE Transactions on Information Theory} \textbf{10} (1964), 116--118.
+
+\bibitem{handbook}
+C.~J. Colbourn and J.~H. Dinitz (eds.),
+\newblock \emph{Handbook of Combinatorial Designs}, 2nd ed.,
+\newblock Chapman \& Hall/CRC, 2007.
+
+\bibitem{macneish1922}
+H.~F. MacNeish,
+\newblock Euler squares,
+\newblock \emph{Annals of Mathematics} \textbf{23} (1922), 221--227.
+
+\bibitem{kirkman1850}
+T.~P. Kirkman,
+\newblock On a problem in combinatorics,
+\newblock \emph{Cambridge and Dublin Mathematical Journal} \textbf{2} (1847), 191--204.
+
+\bibitem{sgp}
+W.~Harvey,
+\newblock Problem 001: The Social Golfer Problem,
+\newblock \emph{Constraints} (1998); also archived in the CSPLib problem repository.
+
+\bibitem{ortools}
+Google LLC,
+\newblock OR-Tools CP-SAT solver,
+\newblock \url{https://developers.google.com/optimization}, accessed 2026.
+
+\bibitem{networkflows}
+R.~K. Ahuja, T.~L. Magnanti and J.~B. Orlin,
+\newblock \emph{Network Flows: Theory, Algorithms, and Applications},
+\newblock Prentice Hall, 1993.
+
+\end{thebibliography}
+
+\end{document}
