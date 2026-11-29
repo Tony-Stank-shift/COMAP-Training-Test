@@ -33,7 +33,7 @@ os.makedirs(EQ_DIR, exist_ok=True)
 _eq_counter = [0]
 
 
-def _set_run_font(run, size=12, bold=None, italic=None, name=LATIN):
+def _set_run_font(run, size=12, bold=None, italic=None, name=LATIN, ea=None):
     run.font.name = name
     run.font.size = Pt(size)
     if bold is not None:
@@ -47,7 +47,7 @@ def _set_run_font(run, size=12, bold=None, italic=None, name=LATIN):
         rpr.append(rf)
     rf.set(qn("w:ascii"), name)
     rf.set(qn("w:hAnsi"), name)
-    rf.set(qn("w:eastAsia"), EAST)
+    rf.set(qn("w:eastAsia"), ea or EAST)
 
 
 def _shade(cell, hexcolor="F2F2F2"):
@@ -59,7 +59,7 @@ def _shade(cell, hexcolor="F2F2F2"):
     tcPr.append(shd)
 
 
-def _borders(table, sz=4):
+def _borders(table, sz=2):
     tbl = table._tbl
     tblPr = tbl.tblPr
     borders = OxmlElement("w:tblBorders")
@@ -161,6 +161,10 @@ class Paper:
         self.rich(p, text, size=size, bold=True)
         for r in p.runs:
             r.font.color.rgb = RGBColor(0, 0, 0)
+            rpr = r._element.get_or_add_rPr()
+            rf = rpr.find(qn("w:rFonts"))
+            if rf is not None:
+                rf.set(qn("w:eastAsia"), "黑体")
         return p
 
     def h1(self, numeral, text):
@@ -219,7 +223,7 @@ class Paper:
         out = _re.sub(r'\\le(?![a-zA-Z])', r'\\leq', out)
         return out
 
-    def eq(self, latex, number=None, size=13):
+    def eq(self, latex, number=None, size=14):
         _eq_counter[0] += 1
         idx = _eq_counter[0]
         png = os.path.join(EQ_DIR, f"eq{idx:03d}.png")
@@ -293,7 +297,14 @@ class Paper:
         self.rich(cap, caption, size=10.5)
         t = self.doc.add_table(rows=1 + len(rows), cols=len(headers))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
-        _borders(t, sz=4)
+        _borders(t, sz=2)
+        from docx.enum.table import WD_ALIGN_VERTICAL
+        for row in t.rows:
+            trPr = row._tr.get_or_add_trPr()
+            cant = OxmlElement("w:cantSplit")
+            trPr.append(cant)
+            for c in row.cells:
+                c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         for j, h in enumerate(headers):
             cell = t.cell(0, j)
             cell.text = ""
@@ -306,9 +317,10 @@ class Paper:
                 cell = t.cell(i, j)
                 cell.text = ""
                 p = cell.paragraphs[0]
+                long_text = len(str(v)) > 22
                 if align_right and align_right[j]:
                     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-                elif j == 0:
+                elif j == 0 or long_text:
                     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 else:
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -322,8 +334,28 @@ class Paper:
             for j, w in enumerate(widths):
                 for row in t.rows:
                     row.cells[j].width = Cm(w)
-        p = self._para(space_after=8)
+        # 表后不再补空段落：表正好排满页时，空段落会单独占一页，
+        # 再叠加下一节的 page_break_before 就变成整页空白。
         return t
+
+    def add_page_numbers(self, size=10.5):
+        sec = self.doc.sections[0]
+        footer = sec.footer
+        footer.is_linked_to_previous = False
+        p = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run("— ")
+        _set_run_font(r, size)
+        fld = OxmlElement("w:fldSimple")
+        fld.set(qn("w:instr"), "PAGE")
+        rr = OxmlElement("w:r")
+        tt = OxmlElement("w:t")
+        tt.text = "1"
+        rr.append(tt)
+        fld.append(rr)
+        p._p.append(fld)
+        r = p.add_run(" —")
+        _set_run_font(r, size)
 
     def page_break(self):
         self.doc.add_page_break()

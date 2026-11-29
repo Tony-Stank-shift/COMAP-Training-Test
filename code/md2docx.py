@@ -23,7 +23,13 @@ from docx_builder import Paper
 
 
 def _split_row(line):
-    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    """按 | 切列，但 \\| 是转义的竖线，属于单元格内容。"""
+    body = line.strip()
+    if body.startswith("|"):
+        body = body[1:]
+    if body.endswith("|") and not body.endswith("\\|"):
+        body = body[:-1]
+    cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", body)]
     return cells
 
 
@@ -32,6 +38,7 @@ def build(md_path, docx_path, title_lines=None, first_page_extra=None):
     lines = open(md_path, encoding="utf-8").read().split("\n")
     i = 0
     n = len(lines)
+    pending_break = [False]
 
     def next_nonempty(k):
         while k < n and not lines[k].strip():
@@ -58,12 +65,15 @@ def build(md_path, docx_path, title_lines=None, first_page_extra=None):
             i += 1
             continue
         if s == "PAGEBREAK":
-            P.page_break()
+            pending_break[0] = True
             i += 1
             continue
 
         if s.startswith("# "):
-            P.h1("", s[2:].strip())
+            para = P.h1("", s[2:].strip())
+            if pending_break[0]:
+                para.paragraph_format.page_break_before = True
+                pending_break[0] = False
             i += 1
             continue
         if s.startswith("## "):
@@ -124,6 +134,10 @@ def build(md_path, docx_path, title_lines=None, first_page_extra=None):
             i += 1
             continue
 
+        if pending_break[0]:
+            P.page_break()
+            pending_break[0] = False
+
         # 段落：合并连续的普通行
         buf = [s]
         i += 1
@@ -140,6 +154,7 @@ def build(md_path, docx_path, title_lines=None, first_page_extra=None):
         else:
             P.body(text)
 
+    P.add_page_numbers()
     P.save(docx_path)
     return docx_path
 

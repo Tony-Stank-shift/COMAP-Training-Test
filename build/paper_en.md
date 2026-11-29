@@ -108,14 +108,14 @@ Assumption 4 (Full attendance). Every member attends every session. Why: the pro
 
 TABLE: Table 2: Notation.
 | w:5.2,9.4 | Symbol | Meaning |
-| V = {1,…,29} | the member set; I ⊂ V in-house (|I| = 9), E = V ∖ I external |
+| V = {1,…,29} | the member set; I ⊂ V in-house (\|I\| = 9), E = V ∖ I external |
 | s = 1,…,7 | session index; s ≤ 3 morning, s ≥ 4 afternoon |
 | g_{s}(m) | group of member m in session s |
 | M_{ij} | number of sessions in which i and j share a group |
 | ΣM² | Σ_{i<j} M_{ij}², the objective |
 | i_{g} | number of in-house members in group g |
-| r_{g} | quota 9|g|/29, the exact-proportionality target |
-| D | Σ_{g} |i_{g} − r_{g}|, the in-house deviation |
+| r_{g} | quota 9\|g\|/29, the exact-proportionality target |
+| D | Σ_{g} \|i_{g} − r_{g}\|, the in-house deviation |
 | L | the order-6 array constructed in Section 3.2 |
 | q | alphabet size in the code view of Section 3.2 |
 | t | free pool parameter of Lemma 1 |
