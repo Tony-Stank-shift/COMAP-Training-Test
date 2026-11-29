@@ -1,0 +1,72 @@
+\section*{附：原文修订说明}
+\addcontentsline{toc}{section}{附：原文修订说明}
+\label{sec:revisions}
+
+\sectionguide{%
+这一页不是原文内容，是给「手上有旧版英文」的读者准备的对照表。本导读\textbf{一律按英文原文的最新版翻译}，正文里不保留旧说法；若你拿到的 PDF 与导读对不上，先查这张表。\textbf{正文只读一遍的话，这一页可以跳过。}}
+
+\noindent
+英文原文在本文档写作期间经过几轮修订，下面五处改动会影响你对照旧版 PDF 时的阅读。每条都给出：在哪、原来是什么、现在是什么、为什么改。
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\toprule
+位置 & 初稿是什么 & 现在是什么 & 为什么改 \\
+\midrule
+\S5 的注 &
+只说 $(10,22)$ 一对在上午碰两次 &
+补上 $(12,20)$，共两对 &
+$168$ 次落在 $166$ 个对子上，意味着恰好两对；只说一对算术不闭合 \\
+\addlinespace
+\S8 条件 (d) &
+「剩下 $27$ 条分解成四份 $K_3\cup3K_2$」 &
+「剩下 $27$ 条拆成四份 $K_3\cup3K_2$，以及那 $3$ 对永不相遇的对子」 &
+$4\times6=24\ne27$，原措辞算术对不上；改成 $24+3$ 才自洽 \\
+\addlinespace
+\S9 脚注 &
+「多吃掉 $54$ \emph{次相遇}」 &
+「$54$ \emph{个超额单位}」 &
+$54=6\times9$ 是超额单位；九个三次相对理想多吃掉的相遇只有 $9$ 次 \\
+\addlinespace
+\S10 定理 &
+下界记作 $D_{\min}$ &
+改记 $K_{\min}$ &
+与 \S2 的「内部董事偏差最小值」$D_{\min}=12.2069$ 撞名，两个量无关 \\
+\addlinespace
+\S12.2 &
+原有第三种精化「逐顶点度数界」 &
+整段删除；标题与收益表同步改成「两条」 &
+$r_i$ 的定义与 $\sum_i r_i=267-180=87$ 冲突（按定义应为 $180$ 或 $360$），论证不成立 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+另有几处改动属于\emph{内容理解}层面，导读没有放进上表，而是留在正文里正面讲：
+
+\begin{itemize}
+\item \textbf{「unconditional」的措辞}：\S1 贡献第 1 条的标题与图 \ref{fig:pipeline} 的图注，从「unconditional lower bound」改成「independent of the in-house arrangement」。因为 $790$ 仍以「组容量固定」为前提，说「无条件」是过头话。这一点的讲解在本导读 \S\ref{sec:intro} 与 \S\ref{sec:bound} 的注里。
+\item \textbf{「为什么只剩两条精化」}：这属于内容问题（读者看到英文里只有两条会疑惑），所以导读在 \S\ref{sec:sensitivity} 开头保留了一段说明，讲清第三段为何被删——那是全文最好的一课之一。
+\item \textbf{\S2 记号表}：补了 $V=\{1,\dots,29\}$ 的定义，并把内部/外部的定义并进同一行；表里不再列 $t$（它在 \S\ref{sec:bound} 才引入）。属于补漏，不是改错。
+\item \textbf{假设 2.2 的 \emph{Why}}：补了「逐组取最近整数不可行」的两条算术（上午 $5\cdot2+1=11\ne9$、下午 $2+3\cdot2=8\ne9$）。这样一来「容差」从「我们的选择」变成「别无选择」。
+\end{itemize}
+
+\noindent
+此外还有四处\emph{纯删减}（内容没变，只是不再重复），也一并登记，免得你对照旧版时找不到：
+
+\begin{itemize}
+\item \textbf{\S2.4 末段}：原有一段完整的 $866$ 实验（$\max\Mij\le2$ 使结果从 $846$ 变差到 $866$），现压成一句「要付 $20$ 个单位的代价（见 \S\ref{sec:sensitivity}）」。去重：同一实验不在两节各讲一遍。
+\item \textbf{\S4 结尾}：原有一句把三层各是什么复述了一遍，现删——图 \ref{fig:pipeline} 已经画出来了。
+\item \textbf{\S14.2}：原为五条编号列表，现压成一段话讲三件事（结论三件 + 支撑一句）。
+\item \textbf{\S14 结尾}：原有「一张无法对照证书检验的课表只是一个建议；一个有一个已证明端点的区间才算结果」一句，现删，只留「该引用的数字是 $790$——那是定理」。
+\end{itemize}
+
+\begin{readnote}
+为什么要把这些集中到一页、而不是散在正文里？
+
+因为这份导读的读者目标是「看懂内容」。版本史是元信息：正文里每出现一次「初稿是……现在是……」，读者就要停下来判断一次「我正在读的这句到底是不是错的」。这种打断的代价，远大于版本史本身的价值。
+
+集中放到附录，想追的人能追，不想追的人读正文完全不受影响。\textbf{这也是写任何「有前情」的文档时的通用做法}：把变更记录与正文分离，正文只呈现当前状态。
+\end{readnote}
