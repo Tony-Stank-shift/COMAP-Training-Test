@@ -53,6 +53,7 @@ def fig_pipeline():
             ha="center", va="center", fontsize=8.2)
     fig.tight_layout(pad=0.1)
     fig.savefig(os.path.join(OUT, "fig1_pipeline.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(OUT, "fig1_pipeline.png"), bbox_inches="tight", dpi=300)
     plt.close(fig)
     print("wrote fig1_pipeline.pdf")
 
@@ -101,6 +102,7 @@ def fig_sweep():
     ax.spines["right"].set_visible(False)
     fig.tight_layout(pad=0.2)
     fig.savefig(os.path.join(OUT, "fig2_sweep.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(OUT, "fig2_sweep.png"), bbox_inches="tight", dpi=300)
     plt.close(fig)
     print("wrote fig2_sweep.pdf")
 
@@ -160,6 +162,7 @@ def fig_gap():
     ax.spines["right"].set_visible(False)
     fig.tight_layout(pad=0.2)
     fig.savefig(os.path.join(OUT, "fig3_gap.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(OUT, "fig3_gap.png"), bbox_inches="tight", dpi=300)
     plt.close(fig)
     print("wrote fig3_gap.pdf")
 
