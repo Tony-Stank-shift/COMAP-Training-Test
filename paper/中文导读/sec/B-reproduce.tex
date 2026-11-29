@@ -39,7 +39,15 @@
 \end{readnote}
 
 \ywen
-\textbf{结果文件。} \texttt{results/refined\_best.json} 保存表 \ref{tab:main-result} 的那张课表；\texttt{results/stageA\_align.json} 保存骨架；\texttt{results/skeleton\_sweep.json} 保存那 $29$ 个骨架；\texttt{results/stageB\_repair.json} 保存改派情景；\texttt{results/stageC\_general.json} 保存四种结构。
+\textbf{结果文件。}
+（原文是一句话连排；为了排版这里改成条目，内容不变。）
+\begin{itemize}
+\item \texttt{results/refined\_best.json} 保存表 \ref{tab:main-result} 的那张课表；
+\item \texttt{results/stageA\_align.json} 保存骨架；
+\item \texttt{results/skeleton\_sweep.json} 保存那 $29$ 个骨架；
+\item \texttt{results/stageB\_repair.json} 保存改派情景；
+\item \texttt{results/stageC\_general.json} 保存四种结构。
+\end{itemize}
 \begin{readnote}
 \textbf{为什么要把结果存成 \texttt{.json} 而不是直接打印}：因为「数据」和「展示」要分开。图、表都从 \texttt{.json} 生成（\texttt{make\_figures.py} 就是干这个），这样改图不用重跑计算，而且别人可以拿你的数据自己画图核对。
 
@@ -49,17 +57,19 @@
 \ywen
 \textbf{命令。}
 \begin{verbatim}
-python code/verify_bound.py              # lower bound 790
-python code/stageA_align.py              # skeleton
-python code/skeleton_sweep.py 400000 3   # the 29-skeleton sweep
-python code/stageB_repair.py             # repair, 59 scenarios
-python code/stageC_general.py            # parameterised version
-python code/make_figures.py              # the three figures
+python code/verify_bound.py      # lower bound 790
+python code/stageA_align.py      # skeleton
+python code/skeleton_sweep.py 400000 3
+python code/stageB_repair.py     # 59 scenarios
+python code/stageC_general.py    # parameterised
+python code/make_figures.py      # figures
 \end{verbatim}
 \begin{readnote}
+为了排版，命令行里的注释被缩短了（原文第三条的注释是「the 29-skeleton sweep」，第四、五条分别是「repair, 59 scenarios」「parameterised version」）；命令本身逐字照录。
+
 注意 \texttt{skeleton\_sweep.py 400000 3} 那两个参数：大概是「迭代次数上限 $400000$」和「重复 $3$ 次」。这解释了为什么扫描要跑十分钟——每个骨架都要跑一次退火，$29$ 个骨架 $\times$ 几十万次交换。
 
-\textbf{如果想自己试}：这一段命令在 Linux/macOS 下直接可跑，Windows 上把 \texttt{python} 换成 \texttt{python} 或 \texttt{py} 即可。
+\textbf{如果想自己试}：这一段命令在 Linux/macOS 下直接可跑，Windows 上把 \texttt{python} 换成 \texttt{py} 或带完整路径的 \texttt{python.exe} 即可。
 \end{readnote}
 
 \ywen
