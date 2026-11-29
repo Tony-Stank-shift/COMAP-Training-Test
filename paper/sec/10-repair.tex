@@ -31,17 +31,17 @@ when $x$ sat in the block that was going to shrink.
 After a cancellation the minimum number of member-reassignments needed to restore
 canonical capacity is exactly
 \begin{equation}
-D_{\min}=\#\{\,s:\text{the size profile of session }s\text{ changes}\,\},
+K_{\min}=\#\{\,s:\text{the size profile of session }s\text{ changes}\,\},
 \end{equation}
-and $D_{\min}\le7$, each affected session needing exactly one move.
+and $K_{\min}\le7$, each affected session needing exactly one move.
 \end{theorem}
 
 \begin{proof}
 By Lemma~\ref{lem:one-block} each session needs at most one move, obtained by moving
 any member from the over-full to the under-full block. A session whose profile
 already matches needs none, and no scheme can use fewer than zero, so the per-session
-minimum is $0$ or $1$. Summing over the seven sessions gives $D_{\min}$, and since
-there are seven sessions, $D_{\min}\le7$.
+minimum is $0$ or $1$. Summing over the seven sessions gives $K_{\min}$, and since
+there are seven sessions, $K_{\min}\le7$.
 \end{proof}
 
 \subsection{The algorithm}
@@ -83,7 +83,7 @@ member who had cancelled turns up'' returns the board to $29$, whereas ``an unli
 member appears'' grows it to $30$ and changes the canonical profile to $5^6$ in the
 morning and $8,8,7,7$ in the afternoon.
 
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
 \caption{Repair performance by event type. ``Capacity'' counts moves spent restoring
 the size profile, ``crit.~2'' those spent restoring the in-house balance; both are

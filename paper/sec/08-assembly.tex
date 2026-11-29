@@ -14,8 +14,8 @@ which nine go to in-house members, subject to: (a) in each coordinate the in-hou
 multiplicities are $(2,2,2,1,1,1)$; (b) in each session the size-$4$ group holds
 exactly one in-house member, the deviation-minimising choice of
 Assumption~\ref{as:inh}; (c) the internal pairs induced by coordinates $1,2,3$ form
-three edge-disjoint $3$-matchings; (d) the remaining $27$ in-house edges decompose
-into four copies of $K_3\cup3K_2$. Conditions (a)--(b) make the morning valid;
+three edge-disjoint $3$-matchings; (d) the remaining $27$ split into four copies of
+$K_3\cup3K_2$ and the $3$ pairs that never meet. Conditions (a)--(b) make the morning valid;
 (c)--(d) realise Theorem~\ref{thm:ih}. The output is a complete skeleton.
 \item \textbf{Afternoon assignment.} With the skeleton fixed, assign the $20$
 externals to the four groups of each afternoon session; the in-house content of each
@@ -37,8 +37,8 @@ For step 3 the incremental change is the whole point. Exchanging externals $e,f$
 between groups $A,B$ in one session alters exactly the pairs $\{e,x\}$, $\{f,x\}$ with
 $x\in(A\cup B)\setminus\{e,f\}$. Since an afternoon group holds at most eight
 members, the count is $2(|A|-1)+2(|B|-1)+1\le29$, so an exchange costs
-$O(1)$ and tens of millions are affordable under a geometric schedule from
-$\theta_0=1.2$ to $0.02$ with several restarts~\cite{kirkpatrick1983}.
+$O(1)$ and tens of millions are affordable under a geometric cooling schedule from
+$1.2$ to $0.02$ with several restarts~\cite{kirkpatrick1983}.
 
 \begin{remark}[What we deliberately do not do]
 \label{rem:solver}

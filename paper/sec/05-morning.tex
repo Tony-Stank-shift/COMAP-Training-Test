@@ -19,8 +19,9 @@ It is tempting to read Criterion~1 as a \emph{pairwise} condition, ``no two memb
 meet the same officer twice'', which would force minimum distance $2$. But the
 criterion is stated per member: it is $m$ who must not meet officer $o$ twice.
 Members $i$ and $j$ may both meet officer $o$, in the same session or in different
-ones. Conflating the two readings gives an instance that is infeasible for the wrong
-reason; it is the most natural modelling error in this problem.
+ones. The two readings are not equivalent: the pairwise one is strictly stronger, and
+imposing it as a constraint would exclude schedules the problem permits. Conflating
+them is the most natural modelling error in this problem.
 \end{remark}
 
 \subsection{The governing Latin square}
@@ -100,4 +101,5 @@ $a^{\mathrm{am}}\le1$ for free. The bound of Section~\ref{sec:bound} does not us
 this property (Remark~\ref{rem:notuse}), so nothing there depends on the difference.
 \end{remark}
 
-The morning layer is fixed; the same skeleton must also carry the in-house structure.
+The morning layer is fixed once the codewords are chosen; that same choice must also
+carry the in-house structure.

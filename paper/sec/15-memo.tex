@@ -12,7 +12,7 @@
 \medskip
 
 \noindent
-This memo summarises the plan in one page; the technical report that follows
+This memo summarises the plan in one page; the technical report that precedes it
 documents how it was produced and how far it can be trusted.
 
 \paragraph{1. Adopt the schedule in Appendix A.}
@@ -36,7 +36,7 @@ A single cancellation changes the size of exactly one group in each session, so
 restoring the group sizes costs exactly one reassignment per affected session ---
 between two and five in our tests, never more than seven. The same routine also
 restores the proportional balance, which the raw cancellation disturbs in about one
-case in five. It runs in under a millisecond, so the binding constraint is the time
+case in five. It runs in under a millisecond typically, so the binding constraint is the time
 it takes to reach the secretary, not the computation.
 
 \paragraph{What we cannot promise.}

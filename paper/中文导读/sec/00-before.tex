@@ -1,0 +1,106 @@
+\section*{读前须知}
+\addcontentsline{toc}{section}{读前须知}
+\markboth{读前须知}{读前须知}
+\label{sec:before}
+
+\noindent
+这一节讲三件事：这道题到底在问什么；全文的骨架长什么样；你需要带什么基础进来、哪些地方看不懂可以放心跳过。
+
+\subsection*{一、这道题在问什么}
+
+公司开一天董事会，一共 29 个人：9 个\textbf{内部}董事（in-house，就是公司自己的高管兼董事）和 20 个\textbf{外部}独立董事。一天排 7 场讨论，每场 45 分钟：
+
+\begin{itemize}
+\item \textbf{上午 3 场}：每场分成 \textbf{6 个组}，每组由 \textbf{1 位高管}（senior officer）主持。高管一共 6 位，所以正好一人管一组。
+\item \textbf{下午 4 场}：没有高管在场，每场分成 \textbf{4 个组}。
+\end{itemize}
+
+要求（原文叫 Criterion，本导读译作「判据」）：
+
+\begin{enumerate}
+\item \textbf{判据 1（高管）}：上午三场里，任何一位董事都不能两次遇到同一位高管。
+\item \textbf{判据 2（内部董事均衡）}：任何一组里内部董事的比例都不能明显偏高或偏低。
+\item \textbf{判据 3（重复次数均匀）}：任意两人被分到同一组的次数要尽量少；实在躲不掉的重复，要尽量平均地摊开。
+\end{enumerate}
+
+一句话：把 29 个人反复重新分组 7 次，让「谁跟谁碰过几次」这件事尽量均匀。
+
+\subsection*{二、全文的骨架：三层 + 一个界}
+
+原文标题里的「Three Layers and a Bound」就是骨架本身。理解了这个骨架，全文 25 页就是它的展开。
+
+\begin{center}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.3\linewidth}p{0.42\linewidth}@{}}
+\toprule
+层 & 用什么数学语言 & 负责哪条判据 \\
+\midrule
+上午层 & $q$ 元编码（Latin square 拉丁方阵） & 判据 1：三场遇到的三位高管互不相同 \\
+内部层 & 图分解（$K_9$ 挖掉一个 3-匹配） & 判据 2：9 位内部董事的内部配对怎么摆 \\
+下午层 & 残余的整数分配 + 一个计数障碍 & 判据 3：剩下的重复只能落在下午 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+「一个界」指的是全文的主定理
+\[
+790\;\le\;\SSM\;\le\;846 .
+\]
+右边 $846$ 是他们\textbf{造出来}的一张课表（构造，上界）；左边 $790$ 是\textbf{证出来}的（下界，定理）。$\SSM$ 是「所有两两同组次数的平方和」，第 \ref{sec:bound} 节会讲它为什么能衡量「重复是否均匀」。$790$ 到 $846$ 之间还有 $56$ 的空隙，原文老老实实说：这个空隙没关上，$846$ 不是最优，只是目前找到的最好。
+
+这篇论文最值得学的地方不是 $846$，而是\textbf{它把「我没证明最优」这件事写清楚了}：一个能算出数的程序给出的是猜测，一个能被别人拿计算器复核的界才是结论。原文结尾那句话——「一个无法被检验的课表只是一个建议；一个有一个已证明端点的区间才算结果」——就是全文的态度。
+
+\subsection*{三、你需要带什么基础进来}
+
+\begin{itemize}
+\item \textbf{已经在学的就够}：求和号 $\sum$、不等式、取整 $\lfloor x\rfloor$、初等概率里的「平均」。
+\item \textbf{一个组合数记号}：$\binom{n}{2}=\dfrac{n(n-1)}{2}$ 是「从 $n$ 个东西里挑 2 个」的方法数，也就是「$n$ 个人能配出多少对」。比如 $\binom{29}{2}=406$ 就是 29 个人一共有 406 对。
+\item \textbf{一个凸性事实}：固定总和、要求平方和最小，就要把数摊得越平越好。例如 $4+4=8$ 的平方和是 $16+16=32$，而 $3+5=8$ 的平方和是 $9+25=34$。全文的下界就是反复用这一件事。
+\item \textbf{没学过也不用怕的}：拉丁方阵、图论里的 $K_n$ 与匹配、Hamming 距离、Singleton 界——这些原文都当成常识直接用，本导读会在它们\textbf{第一次出现的地方}当场补课，你跟着读就行，不需要提前预习。
+\end{itemize}
+
+\subsection*{四、看不懂某段怎么办}
+
+\begin{itemize}
+\item 每节开头都有\textbf{【本节导读】}，先读它，知道这一节要解决什么问题再往下看。
+\item 【读懂这里】里如果出现你暂时不关心的技术细节，可以先只记住它的\textbf{结论句}（通常在第一句或最后一句），细节等第二遍再看。
+\item 第 \ref{sec:assembly} 节（装配与搜索）和第 \ref{sec:sensitivity} 节（敏感性与稳健性）里有大量实验数字，它们的作用是\textbf{支撑}结论，不是主线推理。第一遍读可以只读每段的第一句。
+\item 附录 A 是完整课表与核对清单，附录 B 是复现脚本清单；想动手核对数字的时候再翻。
+\end{itemize}
+
+\subsection*{五、本导读与英文原文的对应关系}
+
+原文共 15 节正文 + 2 个附录 + 1 页摘要（Summary Sheet）。本导读逐节对应，编号也保持一致（导读里多出来的「读前须知」与「摘要页」是原文没有单独成节的部分）。
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+原文 & 本导读 \\
+\midrule
+Summary Sheet（第 1 页） & 摘要页 \\
+\S1 Introduction & 第 \ref{sec:intro} 节 引言 \\
+\S2 Problem Restatement, Notation and Assumptions & 第 \ref{sec:restate} 节 问题重述、记号与假设 \\
+\S3 The Meeting Multigraph & 第 \ref{sec:graph} 节 会面多重图 \\
+\S4 A Lower Bound: Three Pools and Even Spreading & 第 \ref{sec:bound} 节 下界：三个池与均匀摊开 \\
+\S5 Criterion 1: The Morning Groups as a $q$-ary Code & 第 \ref{sec:morning} 节 判据 1：上午分组即 $q$ 元码 \\
+\S6 Criterion 2: The In-House Balance as a Graph Decomposition & 第 \ref{sec:inhouse} 节 判据 2：内部均衡即图分解 \\
+\S7 Criterion 3: The Afternoon Obstruction and the Residual Assignment & 第 \ref{sec:afternoon} 节 判据 3：下午的障碍与残余分配 \\
+\S8 Assembly and Search & 第 \ref{sec:assembly} 节 装配与搜索 \\
+\S9 Quality Assessment & 第 \ref{sec:quality} 节 质量评估 \\
+\S10 A One-Hour Repair Algorithm & 第 \ref{sec:repair} 节 一小时内可用的改派算法 \\
+\S11 Generalisation to Other Participation Levels & 第 \ref{sec:general} 节 向其他出席规模的推广 \\
+\S12 Sensitivity and Robustness & 第 \ref{sec:sensitivity} 节 敏感性与稳健性 \\
+\S13 Model Evaluation & 第 \ref{sec:evaluation} 节 模型评价 \\
+\S14 Conclusion & 第 \ref{sec:conclusion} 节 结论 \\
+\S15 Memo to the Board & 第 \ref{sec:memo} 节 致董事会的备忘录 \\
+Appendix A Verification Checklist and the Complete Schedule & 附录 \ref{app:schedule} 核对清单与完整课表 \\
+Appendix B Reproduction Package & 附录 \ref{app:reproduce} 复现包 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{readnote}
+这张对照表建议你先扫一眼，因为原文的节标题里藏着论证顺序：\S3 先建一个统一的图论语言，\S4 在这个语言里证下界，\S5--\S7 一层一层造对象，\S8--\S9 把三层拼起来并量化差距，\S10--\S11 处理「计划赶不上变化」，\S12 回来检查「这个界牢不牢」，\S13--\S14 自我批评与收尾。
+
+换句话说：先把「能证明的部分」做干净（\S4），再去造「能满足要求的东西」（\S5--\S7），最后诚实地量出两者之间还差多少（\S9）。这个顺序本身就是一篇建模论文该有的结构，比具体结论更值得抄。
+\end{readnote}

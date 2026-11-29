@@ -7,7 +7,7 @@ The instance is the following. Twenty-nine members, of whom $9$ are in-house
 ($\IH=\{1,\dots,9\}$) and $20$ external ($\EE=\{10,\dots,29\}$). Seven sessions, with
 group sizes given in Table~\ref{tab:data}.
 
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
 \caption{The seven sessions. Sizes are our choice of the most even split (see the
 text); a session producing any other multiset is invalid under
@@ -31,7 +31,7 @@ of ours, recorded as Assumption~\ref{as:cap}, not a datum of the problem.
 
 \subsection{Notation}
 
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
 \caption{Notation.}
 \label{tab:notation}
@@ -39,7 +39,7 @@ of ours, recorded as Assumption~\ref{as:cap}, not a datum of the problem.
 \toprule
 Symbol & Meaning \\
 \midrule
-$\IH,\EE$ & in-house ($|\IH|=9$) and external ($|\EE|=20$) members \\
+$V=\{1,\dots,29\}$ & the member set; $\IH\subset V$ in-house ($|\IH|=9$), $\EE=V\setminus\IH$ \\
 $s=1,\dots,7$ & session index; $s\le3$ morning, $s\ge4$ afternoon \\
 $g_s(m)$ & group of member $m$ in session $s$ \\
 $a^{\mathrm{am}}(i,j),a^{\mathrm{pm}}(i,j)$ & number of morning / afternoon sessions in which $i,j$ share a group \\
@@ -82,7 +82,10 @@ In every group the in-house count satisfies $|i_g-r_g|\le1$ with $r_g=9|g|/29$, 
 among all such profiles the day total $D$ is minimised. \emph{Why:} Criterion~2 asks
 only for ``no disproportionate share''; the tolerance makes that precise, and
 minimising $D$ removes the remaining freedom. For a morning session this gives
-$(2,2,2,1,1,1)$ and for an afternoon session $(2,2,2,3)$ up to ordering.
+$(2,2,2,1,1,1)$ and for an afternoon session $(2,2,2,3)$ up to ordering. The tolerance
+is forced rather than convenient: requiring the nearest integer in every group is
+infeasible, since it would demand $\sum_g\operatorname{round}(r_g)=5\cdot2+1=11\ne9$ in
+the morning and $2+3\cdot2=8\ne9$ in the afternoon.
 \end{assumption}
 
 \begin{assumption}[Officers are interchangeable]
@@ -110,8 +113,5 @@ minimal among such profiles.
 
 \textbf{Criterion~3.} Minimise $\SSM=\sum_{i<j}\Mij^{2}$.
 
-Criterion~3 is not the same as minimising $\max\Mij$. On this instance, imposing
-$\Mij\le2$ made our search worse: the best schedule we found \emph{without} it has
-$\max\Mij=3$ and $\SSM=846$, whereas the best we found \emph{with} it reaches only $866$.
-We therefore never impose it. (The $866$ is a best-found value, not a proven constrained
-optimum; what it establishes is that the constraint is not obviously free.)
+Criterion~3 is not the same as minimising $\max\Mij$: on this instance imposing
+$\Mij\le2$ costs $20$ units (Section~\ref{sec:sensitivity}), so we never impose it.

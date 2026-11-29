@@ -26,9 +26,8 @@ proven lower bound in all $29$ cancellation scenarios.
 \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
 \item \emph{The gap is not closed.} We have $790\le\mathrm{opt}\le846$, an interval of
 width $56$.
-\\\emph{Possible solution:} formulate the afternoon as a set-partitioning program with
-columns indexed by partitions of the $20$ externals and solve it by column generation;
-the LP bound of that formulation should be far stronger than the direct model's $706$.
+\\\emph{Possible solution:} solve the afternoon by column generation over partitions of
+the $20$ externals; its LP bound should beat the direct model's $706$.
 \item \emph{The skeleton sweep is a sample, not an enumeration.} The constraint program
 was capped at $30$ skeletons and a different sample might contain a better one.
 \\\emph{Possible solution:} extend the sweep to several hundred randomised skeletons,

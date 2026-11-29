@@ -1,0 +1,83 @@
+\section{复现包}
+\label{app:reproduce}
+
+\sectionguide{%
+附录 B 是「怎么自己跑一遍」：脚本清单、结果文件、命令、环境。建模论文里这一节容易被写成一串文件名，但它的真正作用是\textbf{把「我说」变成「你能验」}。注意最后那条「文献说明」——作者主动承认引用没回原文核对，这种坦白反而增加了可信度。}
+
+\ywen
+所有断言都是可复现的。每个脚本都把标准输出强制为 UTF-8，并在全部断言通过时以 $0$ 退出，所以「已复现」的意思是「那条命令以 $0$ 退出」。每个文件名都说明了它建立的是哪条断言。
+\begin{readnote}
+\textbf{「文件名说明它建立哪条断言」}：这是一个很实用的工程习惯——脚本命名不用 \texttt{test1.py}、\texttt{run.py}，而用 \texttt{verify\_bound.py}、\texttt{skeleton\_sweep.py}。这样你只看目录就知道每个脚本干什么。
+
+\textbf{「以 $0$ 退出」}：在 Unix 惯例里，程序正常结束返回 $0$、出错返回非零。所以「退出码 $0$」可以当作「全部断言通过」的机器可判定信号——这比「运行没报错」严格得多，因为断言失败也可以不崩溃，但会返回非零。
+\end{readnote}
+
+\begin{itemize}
+\item \texttt{verify\_bound.py} —— 证明 $\SSM\ge790$；枚举每一个 $(\alpha,\beta)$ 并检查 $t$ 抵消。
+\item \texttt{graph\_view\_probe.py} —— 拉丁方阵的合理性、那 $30$ 个码字、Singleton 障碍、$K_9$ 的分解。
+\item \texttt{stageA\_align.py}、\texttt{stageA\_afternoon.py}、\texttt{stageA\_local\_search.py} —— 骨架选择、下午的约束程序、以及它的退火。
+\item \texttt{skeleton\_sweep.py}、\texttt{refine\_best.py} —— 表 \ref{tab:sweep} 的 $29$ 骨架扫描，以及对最好骨架的深度退火。
+\item \texttt{lower\_bound\_probe.py} —— CP-SAT 对偶界（报告 $706$）。
+\item \texttt{b1\_yield\_audit.py}、\texttt{b2\_lemma\_yield.py} —— \S\ref{sec:sensitivity} 那两个结构加强的精确收益：都是 $0$。
+\item \texttt{diagnose\_846.py}、\texttt{test\_ideal\_condition.py}、\texttt{attack\_846.py} —— 哪些对子停在 $0$ 或 $3$，以及产生 $886$ 的那个强制搜索。
+\item \texttt{stageB\_repair.py} —— 改派算法及其 $59$ 个情景。
+\item \texttt{stageC\_general.py} —— 参数化的界与构造。
+\item \texttt{make\_figures.py} —— 从结果文件重新生成图 \ref{fig:pipeline}--\ref{fig:gap}。
+\end{itemize}
+\begin{readnote}
+这份清单有个隐含的结构，值得点出来：\textbf{每个脚本对应一个可检验的断言}。
+
+\begin{itemize}
+\item 想验「$790$ 对吗」→ 跑 \texttt{verify\_bound.py}；
+\item 想验「拉丁方阵/码字/障碍对吗」→ 跑 \texttt{graph\_view\_probe.py}；
+\item 想验「$846$ 这张课表对吗」→ 跑 \texttt{diagnose\_846.py}（它重算逐对计数）；
+\item 想验「三种加强真的收益 0 吗」→ 跑 \texttt{b1/b2} 两个脚本；
+\item 想验「求解器真的只有 706 吗」→ 跑 \texttt{lower\_bound\_probe.py}。
+\end{itemize}
+
+\textbf{「$(\alpha,\beta)$ 枚举」是什么意思}：\texttt{verify\_bound.py} 不是「重复一遍证明」，而是\textbf{暴力检查} $\alpha\in\{0,1,2,3\}$、$\beta\in\{0,1,2,3,4\}$ 全部 $4\times5=20$ 种组合，逐一确认 $S_{\EE}+S_{\CR}=499$、$t$ 抵消、总和是 $790$。这是用计算机代替手算的枚举——证明负责「为什么」，脚本负责「有没有算错」。
+\end{readnote}
+
+\ywen
+\textbf{结果文件。} \texttt{results/refined\_best.json} 保存表 \ref{tab:main-result} 的那张课表；\texttt{results/stageA\_align.json} 保存骨架；\texttt{results/skeleton\_sweep.json} 保存那 $29$ 个骨架；\texttt{results/stageB\_repair.json} 保存改派情景；\texttt{results/stageC\_general.json} 保存四种结构。
+\begin{readnote}
+\textbf{为什么要把结果存成 \texttt{.json} 而不是直接打印}：因为「数据」和「展示」要分开。图、表都从 \texttt{.json} 生成（\texttt{make\_figures.py} 就是干这个），这样改图不用重跑计算，而且别人可以拿你的数据自己画图核对。
+
+\textbf{这也是科学计算的基本卫生}：\textbf{原始数据 $\to$ 处理脚本 $\to$ 图表}，三段分开、可追溯。任何一段出问题都能定位。
+\end{readnote}
+
+\ywen
+\textbf{命令。}
+\begin{verbatim}
+python code/verify_bound.py              # lower bound 790
+python code/stageA_align.py              # skeleton
+python code/skeleton_sweep.py 400000 3   # the 29-skeleton sweep
+python code/stageB_repair.py             # repair, 59 scenarios
+python code/stageC_general.py            # parameterised version
+python code/make_figures.py              # the three figures
+\end{verbatim}
+\begin{readnote}
+注意 \texttt{skeleton\_sweep.py 400000 3} 那两个参数：大概是「迭代次数上限 $400000$」和「重复 $3$ 次」。这解释了为什么扫描要跑十分钟——每个骨架都要跑一次退火，$29$ 个骨架 $\times$ 几十万次交换。
+
+\textbf{如果想自己试}：这一段命令在 Linux/macOS 下直接可跑，Windows 上把 \texttt{python} 换成 \texttt{python} 或 \texttt{py} 即可。
+\end{readnote}
+
+\ywen
+运行时间主要花在 \texttt{stageA\_afternoon.py} 与 \texttt{lower\_bound\_probe.py}（各几分钟）以及 \texttt{skeleton\_sweep.py}（约十分钟）；其余几秒内结束。环境是 Python $3.12$ 加 OR-Tools $9.15$（\texttt{cp\_sat}）\cite{ortools} 与 Matplotlib；退火是直接实现的。
+\begin{readnote}
+\textbf{「退火是直接实现的」}：意思是没用现成的库（比如 \texttt{simulated\_annealing} 包），而是自己写了循环。为什么？因为要做「针对性优化」——比如「一次交换的增量 $\Delta\SSM$ 要 $O(1)$ 算出」、「移动必须保持判据 1」。通用库给不了这些，自己写反而短。
+
+\textbf{「其余几秒内结束」}：这句在暗示「核心数学的验证很便宜」。$790$ 的验证是秒级，而搜索要十分钟——这又是「证书便宜、搜索昂贵」的一个对照。
+\end{readnote}
+
+\ywen
+\textbf{文献说明。} 那些经典文献 \cite{singleton1964,handbook,macneish1922,kirkman1847,tarry1900,denes,sgp} 是按其陈述的结果引用的，本文没有回原始出处逐一重新核对。
+\begin{readnote}
+这条说明只有一句话，但极其重要——它是一个「引用诚实声明」。
+
+\textbf{它在说什么}：我引用 Singleton 界、Kirkman 问题、Tarry 定理这些经典结果，是按「教科书/综述里的转述」引的，没有把 1964 年那篇原文调出来逐字核对。
+
+\textbf{为什么必须说}：因为「引用」在学术上有两层含义——「我用了这个结果」和「我核实过这个结果」。很多论文把两层混在一起，出了错就是硬伤。主动声明「只做了第一层」，是负责任的做法。
+
+\textbf{一个对照}：如果一篇论文声称「所有引用均经原文核实」，但实际没做，一旦被查出来就是诚信问题。而像这样声明「未回原文核对」，即使引文有小出入，也只是能力问题。这个差别，就是学术规范的意义。
+\end{readnote}

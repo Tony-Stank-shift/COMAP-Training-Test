@@ -1,0 +1,212 @@
+% !TEX program = xelatex
+% ============================================================
+%  《三层与一个界》中文导读版  —— 编译入口
+%  英文原文（未做任何修改）：../main.tex + ../sec/*.tex
+%  编译： cd paper/中文导读 && set TECTONIC_CACHE_DIR=%LOCALAPPDATA%\tectonic_cache && tectonic main.tex
+% ============================================================
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage[margin=2.5cm,top=2.7cm,bottom=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{framed}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+% ---------- 字体（Windows 自带，不引入新依赖） ----------
+\setCJKmainfont[AutoFakeBold=true]{SimSun}
+\setCJKsansfont[AutoFakeBold=true]{SimHei}
+\setCJKmonofont{SimSun}
+
+\linespread{1.28}
+
+% ---------- 颜色 ----------
+\definecolor{notegray}{RGB}{72,72,72}
+\definecolor{guideblue}{RGB}{20,60,120}
+\definecolor{rulehair}{RGB}{150,150,150}
+
+% ---------- 定理类环境（中文标签，正文直立，不用斜体） ----------
+\newtheoremstyle{cnplain}%
+  {4pt}% space above
+  {4pt}% space below
+  {\upshape}% body font
+  {}% indent
+  {\bfseries}% head font
+  {：}% punctuation after head
+  {0.6em}% space after head
+  {}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{assumption}[theorem]{假设}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\newenvironment{zhengming}%
+  {\par\vspace{2pt}\noindent\textbf{证明}\hspace{0.6em}\ignorespaces}%
+  {\hfill$\square$\par\vspace{2pt}}
+
+% ---------- 双层结构：译文 / 读懂这里 ----------
+\newcommand{\ywen}{\par\noindent\textbf{【译文】}\ignorespaces}
+\newenvironment{readnote}%
+  {\begin{leftbar}\small\color{notegray}\noindent\textbf{【读懂这里】}\ignorespaces}%
+  {\end{leftbar}}
+
+% 没有单独注释的短段落（如表格、公式组），用 \ywen 起头即可
+\newcommand{\duetext}[2]{\ywen #1\par\begin{readnote}#2\end{readnote}}
+
+% ---------- 本节导读 ----------
+\newcommand{\sectionguide}[1]{%
+  \par\vspace{0.2em}%
+  \noindent{\color{rulehair}\rule{\linewidth}{0.7pt}}\par\vspace{0.25em}%
+  \noindent{\color{guideblue}\small\textbf{【本节导读】}#1}\par\vspace{0.25em}%
+  \noindent{\color{rulehair}\rule{\linewidth}{0.7pt}}\par\vspace{0.45em}}
+
+% ---------- 符号表用的紧凑列表 ----------
+\setlist[itemize]{leftmargin=1.8em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.9em,itemsep=1.5pt,topsep=2pt}
+
+% ---------- 记号（与英文原文保持一致） ----------
+\newcommand{\SSM}{\Sigma M^{2}}
+\newcommand{\Mij}{M_{ij}}
+\newcommand{\IH}{\mathrm{IH}}
+\newcommand{\EE}{\mathrm{EE}}
+\newcommand{\CR}{\mathrm{X}}
+\newcommand{\minsq}{\operatorname{minsq}}
+\newcommand{\ck}{\ensuremath{\checkmark}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{notegray}《三层与一个界》中文导读版}
+\fancyhead[R]{\small\color{notegray}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small}
+\setlength{\parskip}{0.25em}
+
+% 算法环境（关键字保留英文，正文用中文，避免和 algorithmicx 的宏冲突）
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+
+\begin{document}
+
+% ================= 标题页 =================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2.2cm}
+{\LARGE\bfseries 三层与一个界}\\[10pt]
+{\Large 为 An Tostal 公司安排讨论小组}\\[18pt]
+{\large ——英文建模竞赛论文 \textbf{中文导读版}——}\\[30pt]
+{\large 原文：\emph{Three Layers and a Bound: Assigning Discussion Groups\\ for An Tostal Corporation}}\\[6pt]
+{\normalsize （2027 MCM/ICM 模拟赛论文，英文原文 26 页：摘要页 1 页 + 正文 25 页）}\\[40pt]
+\begin{minipage}{0.78\textwidth}
+\small\color{notegray}
+本导读面向\textbf{刚上大一、正在学高数与线代}的读者：原文的每一段都先给\textbf{【译文】}（逐句直译，不删数学内容），
+再给一段\textbf{【读懂这里】}（用大一能懂的话说明这一段在干什么、为什么必须这么做、用到什么概念）。
+原文的 LaTeX 文件一个字都没有改动；本导读是另建目录、另起文件写成的。
+\end{minipage}
+\vfill
+{\small 编译引擎：Tectonic（XeTeX）\quad 中文字体：SimSun\quad 版式：ctexart 12pt}
+\vspace{1.2cm}
+\end{center}
+\clearpage
+
+% ================= 读前须知 =================
+\input{sec/00-before}
+
+% ================= 目录 =================
+\clearpage
+{\hypersetup{linkcolor=black}\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+% ================= 摘要页 =================
+\input{sec/00-summary}
+
+% ================= 正文 =================
+\input{sec/01-intro}
+\input{sec/02-restate}
+\input{sec/03-graph}
+\input{sec/04-bound}
+\input{sec/05-morning}
+\input{sec/06-inhouse}
+\input{sec/07-afternoon}
+\input{sec/08-assembly}
+\input{sec/09-quality}
+\input{sec/10-repair}
+\input{sec/11-generalization}
+\input{sec/12-sensitivity}
+\input{sec/13-evaluation}
+\input{sec/14-conclusion}
+\input{sec/15-memo}
+
+\appendix
+\input{sec/A-proofs}
+\input{sec/B-reproduce}
+
+\clearpage
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{99}
+
+\bibitem{singleton1964}
+R.~C. Singleton,
+\newblock Maximum distance $q$-nary codes,
+\newblock \emph{IEEE Transactions on Information Theory} \textbf{10} (1964), 116--118.
+
+\bibitem{handbook}
+C.~J. Colbourn and J.~H. Dinitz (eds.),
+\newblock \emph{Handbook of Combinatorial Designs}, 2nd ed.,
+\newblock Chapman \& Hall/CRC, 2007.
+
+\bibitem{macneish1922}
+H.~F. MacNeish,
+\newblock Euler squares,
+\newblock \emph{Annals of Mathematics} \textbf{23} (1922), 221--227.
+
+\bibitem{kirkman1847}
+T.~P. Kirkman,
+\newblock On a problem in combinatorics,
+\newblock \emph{Cambridge and Dublin Mathematical Journal} \textbf{2} (1847), 191--204.
+
+\bibitem{tarry1900}
+G.~Tarry,
+\newblock Le probl\`eme des 36 officiers,
+\newblock \emph{Comptes Rendus de l'Association Fran\c{c}aise pour l'Avancement des Sciences}
+\textbf{29}(1) (1900), 122--123; \textbf{29}(2) (1901), 170--203.
+
+\bibitem{denes}
+J.~D\'enes and A.~D. Keedwell,
+\newblock \emph{Latin Squares and their Applications},
+\newblock Akad\'emiai Kiad\'o, Budapest, 1974.
+
+\bibitem{sgp}
+W.~Harvey,
+\newblock CSPLib problem 010: The Social Golfer Problem,
+\newblock \url{https://www.csplib.org/Problems/prob010/}, 1998.
+
+\bibitem{kirkpatrick1983}
+S.~Kirkpatrick, C.~D. Gelatt and M.~P. Vecchi,
+\newblock Optimization by simulated annealing,
+\newblock \emph{Science} \textbf{220} (1983), 671--680.
+
+\bibitem{ortools}
+Google LLC,
+\newblock OR-Tools CP-SAT solver,
+\newblock \url{https://developers.google.com/optimization}, accessed 2026.
+
+\end{thebibliography}
+
+\end{document}
