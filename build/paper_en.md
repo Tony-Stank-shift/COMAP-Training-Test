@@ -3,7 +3,7 @@ SUBTITLE: Assigning Discussion Groups for An Tostal Corporation
 
 **Abstract:**
 
-The An Tostal Corporation convenes twenty-nine board members --- nine in-house and twenty external --- for seven 45-minute discussion sessions in one day: three morning sessions split into six groups, each led by a senior officer, and four afternoon sessions with no officer present. We must seat everybody so that no member meets the same officer twice in the morning (Criterion 1), no group carries a disproportionate number of in-house members (Criterion 2), and repeated co-membership is at once as rare and as evenly spread as possible (Criterion 3).
+The An Tostal Corporation convenes twenty-nine board members — nine in-house and twenty external — for seven 45-minute discussion sessions in one day: three morning sessions split into six groups, each led by a senior officer, and four afternoon sessions with no officer present. We must seat everybody so that no member meets the same officer twice in the morning (Criterion 1), no group carries a disproportionate number of in-house members (Criterion 2), and repeated co-membership is at once as rare and as evenly spread as possible (Criterion 3).
 
 We show that this is not a scheduling problem with a large search space but a three-layer algebraic object, and that this is what makes the answer certifiable rather than merely plausible. Writing ΣM² for the sum of squared repeat co-memberships over all 406 pairs, our central result is 790 ≤ ΣM² ≤ 846: the upper end is a schedule we construct, the lower end is a theorem.
 
@@ -25,15 +25,15 @@ PAGEBREAK
 
 ## 1.1 The Situation
 
-The An Tostal Corporation brings its board of directors together for a single day of discussion. There are twenty-nine members: nine are in-house (company officers sitting on the board) and twenty are external (independent directors). The day contains seven 45-minute sessions. The three morning sessions have a senior officer in each discussion group --- six officers in all, so six groups --- and the four afternoon sessions have no officers, so four groups. Every group must contain at least one in-house director, and the corporation has asked the following.
+The An Tostal Corporation brings its board of directors together for a single day of discussion. There are twenty-nine members: nine are in-house (company officers sitting on the board) and twenty are external (independent directors). The day contains seven 45-minute sessions. The three morning sessions have a senior officer in each discussion group — six officers in all, so six groups — and the four afternoon sessions have no officers, so four groups. Every group must contain at least one in-house director, and the corporation has asked the following.
 
 1) Criterion 1 (officers). No member may meet the same senior officer twice in the morning.
 
 2) Criterion 2 (in-house balance). No group should carry a disproportionate share of the in-house directors.
 
-3) Criterion 3 (even repetition). Repeated co-membership should be as uncommon as possible --- and, where unavoidable, spread as evenly as possible.
+3) Criterion 3 (even repetition). Repeated co-membership should be as uncommon as possible — and, where unavoidable, spread as evenly as possible.
 
-The instance is small enough to state in one line and large enough that the naive reading of "evenly spread" is already impossible: there are 406 pairs of members but the seven sessions create 532 co-membership incidences, so the average pair meets 532/406 = 1.3103… times, which is not an integer. A perfectly balanced schedule, in which every pair met either 1 or 2 times, would need exactly 126 pairs at 2 and 280 at 1. We prove that ΣM² ≥ 790 and that 790 could only be reached by a schedule with 129 pairs at 2, 274 at 1 and 3 at 0; whether such a schedule exists we leave open, and our best construction reaches 846.
+The instance is small enough to state in one line and large enough that the naive reading of “evenly spread” is already impossible: there are 406 pairs of members but the seven sessions create 532 co-membership incidences, so the average pair meets 532/406 = 1.3103… times, which is not an integer. A perfectly balanced schedule, in which every pair met either 1 or 2 times, would need exactly 126 pairs at 2 and 280 at 1. We prove that ΣM² ≥ 790 and that 790 could only be reached by a schedule with 129 pairs at 2, 274 at 1 and 3 at 0; whether such a schedule exists we leave open, and our best construction reaches 846.
 
 ## 1.2 Why This Is Not a Scheduling Problem
 
@@ -41,7 +41,7 @@ A first instinct is to treat the task as a search over schedules, and to reach f
 
 ## 1.3 Relation to Previous Work
 
-The underlying object is the social golfer problem, a standard benchmark: schedule g groups of p golfers over w weeks with no pair meeting twice. The classical constructions are resolvable designs and transversal designs, descending from Kirkman's schoolgirl problem; the nonexistence of an orthogonal array for order 6 is the reason our Latin square must be chosen with care. The Singleton bound supplies the afternoon obstruction. Our problem differs from the standard benchmark in three ways that matter: the number of groups changes between morning and afternoon, membership is (2,2,2,1,1,1)-constrained rather than free, and repetition is permitted but priced.
+The underlying object is the social golfer problem, a standard benchmark: schedule g groups of p golfers over w weeks with no pair meeting twice. The classical constructions are resolvable designs and transversal designs, descending from Kirkman’s schoolgirl problem; the nonexistence of an orthogonal array for order 6 is the reason our Latin square must be chosen with care. The Singleton bound supplies the afternoon obstruction. Our problem differs from the standard benchmark in three ways that matter: the number of groups changes between morning and afternoon, membership is (2,2,2,1,1,1)-constrained rather than free, and repetition is permitted but priced.
 
 ## 1.4 Our Work
 
@@ -59,7 +59,6 @@ The underlying object is the social golfer problem, a standard benchmark: schedu
 
 The rest of the paper follows the competition template: Section II restates the problem and fixes notation and assumptions; Section III develops the three models (the bound, the construction, the repair) and analyses each; Section IV draws conclusions; Section V lists future work; the appendices carry the verification checklist, the complete schedule, the reproduction package, and a one-page memo to the board.
 
-PAGEBREAK
 
 # II. The Description of the Problem
 
@@ -98,7 +97,7 @@ whose per-session values are 2.6897 (morning) and 1.0345 (afternoon).
 
 Assumption 1 (Fixed capacities). Group sizes are exactly those of Table 1. Why: the problem states the number of groups and a day of 45-minute sessions; an uneven split would waste capacity and is not what the corporation asked for. If relaxed, the pool totals of Section 3.1 are no longer pinned and the bound changes.
 
-Assumption 2 (In-house tolerance). In every group the in-house count satisfies |i_{g} − r_{g}| ≤ 1 with r_{g} = 9|g|/29, and among all such profiles the day total D is minimised. Why: Criterion 2 asks only for "no disproportionate share"; the tolerance makes that precise, and minimising D removes the remaining freedom. For a morning session this gives (2,2,2,1,1,1) and for an afternoon session (2,2,2,3) up to ordering. The tolerance is forced rather than convenient: requiring the nearest integer in every group is infeasible, since it would demand Σ round(r_{g}) = 5×2 + 1 = 11 ≠ 9 in the morning and 2 + 3×2 = 8 ≠ 9 in the afternoon.
+Assumption 2 (In-house tolerance). In every group the in-house count satisfies |i_{g} − r_{g}| ≤ 1 with r_{g} = 9|g|/29, and among all such profiles the day total D is minimised. Why: Criterion 2 asks only for “no disproportionate share”; the tolerance makes that precise, and minimising D removes the remaining freedom. For a morning session this gives (2,2,2,1,1,1) and for an afternoon session (2,2,2,3) up to ordering. The tolerance is forced rather than convenient: requiring the nearest integer in every group is infeasible, since it would demand Σ round(r_{g}) = 5×2 + 1 = 11 ≠ 9 in the morning and 2 + 3×2 = 8 ≠ 9 in the afternoon.
 
 Assumption 3 (Officers are interchangeable). The six senior officers are indistinguishable except by which group they chair, so without loss of generality officer o chairs group o in every morning session. Why: relabelling officers is a bijection on schedules and preserves all three criteria, so this costs nothing.
 
@@ -120,7 +119,6 @@ TABLE: Table 2: Notation.
 | q | alphabet size in the code view of Section 3.2 |
 | t | free pool parameter of Lemma 1 |
 
-PAGEBREAK
 
 # III. Models
 
@@ -177,7 +175,7 @@ Corollary 1 (The shape of a schedule attaining the bound). If ΣM² = 790 is att
 
 The three minsq evaluations are equalities only when each pool is spread exactly evenly. The in-house pool has 33 incidences over 36 pairs, forcing 33 at 1 and 3 at 0; the other two pools contribute 42+t and 87−t pairs at 2 and the rest at 1. Summing gives 3 at 0, 274 at 1 and 129 at 2; the totals 406 and 532 check out.
 
-Why the relaxation 784 is unattainable. A perfectly balanced schedule has 126 pairs at 2 and none at 0. But Corollary 1 requires exactly 3 pairs at 0 --- necessarily in-house --- and 129 at 2. The three in-house zeros are forced by a count: the nine in-house members generate at most 33 internal incidences while C(9,2) = 36 in-house pairs exist, so three of them never meet. Each lost incidence must be compensated elsewhere, which is what pushes the number of double meetings from 126 to 129, and costs exactly +6.
+Why the relaxation 784 is unattainable. A perfectly balanced schedule has 126 pairs at 2 and none at 0. But Corollary 1 requires exactly 3 pairs at 0 — necessarily in-house — and 129 at 2. The three in-house zeros are forced by a count: the nine in-house members generate at most 33 internal incidences while C(9,2) = 36 in-house pairs exist, so three of them never meet. Each lost incidence must be compensated elsewhere, which is what pushes the number of double meetings from 126 to 129, and costs exactly +6.
 
 $$ 126\cdot 4+280\cdot 1=784 \qquad\text{but}\qquad 129\cdot 4+274\cdot 1+3\cdot 0=790 $$ (7)
 
@@ -225,7 +223,7 @@ Proof. First coordinate: symbol x appears once for each y ≠ x, i.e. five times
 
 The profile {5,5,5,5,5,4} is exactly the capacity profile of a morning session, with the symbol of multiplicity 4 naming the small group. So the 30 codewords supply exactly those capacities, and our construction uses 29 of them.
 
-Layer 2: the in-house members are a graph decomposition. Nine members of twenty-nine are in-house, and Assumption 2 controls how many sit in each group. Their internal co-memberships are almost fixed: Lemma 1 pins the total at 33 against C(9,2) = 36 available pairs, so at least three in-house pairs never meet. Fix a morning session: the in-house counts are (2,2,2,1,1,1), so the session contributes exactly 3 incidences, supported on three disjoint pairs --- a matching of size 3. Three sessions give three matchings. Fix an afternoon session: the counts are (3,2,2,2), so the session contributes 6 incidences and is structurally a K₃ plus three independent edges --- a copy of K₃ ∪ 3K₂. Four sessions give four such blocks, 24 incidences in all.
+Layer 2: the in-house members are a graph decomposition. Nine members of twenty-nine are in-house, and Assumption 2 controls how many sit in each group. Their internal co-memberships are almost fixed: Lemma 1 pins the total at 33 against C(9,2) = 36 available pairs, so at least three in-house pairs never meet. Fix a morning session: the in-house counts are (2,2,2,1,1,1), so the session contributes exactly 3 incidences, supported on three disjoint pairs — a matching of size 3. Three sessions give three matchings. Fix an afternoon session: the counts are (3,2,2,2), so the session contributes 6 incidences and is structurally a K₃ plus three independent edges — a copy of K₃ ∪ 3K₂. Four sessions give four such blocks, 24 incidences in all.
 
 Theorem 2 (In-house layering, as realised by our construction). In any schedule satisfying Assumptions 1 and 2 the in-house layer carries exactly 33 incidences, three per morning session and six per afternoon session. In our construction these fall on 33 distinct pairs, so the layer is a decomposition of K₉ minus a matching of size 3 into
 
@@ -248,7 +246,7 @@ Proposition 1 (Singleton obstruction). In every valid schedule some pair shares 
 
 Proof. Suppose every pair agreed in at most one of the four coordinates. Then the words would be a code of length 4 over an alphabet of size 4 with minimum distance at least 3, and the Singleton bound would give A₄(4,3) ≤ 4^{4−3+1} = 16 < 29, contradicting the 29 members. □
 
-The bound is attained structurally --- 16 codewords is the size of a [4,2,3]₄ MDS code --- so the obstruction is sharp rather than an artefact of a weak estimate. A counting reading: the afternoon has 364 slots and there are 406 pairs, so an assignment with no repeat could serve at most 364 pairs and would leave at least 42 unmet. Those 42 would each have to be covered by the morning at most once, which the morning can always arrange, so the count alone yields no contradiction; what it does show is that the afternoon cannot spread itself thin, and Proposition 1 is the sharp statement of that.
+The bound is attained structurally — 16 codewords is the size of a [4,2,3]₄ MDS code — so the obstruction is sharp rather than an artefact of a weak estimate. A counting reading: the afternoon has 364 slots and there are 406 pairs, so an assignment with no repeat could serve at most 364 pairs and would leave at least 42 unmet. Those 42 would each have to be covered by the morning at most once, which the morning can always arrange, so the count alone yields no contradiction; what it does show is that the afternoon cannot spread itself thin, and Proposition 1 is the sharp statement of that.
 
 Lemma 4 (Common-refinement bound). For every afternoon assignment satisfying Assumption 2, Σ_{p∈E} C(a_{p},2) ≥ 24, where a_{p} is the number of afternoon sessions in which the external pair p is co-grouped.
 
@@ -256,7 +254,7 @@ Proof. Fix two afternoon sessions. The common refinement of their external parti
 
 Corollary 2. At least 42 external pairs never meet in the afternoon.
 
-Once the morning code and the in-house skeleton are fixed, what remains is: assign each of the 20 externals to one of four afternoon groups in each of the four sessions, so that every group receives exactly 5 externals, the in-house counts of Assumption 2 are respected, and ΣM² is minimised. This is small --- 80 decision variables --- but its objective couples all 406 pairs, and a single session already has 20!/(5!⁴ 4!) ≈ 4.9×10⁸ feasible partitions, so the full product is about 5.7×10³⁴.
+Once the morning code and the in-house skeleton are fixed, what remains is: assign each of the 20 externals to one of four afternoon groups in each of the four sessions, so that every group receives exactly 5 externals, the in-house counts of Assumption 2 are respected, and ΣM² is minimised. This is small — 80 decision variables — but its objective couples all 406 pairs, and a single session already has 20!/(5!⁴ 4!) ≈ 4.9×10⁸ feasible partitions, so the full product is about 5.7×10³⁴.
 
 ### Solution and Result
 
@@ -264,7 +262,7 @@ The three layers are not independent: a choice of codewords and of in-house memb
 
 1) Skeleton selection. Choose which 29 of the 30 codewords are used and which nine go to in-house members, subject to: (a) in each coordinate the in-house multiplicities are (2,2,2,1,1,1); (b) in each session the size-4 group holds exactly one in-house member; (c) the internal pairs induced by coordinates 1,2,3 form three edge-disjoint 3-matchings; (d) the remaining 27 split into four copies of K₃ ∪ 3K₂ and the 3 pairs that never meet. Conditions (a)–(b) make the morning valid; (c)–(d) realise Theorem 2. The output is a complete skeleton.
 
-2) Afternoon assignment. With the skeleton fixed, assign the 20 externals to the four groups of each afternoon session; the in-house content of each group is already determined, so an external's choice determines exactly which in-house members they meet.
+2) Afternoon assignment. With the skeleton fixed, assign the 20 externals to the four groups of each afternoon session; the in-house content of each group is already determined, so an external’s choice determines exactly which in-house members they meet.
 
 3) Local improvement. Anneal the afternoon assignment using the exact incremental ΔΣM² of one exchange. All groups hold five externals, so an exchange never changes a capacity.
 
@@ -272,7 +270,7 @@ Step 1 is a feasibility problem with awkward side constraints and we solve it wi
 
 For step 3 the incremental change is the whole point. Exchanging externals e, f between groups A, B in one session alters exactly the pairs {e,x}, {f,x} with x ∈ (A ∪ B) ∖ {e,f}. Since an afternoon group holds at most eight members, the count is 2(|A|−1) + 2(|B|−1) + 1 ≤ 29, so an exchange costs O(1) and tens of millions are affordable under a geometric cooling schedule from 1.2 to 0.02 with several restarts.
 
-Remark (what we deliberately do not do). Modelling the whole instance as one integer program does not work. With ΣM² linearised as 2N₂ + 6N₃ + 12N₄ + 20N₅ (using ΣM_{ij} = 532), the CP-SAT solver gave only ΣM² = 876 after 600 seconds with eight workers --- worse than annealing from a good skeleton --- and a 900-second run produced an LP-based dual bound equivalent to ΣM² ≥ 706, far weaker than the combinatorial 790. The structure, not the solver, is what makes this instance tractable.
+Remark (what we deliberately do not do). Modelling the whole instance as one integer program does not work. With ΣM² linearised as 2N₂ + 6N₃ + 12N₄ + 20N₅ (using ΣM_{ij} = 532), the CP-SAT solver gave only ΣM² = 876 after 600 seconds with eight workers — worse than annealing from a good skeleton — and a 900-second run produced an LP-based dual bound equivalent to ΣM² ≥ 706, far weaker than the combinatorial 790. The structure, not the solver, is what makes this instance tractable.
 
 ### Analysis of the Result
 
@@ -296,15 +294,15 @@ TABLE: Table 7: Pool decomposition of the best schedule.
 
 FIG: paper/figs/fig3_gap.png | Figure 1: Where the gap lives. The in-house pool already attains its ideal contribution of 0. The cross pool carries 198 excess units against an ideal 174, and the external pool 116 against an ideal 84; the two excesses, +24 and +32, add up to the total gap of 56. | 12.0
 
-Three observations. First, the in-house pool is perfect: every in-house pair has M_{ij} ∈ {0,1}, so the layer contributes its minimum 33 and none of the gap comes from it. Second, the gap is concentrated in the triple meetings: against the ideal the schedule spends one extra double and nine triples, and 2 + 54 = 56 accounts for it exactly (2×130 + 6×9 = 314 against 2×129 = 258). Third, the failure is not a shortage of zeros --- a zero costs nothing --- but the reappearance, as a third meeting, of every incidence the schedule could not place.
+Three observations. First, the in-house pool is perfect: every in-house pair has M_{ij} ∈ {0,1}, so the layer contributes its minimum 33 and none of the gap comes from it. Second, the gap is concentrated in the triple meetings: against the ideal the schedule spends one extra double and nine triples, and 2 + 54 = 56 accounts for it exactly (2×130 + 6×9 = 314 against 2×129 = 258). Third, the failure is not a shortage of zeros — a zero costs nothing — but the reappearance, as a third meeting, of every incidence the schedule could not place.
 
 Verification of the three criteria. Criterion 1: for each of the 29 members the three morning group indices are read off the emitted schedule and checked for pairwise distinctness; all 29 pass. Criterion 2: in every session the in-house counts are (2,2,2,1,1,1) and (3,2,2,2), and the total deviation over the day equals the minimum 12.2069 of Equation (2). Criterion 3: ΣM² = 846 with max M_{ij} = 3, a relative excess of 56/790 = 7.09% over the proven bound.
 
 ### Strength and Weakness
 
-Strength: the structure is explained, not discovered. Each layer can be verified by hand on a small piece of paper; none requires trusting a solver. The construction is explicit --- the codewords are the off-diagonals of a printed array and the in-house decomposition is eight rows of a table --- and three independent probes agree that 846 is hard to beat.
+Strength: the structure is explained, not discovered. Each layer can be verified by hand on a small piece of paper; none requires trusting a solver. The construction is explicit — the codewords are the off-diagonals of a printed array and the in-house decomposition is eight rows of a table — and three independent probes agree that 846 is hard to beat.
 
-Weakness: we do not close the gap. We have 790 ≤ opt ≤ 846, an interval of width 56, and the skeleton sweep is a sample rather than an enumeration. Possible solution: solve the afternoon by column generation over partitions of the 20 externals; its LP bound should beat the direct model's 706.
+Weakness: we do not close the gap. We have 790 ≤ opt ≤ 846, an interval of width 56, and the skeleton sweep is a sample rather than an enumeration. Possible solution: solve the afternoon by column generation over partitions of the 20 externals; its LP bound should beat the direct model’s 706.
 
 ## 3.3 The One-Hour Repair Algorithm
 
@@ -332,7 +330,7 @@ Step 2: restore capacity. For each session, while the size profile differs from 
 
 Step 3: restore Criterion 2. For each session, while some block violates the tolerance, exchange one in-house and one external member between two blocks so that the number of violating blocks strictly decreases, cheapest such exchange first.
 
-The three event types are kept separate because they are not the same problem: "a member who had cancelled turns up" returns the board to 29, whereas "an unlisted member appears" grows it to 30 and changes the canonical profile to 5⁶ in the morning and 8,8,7,7 in the afternoon.
+The three event types are kept separate because they are not the same problem: “a member who had cancelled turns up” returns the board to 29, whereas “an unlisted member appears” grows it to 30 and changes the canonical profile to 5⁶ in the morning and 8,8,7,7 in the afternoon.
 
 TABLE: Table 8: Repair performance by event type.
 | w:5.4,2.0,2.2,2.2,2.2 | event | scenarios | moves (med) | capacity | crit. 2 |
@@ -340,11 +338,11 @@ TABLE: Table 8: Repair performance by event type.
 | return of a cancelled member (28→29) | 29 | 0 | 0 | 0 |
 | new member arrives (29→30) | 1 | 0 | 0 | 0 |
 
-All 59 scenarios end with canonical capacities and Criterion 1 satisfied, and with the per-group tolerance of Criterion 2 satisfied: the raw post-cancellation state breaks the tolerance in 6 groups across 5 of the 29 cancellation scenarios, and the repair removes every one. We do not claim that the day total D is minimal after repair --- the routine optimises the tolerance, not D --- and in 27 of the 29 cancellation scenarios the final D exceeds the minimum achievable for that member count. Capacity moves equal the bound of Theorem 3 in all 29 cancellations (median 3, range 2–5). Median runtime is 0.68 ms and the maximum 3.60 ms, so an hour accommodates about one million repairs even at the slowest observed time.
+All 59 scenarios end with canonical capacities and Criterion 1 satisfied, and with the per-group tolerance of Criterion 2 satisfied: the raw post-cancellation state breaks the tolerance in 6 groups across 5 of the 29 cancellation scenarios, and the repair removes every one. We do not claim that the day total D is minimal after repair — the routine optimises the tolerance, not D — and in 27 of the 29 cancellation scenarios the final D exceeds the minimum achievable for that member count. Capacity moves equal the bound of Theorem 3 in all 29 cancellations (median 3, range 2–5). Median runtime is 0.68 ms and the maximum 3.60 ms, so an hour accommodates about one million repairs even at the slowest observed time.
 
 ### Analysis of the Result
 
-Restoring Criterion 2 costs extra moves. Theorem 3 counts capacity restoration only. When a cancellation disturbs the in-house balance, an additional internal/external exchange is required --- 0 in most scenarios, up to 2 --- so the total is median 4 rather than 3. We report both rather than conflate them, and we do not claim minimality for the total.
+Restoring Criterion 2 costs extra moves. Theorem 3 counts capacity restoration only. When a cancellation disturbs the in-house balance, an additional internal/external exchange is required — 0 in most scenarios, up to 2 — so the total is median 4 rather than 3. We report both rather than conflate them, and we do not claim minimality for the total.
 
 The repair is greedy per session. For cancellations Theorem 3 shows that joint moves across sessions cannot help the capacity count, but they might save Criterion-2 moves, and for arrivals we have no optimality proof. Three or more simultaneous events were not tested systematically.
 
@@ -358,13 +356,13 @@ Which 29 of the 30 codewords are used, and which nine go to in-house members, is
 
 FIG: paper/figs/fig2_sweep.png | Figure 2: The 29 skeletons, sorted by the best ΣM² each attains. Every point lies at or above 846 and none approaches the proved bound 790; the band is only 14 units wide. | 12.0
 
-The spread is only 14 units over 29 skeletons (min 846, median 854, mean 852.8, max 860), so the skeleton choice is a second-order effect: the first-order cost is the afternoon coupling, not the code. Every skeleton lies in [846, 860] and none approaches 790. That does not prove the bound unreachable --- annealing is not exhaustive --- but it makes "the bound is slack" far more plausible than "we have not searched hard enough".
+The spread is only 14 units over 29 skeletons (min 846, median 854, mean 852.8, max 860), so the skeleton choice is a second-order effect: the first-order cost is the afternoon coupling, not the code. Every skeleton lies in [846, 860] and none approaches 790. That does not prove the bound unreachable — annealing is not exhaustive — but it makes “the bound is slack” far more plausible than “we have not searched hard enough”.
 
 ### Two Refinements of the Bound, Both Absorbed
 
 The common-refinement constraint. Lemma 4 gives Σ_{p} C(a_{p},2) ≥ 24, which the pool argument does not use. Let b_{p} ≥ 1 be the number of morning sessions that also co-group the external pair p. The external excess is then E_{E} = 2Σ_{p} C(a_{p},2) + 2Σ_{p: b_p = 1} a_{p}: the first term is at least 48, but the pool bound already requires 84. Minimising E_{E} exactly over all distributions with Σ a_{p} = 160, Σ b_{p} = 72 and Σ C(a_{p},2) ≥ 24 returns 84, attained where the constraint holds with equality. Yield: 0.
 
-The triangle constraint. Suppose an afternoon session has a triangle of three in-house members sharing an external block B, and each of the three partitions the 20 externals into four disjoint blocks of five. In any other session the three sit in different in-house blocks, since an in-house pair meets at most once at the bound; so they occupy three distinct external blocks, each disjoint from B. Three disjoint 5-blocks avoiding B exhaust the 15 elements outside B, so the fourth block is B itself and B recurs in all four sessions. That gives ten external pairs with a_{p} = 4 and hence M_{ij} ≥ 4 --- incompatible with the bound. So at least one triangle member fails to partition: with O_{i} = Σ_{e} C(a_{ie},2) we get Σ_{i} O_{i} ≥ 1. But the bound permits Σ_{i} O_{i} up to 87, so a contradiction needs Σ_{i} O_{i} ≥ 88. Yield: 0.
+The triangle constraint. Suppose an afternoon session has a triangle of three in-house members sharing an external block B, and each of the three partitions the 20 externals into four disjoint blocks of five. In any other session the three sit in different in-house blocks, since an in-house pair meets at most once at the bound; so they occupy three distinct external blocks, each disjoint from B. Three disjoint 5-blocks avoiding B exhaust the 15 elements outside B, so the fourth block is B itself and B recurs in all four sessions. That gives ten external pairs with a_{p} = 4 and hence M_{ij} ≥ 4 — incompatible with the bound. So at least one triangle member fails to partition: with O_{i} = Σ_{e} C(a_{ie},2) we get Σ_{i} O_{i} ≥ 1. But the bound permits Σ_{i} O_{i} up to 87, so a contradiction needs Σ_{i} O_{i} ≥ 88. Yield: 0.
 
 TABLE: Table 9: Attempts to strengthen ΣM² ≥ 790.
 | w:5.6,7.2,2.0 | route | what it gives | yield |
@@ -376,15 +374,14 @@ So ΣM² ≥ 790 is locally stable: the natural structural refinements are absor
 
 ### Two Modelling Temptations, Both Measured
 
-M_{ij} ≤ 2 is not free. Imposing it gives ΣM² = 866; without it we reach 846 with 130 pairs at 2 and 9 at 3. The intuition "a triple meeting must be wasteful" fails because one triple (+6) can buy the removal of several doubles (−2 each). This is the most consequential modelling decision in the paper.
+M_{ij} ≤ 2 is not free. Imposing it gives ΣM² = 866; without it we reach 846 with 130 pairs at 2 and 9 at 3. The intuition “a triple meeting must be wasteful” fails because one triple (+6) can buy the removal of several doubles (−2 each). This is the most consequential modelling decision in the paper.
 
-Following the bound's logic costs. At the bound the afternoon carries 180 cross incidences over 180 cross pairs, so every cross pair meets exactly once in the afternoon. Imposing that requirement and optimising underneath yields ΣM² = 886, worse than 846.
+Following the bound’s logic costs. At the bound the afternoon carries 180 cross incidences over 180 cross pairs, so every cross pair meets exactly once in the afternoon. Imposing that requirement and optimising underneath yields ΣM² = 886, worse than 846.
 
 ### Scope
 
-We did not map the bound as a function of the capacity profile, the in-house fraction, or the officer count. The parameterised bound of Section V makes all three easy to evaluate, but a systematic sweep is the next experiment rather than a claim. The choice of Equation (??) is deliberate: the cyclic square L(x,y) = x + y mod 6 is not idempotent, and the simplest affine variant restoring row and column permutations yields only 20 off-diagonal cells with three distinct entries --- fewer than the 29 members.
+We did not map the bound as a function of the capacity profile, the in-house fraction, or the officer count. The parameterised bound of Section V makes all three easy to evaluate, but a systematic sweep is the next experiment rather than a claim. The choice of Table 4 is deliberate: the cyclic square L(x,y) = x + y mod 6 is not idempotent, and the simplest affine variant restoring row and column permutations yields only 20 off-diagonal cells with three distinct entries — fewer than the 29 members.
 
-PAGEBREAK
 
 # IV. Conclusions
 
@@ -402,15 +399,14 @@ Three methods carry the paper. A three-pool counting invariant plus convexity gi
 
 ## 4.3 Applications of Our Models
 
-The three-layer reading applies to any meeting design in which the number of parallel groups changes between rounds, some participants are distinguishable by role, and repetition is permitted but costly. Examples include multi-track conference scheduling, rotation-based mentoring programmes, and any board retreat with both plenary and breakout phases. The counting invariant needs only the capacities and the role counts, so it gives a floor before any schedule is built --- which is the useful order of business when a committee asks "how good can this possibly get".
+The three-layer reading applies to any meeting design in which the number of parallel groups changes between rounds, some participants are distinguishable by role, and repetition is permitted but costly. Examples include multi-track conference scheduling, rotation-based mentoring programmes, and any board retreat with both plenary and breakout phases. The counting invariant needs only the capacities and the role counts, so it gives a floor before any schedule is built — which is the useful order of business when a committee asks “how good can this possibly get”.
 
-PAGEBREAK
 
 # V. Future Work
 
 ## 5.1 A Stronger Lower Bound
 
-The gap is 56. We believe it is real rather than an artefact of our search, because the bound's own prerequisite is self-defeating: forcing every cross pair to meet in the afternoon costs 40, and the best schedule deliberately violates that prerequisite. Closing the gap therefore needs either a schedule that attains 790 or a proof that 846 is optimal; the obvious refinements of the bound are exhausted.
+The gap is 56. We believe it is real rather than an artefact of our search, because the bound’s own prerequisite is self-defeating: forcing every cross pair to meet in the afternoon costs 40, and the best schedule deliberately violates that prerequisite. Closing the gap therefore needs either a schedule that attains 790 or a proof that 846 is optimal; the obvious refinements of the bound are exhausted.
 
 ## 5.2 A More Portable Pipeline
 
@@ -423,13 +419,12 @@ TABLE: Table 10: Four participation profiles.
 | (24,8,5,3,3,3) | 618 | 740 | 702 | +84 | 0 | 0 |
 | (28,9,7,3,4,4) | 642 | 802 | 702 | +60 | 0 | 0 |
 
-Every profile yields a valid schedule. The bound generalises without loss --- it is analytic, needs no solver, and is exact on the original instance. The construction generalises with loss: 866 against the specialised pipeline's 846, the 20-unit difference being the price of not exploiting the code and decomposition structure.
+Every profile yields a valid schedule. The bound generalises without loss — it is analytic, needs no solver, and is exact on the original instance. The construction generalises with loss: 866 against the specialised pipeline’s 846, the 20-unit difference being the price of not exploiting the code and decomposition structure.
 
 ## 5.3 Beyond One Day
 
-If the corporation repeated the exercise, the object of study would change from a single day to a sequence of days with a no-repeat-across-days constraint. That is the classical social golfer problem with the roles of "group" and "week" interchanged, and the same pool invariant would apply with the multiplicities replaced by an indicator. We did not attempt it.
+If the corporation repeated the exercise, the object of study would change from a single day to a sequence of days with a no-repeat-across-days constraint. That is the classical social golfer problem with the roles of “group” and “week” interchanged, and the same pool invariant would apply with the multiplicities replaced by an indicator. We did not attempt it.
 
-PAGEBREAK
 
 # VI. References
 
@@ -441,7 +436,7 @@ PAGEBREAK
 
 [4] T. P. Kirkman, On a problem in combinatorics, Cambridge and Dublin Mathematical Journal 2 (1847), 191–204.
 
-[5] G. Tarry, Le problème des 36 officiers, Comptes Rendus de l'Association Française pour l'Avancement des Sciences 29(1) (1900), 122–123; 29(2) (1901), 170–203.
+[5] G. Tarry, Le problème des 36 officiers, Comptes Rendus de l’Association Française pour l’Avancement des Sciences 29(1) (1900), 122–123; 29(2) (1901), 170–203.
 
 [6] J. Dénes and A. D. Keedwell, Latin Squares and their Applications, Akadémiai Kiadó, Budapest, 1974.
 
@@ -451,13 +446,12 @@ PAGEBREAK
 
 [9] Google LLC, OR-Tools CP-SAT solver, https://developers.google.com/optimization, accessed 2026.
 
-PAGEBREAK
 
 # VII. Appendix
 
 ## Appendix A. Verification Checklist and the Complete Schedule
 
-Every quantitative claim about a specific schedule is checked by a program that recomputes it from the emitted schedule rather than reading it back from the solver; "verified" means the script exits 0. The list: ΣM_{ij} = 532 and the pool totals (33, 232, 267) by independent recount over all 406 pairs; ΣM² = 846 and max M_{ij} = 3 likewise; Criterion 1 per member; Criterion 2 per block in all seven sessions; exact capacity multisets; that L is a Latin square with the stated fixed-point property; that the 30 codewords have three distinct entries and marginals {5,5,5,5,5,4} after deleting one; that the in-house layer is three edge-disjoint 3-matchings plus four blocks of shape K₃ ∪ 3K₂; and the repair move counts against the bound of Theorem 3.
+Every quantitative claim about a specific schedule is checked by a program that recomputes it from the emitted schedule rather than reading it back from the solver; “verified” means the script exits 0. The list: ΣM_{ij} = 532 and the pool totals (33, 232, 267) by independent recount over all 406 pairs; ΣM² = 846 and max M_{ij} = 3 likewise; Criterion 1 per member; Criterion 2 per block in all seven sessions; exact capacity multisets; that L is a Latin square with the stated fixed-point property; that the 30 codewords have three distinct entries and marginals {5,5,5,5,5,4} after deleting one; that the in-house layer is three edge-disjoint 3-matchings plus four blocks of shape K₃ ∪ 3K₂; and the repair move counts against the bound of Theorem 3.
 
 TABLE: Table 11: Member-to-codeword assignment for our schedule.
 | w:2.0,3.0,1.0,2.0,3.0,1.0,2.0,3.0 | member | codeword | | member | codeword | | member | codeword |
@@ -472,7 +466,7 @@ TABLE: Table 11: Member-to-codeword assignment for our schedule.
 | 9 | (5,1,0) | | 19 | (2,5,1) | | 29 | (5,4,1) |
 | 10 | (0,1,2) | | 20 | (3,1,4) | | | |
 
-Officer indices are 0,…,5, matching Table 4. Member m's triple gives the officer met in morning session 1, 2, 3 respectively; the morning grouping of a session is recovered by collecting all members sharing that coordinate.
+Officer indices are 0,…,5, matching Table 4. Member m’s triple gives the officer met in morning session 1, 2, 3 respectively; the morning grouping of a session is recovered by collecting all members sharing that coordinate.
 
 TABLE: Table 12: Afternoon assignment.
 | w:1.8,3.3,3.1,3.1,3.1 | | group 1 | group 2 | group 3 | group 4 |
@@ -503,9 +497,9 @@ This memo summarises the plan in one page; the technical report that precedes it
 
 2. Keep the in-house pattern if the board changes size. In each morning session the nine in-house directors occupy three groups of two and three of one; in each afternoon session they occupy one group of three and three of two. This is the pattern that comes closest to strict proportionality, and we recommend carrying it into future meetings. For a board of thirty, the same rule gives one or two in-house directors per morning group and two or three per afternoon group, and the seating plan must be rebuilt rather than patched.
 
-3. Use the repair routine when someone cancels or arrives. A single cancellation changes the size of exactly one group in each session, so restoring the group sizes costs exactly one reassignment per affected session --- between two and five in our tests, never more than seven. The same routine also restores the proportional balance, which the raw cancellation disturbs in about one case in five. It runs in under a millisecond typically, so the binding constraint is the time it takes to reach the secretary, not the computation.
+3. Use the repair routine when someone cancels or arrives. A single cancellation changes the size of exactly one group in each session, so restoring the group sizes costs exactly one reassignment per affected session — between two and five in our tests, never more than seven. The same routine also restores the proportional balance, which the raw cancellation disturbs in about one case in five. It runs in under a millisecond typically, so the binding constraint is the time it takes to reach the secretary, not the computation.
 
-What we cannot promise. We can prove that no seating plan does better than a certain score, and we can exhibit a plan that comes within 7.1% of it. We have not proved that our plan is the best possible, and we say so plainly: the gap between 790 and 846 is open. If the board wants the strongest available guarantee, the number to quote is 790 --- that is a theorem. The 846 is our best construction.
+What we cannot promise. We can prove that no seating plan does better than a certain score, and we can exhibit a plan that comes within 7.1% of it. We have not proved that our plan is the best possible, and we say so plainly: the gap between 790 and 846 is open. If the board wants the strongest available guarantee, the number to quote is 790 — that is a theorem. The 846 is our best construction.
 
 Sincerely,
 
